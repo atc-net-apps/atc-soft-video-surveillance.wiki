@@ -47,6 +47,7 @@ At each start, so every log can be read against the machine and the version that
 | `The window did not answer for … s` | The window was frozen for more than 2 s, now answers again |
 | `The window has not answered for … s` | Still frozen, after 10 s, a minute and five minutes |
 | `A task failed and nobody looked at it` | An error in background work that would otherwise leave no trace |
+| `The recording worker has not passed for … min` | The worker that makes the segments, guards the disk and starts recordings again (every 30 s) is stuck: recordings are no longer looked after |
 
 These come from the recording itself, with or without diagnostics, and show it keeping going on its own:
 
@@ -55,6 +56,7 @@ These come from the recording itself, with or without diagnostics, and show it k
 | `The recording file of camera '…' ended while its camera sends pictures … a new file starts now` | The stream dropped and came back: the recording goes on in a new file at once |
 | `Recording of camera '…' stopped because …; it starts again in … s` | A write failed or the disk is full: the recording is tried again, first after 30 s, then doubling up to every 5 minutes |
 | `Recording of camera '…' started again after it stopped because …` | It recovered |
+| `The recording worker's … step failed; the other steps go on` | One step of the 30 s pass (the disk space guard, starting recordings again, segments) threw; the others still ran |
 
 ## 🧪 Before a long test run
 
