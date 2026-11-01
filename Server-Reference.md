@@ -261,6 +261,7 @@ A camera with *record on motion* on (the application's setting, or the camera's 
 - **What counts as a motion:** from the first picture in which something moved until the scene has been quiet for the post-motion time. Something that pauses for a moment does not end it.
 - **Recording:** a motion starts a recording and its end stops it. After a motion recording, the next one waits for the cooldown. A camera that is *recorded on connect* as well is recording anyway; watching it only makes the motion events.
 - **Events:** clients get `motionDetected` on `GET /events` for every analysed picture with movement (with the boxes, for overlays) and once when the motion is over. Webhooks get `motion.started` and `motion.stopped`, once each.
+- **Changed settings:** motion settings changed while the server runs (the application's or a camera's own) reach a watched camera within about 30 seconds, at its next quiet moment, so a motion going on is not cut.
 - **How it looks:** up to four pictures a second, compared with the same analysis as the desktop app, at the analysis size from the settings. A higher analysis frame rate in the settings is capped at four.
 - **Cost:** each analysed picture is captured as a PNG and decoded again. Two USB cameras at 1280x720, both watched and recorded (which for a USB camera includes encoding), used about 1.4 processor cores.
 - **Windows only:** the pictures are decoded with GDI+. On another platform the server logs that motion detection is not available and runs without it.
