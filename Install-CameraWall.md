@@ -59,6 +59,18 @@ Camera passwords are stored encrypted for the machine. To keep everything in ano
 
 Mind the disk: recordings fill it. The [disk space guard](Disk-Space-Guard) deletes the oldest recordings first to keep space free, and the media clean-up removes recordings older than the retention you set (30 days by default).
 
+### 🔴 Recording without a break
+
+A camera that records keeps recording until you stop it or close the app:
+
+- **While you look around:** the recordings browser, full screen, the settings and other dialogs do not stop or pause a recording.
+- **Across layouts:** a recording camera that the shown layout leaves out records on without a tile, and its tile takes it back when it is shown again. Swapping or reordering tiles keeps each camera's recording with that camera.
+- **When a camera drops out:** the stream is opened again by itself, and the recording goes on in a new file as soon as pictures arrive. This also works for a camera that no layout shows (it is tried again after 5 s, then less often, up to every minute). A camera that sends nothing for about 20 s counts as dropped, even if its connection stays open.
+- **When writing fails or the disk is full:** the recording stops for a moment and starts again by itself (after 30 s, then less often, up to every 5 minutes).
+- **When something goes wrong in the app:** the error is written to the log, a short message is shown, and the app goes on recording. Only after more than five errors within a minute does CameraWall restart itself.
+
+For a long unattended run, turn on [diagnostics](Diagnostics): the log then shows every drop, reconnect and new file.
+
 ### ⬆️ Updating
 
 CameraWall checks GitHub for new versions (*Help* → *Check for Updates*). Download the new MSI and run it: it replaces the old version and keeps your cameras, settings and recordings.
