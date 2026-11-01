@@ -48,6 +48,14 @@ At each start, so every log can be read against the machine and the version that
 | `The window has not answered for … s` | Still frozen, after 10 s, a minute and five minutes |
 | `A task failed and nobody looked at it` | An error in background work that would otherwise leave no trace |
 
+These come from the recording itself, with or without diagnostics, and show it keeping going on its own:
+
+| Log line | Meaning |
+|---|---|
+| `The recording file of camera '…' ended while its camera sends pictures … a new file starts now` | The stream dropped and came back: the recording goes on in a new file at once |
+| `Recording of camera '…' stopped because …; it starts again in … s` | A write failed or the disk is full: the recording is tried again, first after 30 s, then doubling up to every 5 minutes |
+| `Recording of camera '…' started again after it stopped because …` | It recovered |
+
 ## 🧪 Before a long test run
 
 1. Install the version to test, and note it (the report has it too).

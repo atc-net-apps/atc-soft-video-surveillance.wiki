@@ -16,7 +16,7 @@ It runs:
 
 | When | What happens |
 |---|---|
-| **Every 30 seconds** | Each volume is checked; a short one is reclaimed. The recordings on a volume that is still short are stopped. |
+| **Every 30 seconds** | Each volume is checked; a short one is reclaimed. The recordings on a volume that is still short are stopped. In CameraWall they start again by themselves (first after 30 s, then doubling up to every 5 minutes) once there is room. |
 | **Before a recording starts** | The volume of the camera's folder must have the space, after reclaiming. Otherwise the recording does not start. |
 | **Before a new segment** | A volume that is still short gets no new segment: the recording stops. |
 | **Every hour** (cleanup pass) | Age-based cleanup, then the size limit, then the guard once more. |
@@ -44,7 +44,7 @@ graph TD
 
 | Situation | What happens |
 |---|---|
-| A volume is still short after deleting everything it may | The recordings on that volume stop, new ones are refused, and an Error is logged once. Recordings on other volumes go on. |
+| A volume is still short after deleting everything it may | The recordings on that volume stop, new ones are refused, and an Error is logged once. Recordings on other volumes go on. In CameraWall the stopped recordings start again once there is room. |
 | The free space of a volume cannot be read (a share that is gone) | New recordings there are refused and an Error is logged once. Running recordings go on: a share that hiccups for a moment must not end 24/7 recording. |
 | A write fails (the disk filled from elsewhere, a share went away) | The recorder stops writing and reports why (`RecordingError`); the recording is stopped within 30 seconds and the reason is logged. A packet FFmpeg refuses for its timestamp does not count. |
 
