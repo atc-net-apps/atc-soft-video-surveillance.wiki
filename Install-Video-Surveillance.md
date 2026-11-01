@@ -162,7 +162,7 @@ Streams you started in the live view start again by themselves after a camera or
 - Linux servers;
 - every NAS that runs Docker.
 
-The plan is on the [roadmap](https://github.com/atc-net-apps/atc-soft-video-surveillance/blob/main/plans/roadmap.md).
+What is coming, and in which order, is in [platform support](Platform-Support#coming).
 
 What it is planned to look like (a sketch; nothing is published yet):
 

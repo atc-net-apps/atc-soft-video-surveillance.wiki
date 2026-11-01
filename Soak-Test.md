@@ -1,6 +1,6 @@
 # 🧪 Soak Test — 24/7 Stability
 
-How to run the long soak of the CameraWall app (the server has its own report script, `scripts/soak-report-server.sh`). A 77-minute run on 2026-04-29 was clean across one RDP cycle, but a single event isn't enough to declare 24/7 stability. This document defines what to run, for how long, and what counts as a pass. It has never been run in full; it is listed in the [roadmap](https://github.com/atc-net-apps/atc-soft-video-surveillance/blob/main/plans/roadmap.md).
+How to run the long soak of the CameraWall app (the server has its own report script, `scripts/soak-report-server.sh`). A 77-minute run on 2026-04-29 was clean across one RDP cycle, but a single event isn't enough to declare 24/7 stability. This document defines what to run, for how long, and what counts as a pass. It has never been run in full.
 
 ## Pre-conditions
 

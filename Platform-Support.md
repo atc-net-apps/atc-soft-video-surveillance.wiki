@@ -17,7 +17,7 @@ Both installers are for 64-bit Windows 10 (version 2004 or later) and Windows 11
 
 ## Coming
 
-In the order it is planned (the [roadmap](https://github.com/atc-net-apps/atc-soft-video-surveillance/blob/main/plans/roadmap.md) has the details):
+In the order it is planned:
 
 1. **The web client served by the server**: open `http://<server>:5000` in any browser, phone included, with nothing else to host or update.
 2. **A server installer for Windows**: the server as a Windows service that starts with Windows, with the firewall opened, in the release next to the other installers.

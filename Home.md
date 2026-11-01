@@ -53,4 +53,4 @@ Not sure? Start with **CameraWall**: it takes five minutes, and the camera addre
 
 - [Releases and downloads](https://github.com/atc-net-apps/atc-soft-video-surveillance/releases)
 - [Report a problem or ask for a feature](https://github.com/atc-net-apps/atc-soft-video-surveillance/issues)
-- [Roadmap](https://github.com/atc-net-apps/atc-soft-video-surveillance/blob/main/plans/roadmap.md)
+- [What is coming](Platform-Support#coming)

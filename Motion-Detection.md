@@ -40,7 +40,7 @@ The previous detector (the difference of two pictures in 20×20 cells, motion wh
 
 ### How it is measured
 
-`test/AtcSoft.Video.Surveillance.Storybook.Tests` draws scenes with known content (an empty scene, a tree in the wind, a slow walker, a car, a human and a cat together, a camera clock) and scores each detector against the truth: recall, false boxes per picture, latency and tracks. Every score is kept in `baseline.json`, and a test fails when one gets worse. See [Motion Detection Storybook](Motion-Detection-Storybook) for writing a scene and running the tests, and `plans/roadmap-boundingbox.md` in the repository's git history (finished 2026-10-28) for the numbers.
+`test/AtcSoft.Video.Surveillance.Storybook.Tests` draws scenes with known content (an empty scene, a tree in the wind, a slow walker, a car, a human and a cat together, a camera clock) and scores each detector against the truth: recall, false boxes per picture, latency and tracks. Every score is kept in `baseline.json`, and a test fails when one gets worse. See [Motion Detection Storybook](Motion-Detection-Storybook) for writing a scene and running the tests, and the repository's history (the bounding-box plan, finished on 2026-10-28) for the numbers.
 
 ## ⚡ CPU Scheduling
 
