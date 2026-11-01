@@ -129,6 +129,15 @@ The client remembers the servers you connect to and opens the last one next time
 
 To update, run the new MSI. Uninstalling keeps the data.
 
+The client looks after itself:
+
+- A live tile whose stream fails starts again by itself after 5, 10, 20 and 40 seconds, then every minute, and at once when the server is back.
+- Cameras the grid's page or filter leaves out stop streaming; they take a moment to show a picture when they come into view again.
+- After the computer wakes up, or after a silent network drop, the client reconnects within about 45 seconds.
+- When the server ends the session (a password reset, a revoked session), the client asks you to sign in again. A client started with `Auth__UserName` and `Auth__Password` signs in again by itself.
+- At most three pop-up notifications are shown in ten seconds; every notification is still in the notification history.
+- An unexpected error does not close the client: it is written to the log and shown in the status bar.
+
 > Despite its name, the *Video Surveillance* installer does **not** include the server yet; it installs only the desktop client.
 
 ### 🌐 The web client today
@@ -141,6 +150,8 @@ There is no packaged web client yet (🔜: the server will serve it). Until then
 4. Tell the server which addresses the web client is opened from. Set an environment variable before starting the server, for example `$env:Cors__AllowedOrigins__0 = "http://my-server:8080"`. List every address the web client is opened from (`__0`, `__1`, …).
 
 Live view in the browser loads a player script from the internet (jsDelivr), so the browser needs internet access.
+
+Streams you started in the live view start again by themselves after a camera or the server drops out; a picture that stands still is restarted with the message *The stream stopped. It starts again by itself.* Pages load their data again after the server restarts. After a reload of the browser page, streams have to be started again by hand.
 
 ---
 

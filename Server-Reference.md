@@ -174,7 +174,7 @@ data: {"type":"recordingStateChanged","cameraId":"47c2d0ad-...","timestamp":"202
 - **A slow reader** may fall 1,024 events behind (some 8 seconds of 32 cameras in motion); further behind, it is cut off and resumes. It never holds up the others.
 - **Filter:** `?cameraId=` for one camera.
 
-The web client's pages read it with `EventStreamService` and the desktop client with `SurveillanceEventService`; both resume by themselves. The desktop client's status bar and its "connection lost" toast follow it too.
+The web client's pages read it with `EventStreamService` and the desktop client with `SurveillanceEventService`; both resume by themselves. The desktop client's status bar and its "connection lost" toast follow it too. Both clients ask for the 15 s heartbeat and take a stream with no data for 45 s as dead: they connect again with `Last-Event-ID`. After a `401` they go on from the last event read once the session is renewed.
 
 ---
 
