@@ -182,7 +182,7 @@ The web client's pages read it with `EventStreamService` and the desktop client 
 
 ## 📼 Recordings and thumbnails
 
-`GET /recordings` lists the recordings, newest first. Each entry has:
+`GET /recordings` lists the recordings, newest first. `?from=` and `?to=` (date and time) list only those that started in that span, `?limit=` (1 to 10,000) only the newest that many, and `?cameraId=` one camera's: the server then reads lengths and activity for those only, not the whole archive. The web client fetches its list once and, after a recording event, only the last two hours. Each entry has:
 
 | Field | Meaning |
 |---|---|
