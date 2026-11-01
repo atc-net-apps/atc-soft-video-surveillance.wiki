@@ -137,7 +137,7 @@ stateDiagram-v2
 
 ### Recording Flow
 
-1. **Motion detected**: If `EnableRecordingOnMotion` is enabled and cooldown has elapsed, recording starts in `RecordingMotion` state.
+1. **Motion detected**: If `EnableRecordingOnMotion` is enabled and cooldown has elapsed, recording starts in `RecordingMotion` state. The file begins about 5 seconds **before** the motion: the player keeps the last seconds of the camera's video (from a key frame on), and the recording starts with them, so whatever set it off is in the file. The file's name, its start on the timeline and its activity index begin at that first picture. (A USB camera, whose pictures are encoded while they are recorded, starts at the motion.)
 2. **Motion continues**: Each motion event resets the post-motion timer.
 3. **Motion stops**: Transitions to `RecordingPostMotion`. A timer counts down `PostMotionDurationSeconds`.
 4. **Timer expires**: If no new motion occurs, recording stops and returns to `Idle`.
