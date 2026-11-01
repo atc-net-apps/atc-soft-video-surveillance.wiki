@@ -11,6 +11,7 @@
 - [Motion detection](Motion-Detection)
 - [USB cameras](USB-Cameras)
 - [Disk space guard](Disk-Space-Guard)
+- [Diagnostics](Diagnostics)
 - [Server reference](Server-Reference)
 
 **🛠️ Developers**

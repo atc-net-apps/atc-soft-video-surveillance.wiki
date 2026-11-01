@@ -303,6 +303,7 @@ Debugging and logging configuration.
 |---------|------|---------|-------------|
 | `EnableDebugLogging` | bool | `false` | Enable verbose logging to file |
 | `LogPath` | string | `{ProgramData}\...\logs` | Directory for log files |
+| `EnableDiagnostics` | bool | `false` | CameraWall only: diagnostics for a long test run. Trace-level logs kept 31 days, a system report at start-up and a health sample every minute; see [Diagnostics](Diagnostics). Takes effect at the next start |
 
 When debug logging is enabled:
 - **WPF App**: Logs to `{LogPath}\camera-wall-{date}.log`

@@ -38,6 +38,7 @@ Not sure? Start with **CameraWall**: it takes five minutes, and the camera addre
 - [Motion detection](Motion-Detection)
 - [USB cameras](USB-Cameras)
 - [Disk space guard](Disk-Space-Guard)
+- [Diagnostics](Diagnostics): what CameraWall records for a long test run
 - [Server reference](Server-Reference): sign-in, roles, API keys, events, live streaming, webhooks
 
 ## 🛠️ For developers
