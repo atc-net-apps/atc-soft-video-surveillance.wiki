@@ -21,8 +21,8 @@ In the order it is planned:
 
 1. **The web client served by the server**: open `http://<server>:5000` in any browser, phone included, with nothing else to host or update.
 2. **A server installer for Windows**: the server as a Windows service that starts with Windows, with the firewall opened, in the release next to the other installers.
-3. **The server on Linux**, published as **one Docker image** (the server with its web client) for `amd64` and `arm64`, with motion detection, thumbnails and preview pictures from the first release. It covers Docker Desktop on macOS (Intel and Apple silicon) and Windows, Linux servers, and every NAS that runs Docker.
-4. **Step-by-step Docker, macOS and NAS guides**, checked on real devices: UGREEN (UGOS Pro, Docker), Synology (DSM 7.2+, Container Manager), then QNAP, Unraid and TrueNAS SCALE.
+3. **The server on Linux**, published as **one Docker image** (the server with its web client) for `amd64` and `arm64`, with motion detection, thumbnails and preview pictures from the first release. It covers Docker on Windows (with Docker Desktop, or without it in WSL2), Docker Desktop on macOS (Intel and Apple silicon), Linux servers, and every NAS that runs Docker.
+4. **Step-by-step Docker guides** for Windows (with and without Docker Desktop), macOS and NAS, checked on real devices: UGREEN (UGOS Pro, Docker), Synology (DSM 7.2+, Container Manager), then QNAP, Unraid and TrueNAS SCALE.
 
 Not planned: native macOS or Linux versions of CameraWall and the desktop client. On those systems, the web client is the way in.
 

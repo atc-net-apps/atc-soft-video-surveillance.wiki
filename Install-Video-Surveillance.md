@@ -17,7 +17,8 @@ Install the server once, then as many clients as you like. Just one PC, watching
 | Where | Server | Desktop client | Web client |
 |---|---|---|---|
 | [🪟 Windows](#-windows) | 🛠️ [build and run it yourself](#-the-server-on-windows-today) · 🔜 installer with a Windows service | ✅ [installer](#%EF%B8%8F-the-desktop-client) | 🛠️ [host it yourself](#-the-web-client-today) |
-| [🐳 Docker on Windows](#-docker) | 🔜 | — | 🔜 served by the server |
+| [🐳 Docker on Windows: Docker Desktop](#-docker-on-windows) | 🔜 | — | 🔜 served by the server |
+| [🐳 Docker on Windows: Docker Engine in WSL2, no Docker Desktop](#-docker-on-windows) | 🔜 | — | 🔜 served by the server |
 | [🐳 Docker on Linux](#-docker) | 🔜 | — | 🔜 served by the server |
 | [🗄️ UGREEN NAS](#%EF%B8%8F-ugreen-nas) | 🔜 Docker | — | 🔜 |
 | [🗄️ Synology NAS](#%EF%B8%8F-synology-nas) | 🔜 Container Manager | — | 🔜 |
@@ -158,7 +159,8 @@ Streams you started in the live view start again by themselves after a camera or
 ## 🐳 Docker
 
 🔜 **Coming.** The server will be published as a Docker image for 64-bit Intel/AMD (`amd64`) and ARM (`arm64`) machines, with the web client inside. That one image covers:
-- Docker Desktop on Windows and macOS;
+- Docker on Windows, with Docker Desktop or without it (see below);
+- Docker Desktop on macOS, Intel and Apple silicon;
 - Linux servers;
 - every NAS that runs Docker.
 
@@ -169,22 +171,37 @@ What it is planned to look like (a sketch; nothing is published yet):
 ```yaml
 services:
   video-surveillance:
-    image: ghcr.io/atc-net-apps/video-surveillance:latest   # not published yet
+    image: ghcr.io/atc-net-apps/atc-video-surveillance:latest   # not published yet
     restart: unless-stopped
     ports:
-      - "5000:5000"
+      - "5000:8080"                     # the server and its web client at http://<host>:5000
     environment:
-      - Storage__DataPath=/data
+      - TZ=Europe/Copenhagen            # day folders and the timeline follow the local day
     volumes:
-      - ./data:/data                          # settings, users, keys
-      - /path/to/recordings:/data/recordings  # the recordings
+      - ./data:/data                     # settings, users, keys: keep it, back it up
+      - /path/to/recordings:/recordings  # the recordings
 ```
 
 What the Linux server will and will not do at first:
 
 - ✅ Network cameras (RTSP, HTTP, HTTPS), recording, live view, users and roles, events, webhooks, *Analyse recording*
-- ⏳ Live motion detection, the activity index, thumbnails and preview pictures. These use Windows imaging today and need a cross-platform replacement
+- ✅ Live motion detection, the activity index, thumbnails and preview pictures (planned from the first release: Windows imaging is replaced for it)
 - ❌ USB cameras on the server (Windows only for now)
+- ❌ Hardware decoding (the image decodes on the processor)
+
+### 🐳 Docker on Windows
+
+🔜 **Coming**, with a step-by-step guide for each way. The image is a Linux image; on Windows it runs in WSL2 (Windows Subsystem for Linux).
+
+| | With Docker Desktop | Without Docker Desktop (Docker Engine in WSL2) |
+|---|---|---|
+| Set-up | Install Docker Desktop, then `docker compose up` | `wsl --install` with Ubuntu, Docker Engine from Docker's repository, then `docker compose up` |
+| Price | Free for personal use, education, open source and small businesses; paid for larger organisations | Free |
+| Records with nobody signed in | No: Docker Desktop starts when you sign in | Yes, with a scheduled task that starts WSL at boot |
+| Other PCs reach it | A firewall rule for port 5000 | Windows 11: WSL's mirrored networking and a firewall rule; Windows 10: a port forwarding rule |
+| USB cameras, hardware decoding | No | No |
+
+On Windows the [server installer with a Windows service](#-the-server-on-windows-today) (coming) remains the simplest way, and the only one with USB cameras and hardware decoding. Docker is for those who already run Docker, or want the same set-up as on their NAS.
 
 ---
 
