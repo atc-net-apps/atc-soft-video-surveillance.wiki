@@ -265,6 +265,8 @@ All paths are below `RecordingPath`. File names do not change.
 
 When `EnableHourlySegmentation` is enabled, recordings are split at clock-aligned boundaries. For example, with `MaxRecordingDurationMinutes = 60`, files are segmented at :00 each hour. With 15 minutes, segments occur at :00, :15, :30, :45.
 
+A file can only begin with a key frame, so each new segment begins at the last key frame before the boundary (usually a second or two earlier) and is named by it: the end of one file and the start of the next show the same second or two, and nothing is missing between them. Because the file's name and its activity index start at its first picture, an event on the timeline plays from the right place in the file.
+
 ### Media Cleanup Settings
 
 | Setting | Type | Default | Description |
