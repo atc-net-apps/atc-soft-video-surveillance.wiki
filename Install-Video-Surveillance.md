@@ -151,7 +151,7 @@ There is no packaged web client yet (🔜: the server will serve it). Until then
 
 Live view in the browser loads a player script from the internet (jsDelivr), so the browser needs internet access.
 
-Streams you started in the live view start again by themselves after a camera or the server drops out; a picture that stands still is restarted with the message *The stream stopped. It starts again by itself.* Pages load their data again after the server restarts. After a reload of the browser page, streams have to be started again by hand.
+Streams you started in the live view start again by themselves after a camera or the server drops out; a picture that stands still is restarted with the message *The stream stopped. It starts again by itself.* Pages load their data again after the server restarts. The browser remembers which cameras you had playing in each layout: after a reload of the page (or the next time you open it) they start again by themselves. A camera you stop is forgotten. The memory is per browser, and a private window keeps none.
 
 ---
 
