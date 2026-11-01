@@ -13,6 +13,7 @@ These are read from the server's configuration: `appsettings.json` next to the s
 | `Storage:DataPath` | `Storage__DataPath` | `%ProgramData%\AtcSoft\VideoSurveillance` | The folder the server keeps its own files in |
 | `Cors:AllowedOrigins` | `Cors__AllowedOrigins__0`, ... | The local web client addresses | Which web addresses may call the API |
 | `Webhooks:Endpoints` | `Webhooks__Endpoints__0__Url`, ... | None | Where camera events are posted — see [Webhooks](#-webhooks) |
+| `Video:HardwareDecoding` | `Video__HardwareDecoding` | `false` | Decode the cameras' video on the graphics card (D3D11VA) instead of the processor. The server decodes every picture of a recorded camera for its activity index, so this takes most of that work off the processor. A camera the card cannot decode is decoded on the processor; the log says which is used at start |
 
 ### FFmpeg
 
