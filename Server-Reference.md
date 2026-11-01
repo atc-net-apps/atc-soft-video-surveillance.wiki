@@ -224,6 +224,7 @@ The reasons come from a history the server keeps in `{data}/availability`: one `
 - A recording started with *Start recording* (`POST /cameras/{id}/recording`) goes on after the camera drops out and after a server restart, until it is stopped (`DELETE /cameras/{id}/recording`) or the camera is deleted. The server keeps these in `recording-intents.json` in the data folder.
 - Turning record-on-connect off (or a camera to motion only) stops the recordings the server started for it.
 - A camera that drops while it plays is opened again after 5 seconds; if that fails, it waits as below.
+- A watched camera that still sends packets but whose picture has not changed since the last check (30 seconds) is closed and opened again: motion detection would otherwise compare the same picture with itself.
 - A camera that cannot be reached is tried again after 30 seconds, doubling, and at least every 2 minutes.
 - A recording that cannot write (a full disk, a share that went away) is tried again after 30 seconds, doubling up to 15 minutes.
 - A recording started on a camera the server watches for motion uses the same connection to the camera.
