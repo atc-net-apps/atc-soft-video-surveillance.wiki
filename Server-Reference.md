@@ -43,6 +43,8 @@ The data folder also holds the server's security files. Keep them with the rest 
 
 The default data folder, `%ProgramData%\AtcSoft\VideoSurveillance`, is shared: every user of the machine may read it, and the desktop client's installer lets them change it. So the server gives `accounts.json` (and its `.bak`), `signing.key`, `setup-code.txt` and the `keys\` folder access of their own: the local system, the administrators and the account the server runs as, nothing inherited from the folder. It does this when it writes them, and at every start for files an older version wrote. Where that is not possible (a share that does not support it), it logs a warning; then give the server a data folder of its own with `Storage:DataPath`.
 
+**A data file that cannot be read** (`cameras.json`, `settings.json`, `accounts.json`, `webhooks.json`) is never taken for an empty one. The server logs an Error, copies the file to `<file>.unreadable-<time>` and uses `<file>.bak`. A file locked at start-up (a backup or antivirus program) is waited for up to a minute. A file that can be neither read nor copied is not saved over until the server is restarted with it readable. While `settings.json` cannot be read, the clean-up deletes nothing by age or size; it only keeps free space. No setup code is made for an `accounts.json` that cannot be read.
+
 ---
 
 ## 🔐 Sign-in and access
@@ -63,7 +65,7 @@ A server without users writes a one-time code to `setup-code.txt` in its data fo
 | `refreshToken` | 30 days, renewed with every use | `POST /auth/refresh` gets a new session and a new refresh token; the replaced one still works for 2 minutes (see below) |
 | `mediaToken` | 12 hours | `?media=...` on the addresses a player or an `<img>` fetches itself: `/recordings-files/...` (a recording, a thumbnail) |
 
-`POST /auth/sign-out` with the refresh token signs out. Wrong credentials answer 400, as OAuth's `invalid_grant` does; sign-ins (and the first admin's setup code) are limited to 10 a minute per address. Renewing a session has a limit of its own, 60 a minute per address: a refresh token cannot be guessed, and the web client renews on every page load.
+A user keeps at most 20 sessions: signing in a 21st time ends the oldest. `POST /auth/sign-out` with the refresh token signs out. Wrong credentials answer 400, as OAuth's `invalid_grant` does; sign-ins (and the first admin's setup code) are limited to 10 a minute per address. Renewing a session has a limit of its own, 60 a minute per address: a refresh token cannot be guessed, and the web client renews on every page load.
 
 Both clients keep the session across a restart: the web client in the browser's local storage, the desktop client in a file under `%LOCALAPPDATA%\AtcSoft\VideoSurveillance\sessions`, encrypted for the Windows user. They renew the access token a minute before it runs out, and once after a 401. Before a renewal a client reads its stored session: when another browser tab or desktop instance has renewed already, its newer refresh token is the one sent. Only a refused refresh token (400) ends the session, and the stored session is forgotten only while it still holds the refused token, so a newer one another tab saved stays. A 429, a server error or no server keeps the session (the call that needed the renewal fails), and no renewal is tried for 15 seconds, so the calls in between do not run into the renewal's limit. A web tab whose stored session another tab removed (signed out) signs out too.
 
@@ -216,6 +218,16 @@ When a recording or segment ends, the server makes its **preview pictures** in t
 
 The reasons come from a history the server keeps in `{data}/availability`: one `{cameraId}.jsonl` per camera with its changes (online, offline, recording started and stopped, stopped by the disk-space guard) and `server.jsonl` with the server's starts and stops (`AvailabilityHistoryService`). Every 30 seconds the server writes the time to `server.alive`; a server that stopped without saying so (a crash, a power cut) is noted at its next start as stopped at that time. A gap takes the state at its start and is cut where the state changes on the way; a stopped server comes before an offline camera, and that before a full disk. Both clients colour a gap by its reason (`TimelineGapColors` in Core, the web client's copy kept equal by a test), name it when the pointer rests on it, and show a legend.
 
+### Keeping recordings going
+
+- A recording started with *Start recording* (`POST /cameras/{id}/recording`) goes on after the camera drops out and after a server restart, until it is stopped (`DELETE /cameras/{id}/recording`) or the camera is deleted. The server keeps these in `recording-intents.json` in the data folder.
+- Turning record-on-connect off (or a camera to motion only) stops the recordings the server started for it.
+- A camera that cannot be reached is tried again after 30 seconds, doubling, and at least every 2 minutes.
+- A recording that cannot write (a full disk, a share that went away) is tried again after 30 seconds, doubling up to 15 minutes.
+- A recording started on a camera the server watches for motion uses the same connection to the camera.
+- Changing a camera's address, sign-in, stream options or recording codec restarts its recording and live view within about 30 seconds, in a new file. Deleting a camera stops its recording and live view; its recordings are kept.
+- Changing the recording folder does not move the recordings already made. Move them to the new folder yourself to keep listing, playback and clean-up working for them.
+
 ---
 
 ## 📺 Live streaming
@@ -237,6 +249,7 @@ The stream runs while one lease on it is alive: viewers share it, and it stops w
 - A USB camera that cannot be opened (unplugged, or the server is reconnecting to it for its own recording) answers the live view and `POST /cameras/{id}/recording` with the reason (`409 Conflict` for the recording).
 - A lease that is not renewed for two intervals (a minute) runs out, so a viewer that goes without a word (a closed tab, a laptop that sleeps) does not keep the camera's transcoder running. `HlsStreamReaperService` sweeps the leases and the streams.
 - A camera's user name and password are removed from everything the server logs or sends back about a stream.
+- A live stream's files are under `%TEMP%\linksoft-hls\instance-<id>`, a folder per server run. Its FFmpeg processes end with the server; what a killed server left behind is cleaned up at the next start. FFmpeg's own output is logged only with debug logging on.
 
 ---
 
@@ -338,6 +351,7 @@ X-AtcSoft-Signature: sha256=6d0f...
 - A receiver that answers with a server error (5xx), `408` or `429`, or cannot be reached, is tried three times.
 - A receiver that refuses the request (any other 4xx) is not tried again.
 - A receiver has 10 seconds to answer.
-- Events wait in a queue of 500. When receivers are slower than events arrive, the oldest are dropped and the server says so in its log.
+- Each receiver has its own queue of 500 events, so a slow receiver never holds up the others. When a receiver is slower than events arrive, its oldest are dropped and the server says so in its log.
+- A receiver that fails three events in a row is paused for a minute; its events wait meanwhile.
 - The log names a receiver by scheme and host only, and never contains the secret.
 - Receivers in the configuration are read when the server starts. Receivers added through the API or the web client take effect at once.
