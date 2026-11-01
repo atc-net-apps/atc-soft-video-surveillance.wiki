@@ -102,7 +102,8 @@ fixture records one camera, so the API client walks never see two tiles kept in 
 Everything of a run is kept in `%TEMP%\AtcSoft.E2E\{yyyyMMdd-HHmmss}`:
 
 - `camera-wall\logs`, `wpf-client\logs`: the apps' logs (binding errors are logged at Warning by
-  `AtcSoft.BindingErrors`).
+  `AtcSoft.BindingErrors`). Each CameraWall run of a session has a data folder of its own: the
+  first `camera-wall`, the next `camera-wall-2`, `camera-wall-3` and so on.
 - `server-output.log`, `web-client-output.log`, `*-test-camera.log`: the processes' output.
 - `camera-wall-ui`, `wpf-client-ui`: the UI Automation tree of every window at each failure.
 - `web-client-ui`: a screenshot and the page text at each failure, and `browser-problems.txt`.
