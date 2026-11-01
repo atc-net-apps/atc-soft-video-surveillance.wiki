@@ -90,7 +90,7 @@ Connection behavior, defaults for new cameras, and notification preferences.
 | `DefaultProtocol` | enum | `Rtsp` | No | Default protocol for new cameras |
 | `DefaultPort` | int | `554` | No | Default port for new cameras |
 | `ConnectionTimeoutSeconds` | int | `10` | Yes | Timeout in seconds for connection attempts |
-| `ReconnectDelaySeconds` | int | `10` | Yes | Delay in seconds before reconnection attempt |
+| `ReconnectDelaySeconds` | int | `10` | Yes | Wait before the first reconnection attempt; it doubles with each failed attempt, up to 2 minutes |
 | `AutoReconnectOnFailure` | bool | `true` | Yes | Automatically reconnect on connection loss |
 | `ShowNotificationOnDisconnect` | bool | `true` | Yes | Show notification when camera disconnects |
 | `ShowNotificationOnReconnect` | bool | `false` | Yes | Show notification when camera reconnects |
