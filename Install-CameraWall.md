@@ -66,7 +66,7 @@ Mind the disk: recordings fill it. The [disk space guard](Disk-Space-Guard) dele
 A camera that records keeps recording until you stop it or close the app:
 
 - **While you look around:** the recordings browser, full screen, the settings and other dialogs do not stop or pause a recording.
-- **Across layouts:** a recording camera that the shown layout leaves out records on without a tile, and its tile takes it back when it is shown again. Swapping or reordering tiles keeps each camera's recording with that camera.
+- **Across layouts:** a recording camera that the shown layout leaves out records on without a tile, and its tile takes it back when it is shown again. A camera that records on motion is watched whether a layout shows it or not, also one that has never been in a layout since the app started: its motion is recorded all the same. Swapping or reordering tiles keeps each camera's recording with that camera.
 - **When a camera drops out:** the stream is opened again by itself, and the recording goes on in a new file as soon as pictures arrive. This also works for a camera that no layout shows (it is tried again after 5 s, then less often, up to every minute). A camera that sends nothing for about 20 s counts as dropped, even if its connection stays open.
 - **When Windows locks, or you connect by remote desktop:** recordings go on in the same file. A camera whose graphics device was lost (a driver update or reset) gets a new player by itself, and its recording goes on in a new file.
 - **When writing fails or the disk is full:** the recording stops for a moment and starts again by itself (after 30 s, then less often, up to every 5 minutes).
