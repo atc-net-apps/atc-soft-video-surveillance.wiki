@@ -2,7 +2,7 @@
 
 How the motion detector's bounding boxes are measured: scenes with known content are drawn, fed to a detector, and its boxes are scored against the truth. Every score is kept, and a test fails when one gets worse.
 
-The plan, its history and the numbers of each step are in `plans/roadmap-boundingbox.md`. The detector and its settings are in [Motion Detection](Motion-Detection).
+The plan, its history and the numbers of each step were in `plans/roadmap-boundingbox.md`, finished on 2026-10-28; it is in the repository's git history. The detector and its settings are in [Motion Detection](Motion-Detection).
 
 ---
 
