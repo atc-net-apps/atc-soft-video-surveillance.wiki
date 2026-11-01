@@ -10,7 +10,7 @@ What runs where today, and what is coming. The goal: install it on whatever you 
 |---|---|---|---|---|---|
 | **CameraWall** | ✅ [installer](Install-CameraWall) | ❌ | ❌ | ❌ | ❌ |
 | **Server** | 🛠️ [build and run it](Install-Video-Surveillance#-the-server-on-windows-today) | 🔜 Docker | 🔜 Docker Desktop | 🔜 Docker | — |
-| **Desktop client** | ✅ [installer](Install-Video-Surveillance#-the-desktop-client) | ❌ | ❌ | — | — |
+| **Desktop client** | ✅ [installer](Install-Video-Surveillance#%EF%B8%8F-the-desktop-client) | ❌ | ❌ | — | — |
 | **Web client** | 🛠️ [host it yourself](Install-Video-Surveillance#-the-web-client-today) | 🛠️ browser | 🛠️ browser | — | 🛠️ browser |
 
 Both installers are for 64-bit Windows 10 (version 2004 or later) and Windows 11 on Intel/AMD, and both need the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0).

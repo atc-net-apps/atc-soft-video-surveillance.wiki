@@ -16,12 +16,12 @@ Install the server once, then as many clients as you like. Just one PC, watching
 
 | Where | Server | Desktop client | Web client |
 |---|---|---|---|
-| [🪟 Windows](#-windows) | 🛠️ [build and run it yourself](#-the-server-on-windows-today) · 🔜 installer with a Windows service | ✅ [installer](#-the-desktop-client) | 🛠️ [host it yourself](#-the-web-client-today) |
+| [🪟 Windows](#-windows) | 🛠️ [build and run it yourself](#-the-server-on-windows-today) · 🔜 installer with a Windows service | ✅ [installer](#%EF%B8%8F-the-desktop-client) | 🛠️ [host it yourself](#-the-web-client-today) |
 | [🐳 Docker on Windows](#-docker) | 🔜 | — | 🔜 served by the server |
 | [🐳 Docker on Linux](#-docker) | 🔜 | — | 🔜 served by the server |
-| [🗄️ UGREEN NAS](#-ugreen-nas) | 🔜 Docker | — | 🔜 |
-| [🗄️ Synology NAS](#-synology-nas) | 🔜 Container Manager | — | 🔜 |
-| [🗄️ Other NAS and home servers](#-other-nas-and-home-servers) | 🔜 Docker | — | 🔜 |
+| [🗄️ UGREEN NAS](#%EF%B8%8F-ugreen-nas) | 🔜 Docker | — | 🔜 |
+| [🗄️ Synology NAS](#%EF%B8%8F-synology-nas) | 🔜 Container Manager | — | 🔜 |
+| [🗄️ Other NAS and home servers](#%EF%B8%8F-other-nas-and-home-servers) | 🔜 Docker | — | 🔜 |
 | [🍎 macOS](#-macos) | 🔜 Docker Desktop | ❌ no native app | 🛠️ any browser |
 | 📱 Phones and tablets | — | — | 🛠️ any browser |
 
