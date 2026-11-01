@@ -2,6 +2,15 @@
 
 Live view, recording, motion detection and an activity timeline for your RTSP, HTTP and USB cameras, on your own hardware. No cloud, no subscription.
 
+| You are... | Start here |
+|---|---|
+| new, and want to watch and record a few cameras on one PC | [Install CameraWall](Install-CameraWall) |
+| setting up recording for a home or business, watched from several devices | [Install Video Surveillance](Install-Video-Surveillance) |
+| on a Mac, Linux or a NAS | [Platform support](Platform-Support) |
+| tuning detection or recordings | [Settings reference](Settings-Reference), [Motion detection](Motion-Detection) |
+| integrating with the server (REST, events, webhooks) | [Server reference](Server-Reference) |
+| a developer | [Building from source](Building-from-Source), [Architecture](Architecture) |
+
 ## 🧭 Which one do I need?
 
 | | 🖥️ **CameraWall** | 🌍 **Video Surveillance** (server + clients) |
