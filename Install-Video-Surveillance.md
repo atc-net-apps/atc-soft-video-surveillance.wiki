@@ -97,6 +97,8 @@ A server running as SYSTEM cannot reach network shares. Keep the recordings on a
 
 Without HTTPS, passwords and tokens cross the network readable.
 
+Behind a reverse proxy, today's server sees every request as coming from the proxy: the [rate limits](Server-Reference#%EF%B8%8F-limits-caching-and-retries), which count per client address, are then shared by all users, so a few wrong passwords from one person can hold up everyone's sign-in for a while. Reading the proxy's forwarded headers is coming, together with a guide for **IIS as a reverse proxy** in front of the Windows service (the company's certificate, port 443, a host name). The server itself is not meant to run inside IIS: IIS stops and recycles the apps it hosts, and recording must not stop.
+
 #### 📁 Where the server keeps things
 
 Everything is in the data folder, `%ProgramData%\AtcSoft\VideoSurveillance` (or `Storage__DataPath`):
