@@ -174,13 +174,15 @@ services:
     image: ghcr.io/atc-net-apps/atc-video-surveillance:latest   # not published yet
     restart: unless-stopped
     ports:
-      - "5000:8080"                     # the server and its web client at http://<host>:5000
+      - "8585:8585"                     # the server and its web client at http://<host>:8585
     environment:
       - TZ=Europe/Copenhagen            # day folders and the timeline follow the local day
     volumes:
       - ./data:/data                     # settings, users, keys: keep it, back it up
       - /path/to/recordings:/recordings  # the recordings
 ```
+
+The port is 8585, not 5000: Synology uses 5000 for its own web interface, and macOS for AirPlay. If 8585 is taken on your machine, change only the first number, for example `"9585:8585"`.
 
 What the Linux server will and will not do at first:
 
@@ -198,7 +200,7 @@ What the Linux server will and will not do at first:
 | Set-up | Install Docker Desktop, then `docker compose up` | `wsl --install` with Ubuntu, Docker Engine from Docker's repository, then `docker compose up` |
 | Price | Free for personal use, education, open source and small businesses; paid for larger organisations | Free |
 | Records with nobody signed in | No: Docker Desktop starts when you sign in | Yes, with a scheduled task that starts WSL at boot |
-| Other PCs reach it | A firewall rule for port 5000 | Windows 11: WSL's mirrored networking and a firewall rule; Windows 10: a port forwarding rule |
+| Other PCs reach it | A firewall rule for port 8585 | Windows 11: WSL's mirrored networking and a firewall rule; Windows 10: a port forwarding rule |
 | USB cameras, hardware decoding | No | No |
 
 On Windows the [server installer with a Windows service](#-the-server-on-windows-today) (coming) remains the simplest way, and the only one with USB cameras and hardware decoding. Docker is for those who already run Docker, or want the same set-up as on their NAS.
