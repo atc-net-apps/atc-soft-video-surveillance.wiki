@@ -72,7 +72,7 @@ graph BT
     Aspire --> VSApp
 ```
 
-`AtcSoft.Video.Surveillance.Windows` is the optional Windows-only USB layer — Media Foundation device enumeration plus a WMI hot-plug watcher. The Core abstraction (`IUsbCameraEnumerator` / `IUsbCameraWatcher`) lives in `AtcSoft.Video.Surveillance` so non-Windows hosts can compose with `NullUsbCameraEnumerator` / `NullUsbCameraWatcher` and a future V4L2 / AVFoundation implementation can drop in without touching consumers. The `Api` host targets `net10.0-windows` so it can reference `AtcSoft.Video.Surveillance.Windows` directly; Linux and macOS USB support is deferred (it is not on the roadmap).
+`AtcSoft.Video.Surveillance.Windows` is the optional Windows-only USB layer — Media Foundation device enumeration plus a WMI hot-plug watcher. The Core abstraction (`IUsbCameraEnumerator` / `IUsbCameraWatcher`) lives in `AtcSoft.Video.Surveillance` so non-Windows hosts can compose with `NullUsbCameraEnumerator` / `NullUsbCameraWatcher` and a future V4L2 / AVFoundation implementation can drop in without touching consumers. The `Api` host targets `net10.0-windows` on Windows, where it references `AtcSoft.Video.Surveillance.Windows` and `Atc.Video.Engine.DirectX`, and `net10.0` elsewhere (Linux, the Docker image), where those are left out; Linux and macOS USB support is deferred (it is not on the roadmap).
 
 ## 📊 Layered Architecture
 
@@ -240,7 +240,7 @@ sequenceDiagram
 |----------|--------|-------------|
 | **AtcSoft.Video.Surveillance.Api.Contracts** | net10.0 | Auto-generated from `VideoSurveillance.yaml` via atc-rest-api-source-generator. Contains request/response DTOs, handler interfaces (IListCamerasHandler, ICreateCameraHandler, etc.), and the host wiring (`AddVideoSurveillanceApi()` / `MapVideoSurveillanceApi()`). Errors are RFC 9457 ProblemDetails. Shared contract between server and client. |
 | **AtcSoft.Video.Surveillance.Api.Domain** | net10.0 | Handler implementations for all API endpoints. 16 handlers covering Cameras CRUD (8), Layouts CRUD + Apply (5), Recordings (1), Settings (2). Includes mapping extensions for domain-to-DTO conversions. |
-| **AtcSoft.Video.Surveillance.Api** | net10.0 | ASP.NET Core host application. Registers all services (JsonCameraStorageService, JsonApplicationSettingsService, ServerRecordingService, ServerMotionDetectionService, VideoPlayerFactory, StreamingService). Configures CORS, the camera events at `GET /events`, live streams on a lease (`POST /cameras/{id}/stream`), static file serving for HLS streams (`/streams`) and recordings (`/recordings-files`), OpenAPI docs via Scalar. Runs `CameraConnectionService` and `SurveillanceEventBroadcaster` as hosted services. |
+| **AtcSoft.Video.Surveillance.Api** | net10.0-windows on Windows, net10.0 elsewhere | ASP.NET Core host application, a console app or a Windows service, which also serves the web client. Registers all services (JsonCameraStorageService, JsonApplicationSettingsService, ServerRecordingService, ServerMotionDetectionService, VideoPlayerFactory, StreamingService). Configures CORS, the camera events at `GET /events`, live streams on a lease (`POST /cameras/{id}/stream`), static file serving for HLS streams (`/streams`) and recordings (`/recordings-files`), OpenAPI docs via Scalar at `/api-reference`. Thumbnails and previews come from GDI+ on Windows and from FFmpeg (`PictureCodec`) elsewhere. Runs `CameraConnectionService` and `SurveillanceEventBroadcaster` as hosted services. |
 
 ### 🌐 Web UI
 
