@@ -17,6 +17,7 @@ These are read from the server's configuration: `appsettings.json` next to the s
 | `ApiReference:Enabled` | `ApiReference__Enabled` | `true` | Serve the API's description (`/openapi/v1.json`) and its reference (`/api-reference`) |
 | `ReverseProxy:KnownProxies` | `ReverseProxy__KnownProxies__0`, ... or one value with commas | None (this machine is always trusted) | The addresses of reverse proxies whose `X-Forwarded-For` and `X-Forwarded-Proto` the server believes (see [Behind a reverse proxy](#behind-a-reverse-proxy)) |
 | `ReverseProxy:KnownNetworks` | `ReverseProxy__KnownNetworks__0`, ... or one value with commas | None | The same for whole networks, such as `172.16.0.0/12` |
+| `PathBase` | `PathBase` | None (the root) | The path the server lives under behind a proxy that passes the path on, such as `/surveillance` (see [Behind a reverse proxy](#behind-a-reverse-proxy)) |
 | `Setup:LogCode` | `Setup__LogCode` | `false` (`true` in the Docker image) | Write the first admin's setup code into the log, not only where it is (see [The first admin](#the-first-admin)) |
 | `Webhooks:Endpoints` | `Webhooks__Endpoints__0__Url`, ... | None | Where camera events are posted — see [Webhooks](#-webhooks) |
 | `Video:HardwareDecoding` | `Video__HardwareDecoding` | `false` | Decode the cameras' video on the graphics card (D3D11VA) instead of the processor. The server decodes every picture of a recorded camera for its activity index, so this takes most of that work off the processor. A camera the card cannot decode is decoded on the processor; the log says which is used at start |
@@ -117,6 +118,18 @@ Give the server an HTTPS address (`--urls https://+:8586`, a Kestrel endpoint wi
 A reverse proxy (IIS, Caddy, nginx, a NAS's own) says which client it calls for in `X-Forwarded-For`, and whether that client came over HTTPS in `X-Forwarded-Proto`. The server believes them only from a proxy it trusts: this machine always (IIS or a proxy on the same PC needs no setting), others named in `ReverseProxy:KnownProxies` or `ReverseProxy:KnownNetworks`. The client's own address then counts for the rate limits, so the people behind the proxy do not share one limit, and a request that came over HTTPS is not sent to HTTPS again. A caller that is no trusted proxy cannot claim another address: its headers are ignored. A value that is no address or network stops the server at start, naming the value.
 
 The proxy must pass `/events` on as it comes (no response buffering) and keep the query string (`?media=`).
+
+**Under a path of the proxy's site** (`https://nas.example/surveillance/`): a proxy that takes the path off says which in `X-Forwarded-Prefix` (trusted proxies only); for one that passes the path on, set `PathBase=/surveillance`. The web client's page then gets `<base href="/surveillance/">`, and its pages, files, API calls, live streams and recordings all stay below it. In Caddy:
+
+```
+handle_path /surveillance/* {
+    reverse_proxy localhost:8585 {
+        header_up X-Forwarded-Prefix /surveillance
+    }
+}
+```
+
+The desktop client connects to the server's own address (`http://server:8585`) or to a proxy at a host name of its own, not under a path.
 
 ---
 
