@@ -35,7 +35,7 @@ Use it to run a second server on the same machine, or to keep the server's data 
 
 ```powershell
 $env:Storage__DataPath = "D:\Surveillance"
-.\AtcSoft.Video.Surveillance.Api.exe --urls http://localhost:8586
+.\AtcSoft.Video.Surveillance.Api.exe --urls http://localhost:8587
 ```
 
 The log folder is decided before the rest of the configuration is read. For the debug log to follow the data folder, give `Storage:DataPath` as an environment variable or on the command line, not only in `appsettings.json`.
