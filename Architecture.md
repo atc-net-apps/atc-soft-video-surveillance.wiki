@@ -266,7 +266,7 @@ sequenceDiagram
 
 | Assembly | SDK | Description |
 |----------|-----|-------------|
-| **AtcSoft.Video.Surveillance.Installer** | WixToolset.Sdk 5.0.2 | WiX MSI installer for the desktop application. Auto-harvests published binaries via WiX Heat. Produces x64 Windows Installer package with Start Menu and Desktop shortcuts. Built via command line only (excluded from Visual Studio solution). |
+| **AtcSoft.Video.Surveillance.Client.Installer** | WixToolset.Sdk 5.0.2 | WiX MSI installer for the desktop application. Auto-harvests published binaries via WiX Heat. Produces x64 Windows Installer package with Start Menu and Desktop shortcuts. Built via command line only (excluded from Visual Studio solution). |
 
 ## 🛠️ Key Technology Stack
 
