@@ -10,8 +10,14 @@ These are read from the server's configuration: `appsettings.json` next to the s
 
 | Key | Environment variable | Default | Purpose |
 |---|---|---|---|
-| `Storage:DataPath` | `Storage__DataPath` | `%ProgramData%\AtcSoft\VideoSurveillance` | The folder the server keeps its own files in |
-| `Cors:AllowedOrigins` | `Cors__AllowedOrigins__0`, ... | The local web client addresses | Which web addresses may call the API |
+| `Urls` (`--urls`) | `ASPNETCORE_URLS` | `http://localhost:8585` | Where the server listens. Without an address of its own it answers this machine only, on port 8585 (5000 is taken by Synology and by macOS). `--urls http://+:8585` answers the network; the Windows service and the Docker image do that |
+| `Storage:DataPath` | `Storage__DataPath` | `%ProgramData%\AtcSoft\VideoSurveillance` on Windows, `~/.local/share/atcsoft-video-surveillance` elsewhere, `/data` in the Docker image | The folder the server keeps its own files in |
+| `Cors:AllowedOrigins` | `Cors__AllowedOrigins__0`, ... | `http://localhost:8585`, `https://localhost:8586` | Which other web addresses may call the API. The web client the server serves itself needs no entry |
+| `WebClient:Enabled` | `WebClient__Enabled` | `true` | Serve the web client from the server's own address (see [Web client](#-web-client-and-api-reference)). `false` for a web client hosted elsewhere |
+| `ApiReference:Enabled` | `ApiReference__Enabled` | `true` | Serve the API's description (`/openapi/v1.json`) and its reference (`/api-reference`) |
+| `ReverseProxy:KnownProxies` | `ReverseProxy__KnownProxies__0`, ... or one value with commas | None (this machine is always trusted) | The addresses of reverse proxies whose `X-Forwarded-For` and `X-Forwarded-Proto` the server believes (see [Behind a reverse proxy](#behind-a-reverse-proxy)) |
+| `ReverseProxy:KnownNetworks` | `ReverseProxy__KnownNetworks__0`, ... or one value with commas | None | The same for whole networks, such as `172.16.0.0/12` |
+| `Setup:LogCode` | `Setup__LogCode` | `false` (`true` in the Docker image) | Write the first admin's setup code into the log, not only where it is (see [The first admin](#the-first-admin)) |
 | `Webhooks:Endpoints` | `Webhooks__Endpoints__0__Url`, ... | None | Where camera events are posted — see [Webhooks](#-webhooks) |
 | `Video:HardwareDecoding` | `Video__HardwareDecoding` | `false` | Decode the cameras' video on the graphics card (D3D11VA) instead of the processor. The server decodes every picture of a recorded camera for its activity index, so this takes most of that work off the processor. A camera the card cannot decode is decoded on the processor; the log says which is used at start |
 
@@ -27,7 +33,7 @@ Use it to run a second server on the same machine, or to keep the server's data 
 
 ```powershell
 $env:Storage__DataPath = "D:\Surveillance"
-.\AtcSoft.Video.Surveillance.Api.exe --urls http://localhost:5000
+.\AtcSoft.Video.Surveillance.Api.exe --urls http://localhost:8586
 ```
 
 The log folder is decided before the rest of the configuration is read. For the debug log to follow the data folder, give `Storage:DataPath` as an environment variable or on the command line, not only in `appsettings.json`.
@@ -54,7 +60,9 @@ Every operation needs a signed-in user or an API key; only the sign-in itself (`
 
 ### The first admin
 
-A server without users writes a one-time code to `setup-code.txt` in its data folder and logs where it is (never the code). The first client to connect asks for it: whoever can read the server's data folder makes the first admin (`POST /auth/setup`). The file is deleted once the admin exists.
+A server without users writes a one-time code to `setup-code.txt` in its data folder and logs where it is, not the code: a log may be read by more people than the data folder. The first client to connect asks for it: whoever can read the server's data folder makes the first admin (`POST /auth/setup`). The file is deleted once the admin exists.
+
+Where the log is the way in, `Setup:LogCode=true` writes the code into the log too, once at each start while there is no user. The Docker image sets it: a NAS shows a container's log, not its files (`docker compose logs` shows it as well).
 
 ### Sessions
 
@@ -100,7 +108,31 @@ The camera passwords in `cameras.json` and the webhook secrets in `webhooks.json
 
 ### HTTPS
 
-Give the server an HTTPS address (`--urls https://+:5001`, a Kestrel endpoint with a certificate, or `https_port` behind a proxy that ends HTTPS) and it sends plain HTTP on to HTTPS and tells browsers to stay there (HSTS; not for `localhost`). Not in Development, where Aspire also hands the clients the plain address. Give the clients the `https://` address: an HTTP client does not send the `Authorization` header on to a redirected address. Without HTTPS, the tokens, and the media token in the addresses, cross the network readable.
+Give the server an HTTPS address (`--urls https://+:8586`, a Kestrel endpoint with a certificate, or `https_port` behind a proxy that ends HTTPS) and it sends plain HTTP on to HTTPS and tells browsers to stay there (HSTS; not for `localhost`). Not in Development, where Aspire also hands the clients the plain address. Give the clients the `https://` address: an HTTP client does not send the `Authorization` header on to a redirected address. Without HTTPS, the tokens, and the media token in the addresses, cross the network readable.
+
+### Behind a reverse proxy
+
+A reverse proxy (IIS, Caddy, nginx, a NAS's own) says which client it calls for in `X-Forwarded-For`, and whether that client came over HTTPS in `X-Forwarded-Proto`. The server believes them only from a proxy it trusts: this machine always (IIS or a proxy on the same PC needs no setting), others named in `ReverseProxy:KnownProxies` or `ReverseProxy:KnownNetworks`. The client's own address then counts for the rate limits, so the people behind the proxy do not share one limit, and a request that came over HTTPS is not sent to HTTPS again. A caller that is no trusted proxy cannot claim another address: its headers are ignored. A value that is no address or network stops the server at start, naming the value.
+
+The proxy must pass `/events` on as it comes (no response buffering) and keep the query string (`?media=`).
+
+---
+
+## 🌐 Web client and API reference
+
+The server serves the web client from its own address: `http://<server>:8585` in any browser, phone included. The client's pages share addresses with the API (`/cameras`, `/recordings`, ...): a browser loading a page asks for it as a navigation (`Sec-Fetch-Mode: navigate`), which the API never gets from its clients, so that is answered with the web client and every other request reaches the API. The page is never cached, so a new server brings its new web client. The client calls the server it was loaded from; `ApiBaseAddress` in its `appsettings.json` points it elsewhere when it is hosted apart (`WebClient:Enabled=false` on the server then).
+
+The API's description is at `/openapi/v1.json` and a reference to try it in at `/api-reference`. `ApiReference:Enabled=false` hides both.
+
+---
+
+## 🪟 As a Windows service
+
+The same exe runs as a console app or, started by the service control manager, as the Windows service `AtcSoftVideoSurveillance`. A service starts in the system folder; the server then takes its own folder for the web client and `appsettings.json`.
+
+The server's MSI installs it so, self-contained with FFmpeg 9: under its own virtual account `NT SERVICE\AtcSoftVideoSurveillance` (no password, only the rights it is given), starting with Windows and again after a crash, listening on `http://+:8585` (`msiexec /i ... PORT=9000` for another port), with that port open in the firewall for private and domain networks. The data folder stays `%ProgramData%\AtcSoft\VideoSurveillance`, so the data of a server started by hand is kept, and the service's account is given its files, the secrets included. A Start menu link opens the web client.
+
+A virtual account reaches a network share as the computer (`DOMAIN\PC$`). For recordings on a NAS share, give the computer write access to the share, or run the service as a named user (*Services* > *Log On*) and give that user the data folder.
 
 ---
 
@@ -163,7 +195,7 @@ The specification is validated `Strict`. Where a rule does not fit one operation
 `GET /events` carries the camera events - connection, recording, motion and USB - as one stream of Server-Sent Events. It is how the server tells the clients what happens. Both clients read them here (the WPF client with `SurveillanceEventService`, the web client with `EventStreamService`):
 
 ```bash
-curl -N "http://localhost:5000/events?cameraId=47c2d0ad-b1c1-424f-91de-70d7ef99b279"
+curl -N "http://localhost:8585/events?cameraId=47c2d0ad-b1c1-424f-91de-70d7ef99b279"
 ```
 
 ```text
@@ -205,7 +237,7 @@ The files themselves are fetched from `/recordings-files/{filePath}` and `/recor
 | `404` | There is no such recording |
 | `400` | The path does not name a recording: it leads out of the recording folder, is a full path, or is a thumbnail or any other file. Nothing is touched |
 
-The server makes a thumbnail for every recording file, the way the standalone app does: one picture or a 2 x 2 grid (the *Thumbnail tiles* setting), stored next to the video or in `thumbnails\` (the *Keep thumbnails in a separate folder* setting). Thumbnails are drawn with GDI+, so a server that is not running on Windows records without them.
+The server makes a thumbnail for every recording file, the way the standalone app does: one picture or a 2 x 2 grid (the *Thumbnail tiles* setting), stored next to the video or in `thumbnails\` (the *Keep thumbnails in a separate folder* setting). Thumbnails and preview pictures are drawn with GDI+ on Windows and with FFmpeg elsewhere (Linux, macOS, the Docker image): the same pictures and files.
 
 Beside every recording file the server writes its **activity index**, `{file}.activity.jsonl`: one line for every analysed second, with how much of the picture differed from the learnt scene and how many moving things were followed. A camera that is recorded is analysed (two to four pictures a second) even when it is not watched for motion; that analysis reports no motion, so no badge, webhook or motion recording comes of it. A recording analysed afterwards (*Analyse recording*) is read from its start with no learnt scene, so its first 3 s only teach the scene and show nothing moving (`RecordingAnalysis.WarmUpSeconds`). The index moves, is protected and is deleted with its recording; one whose video was never made (a recording that ended before its first picture) is removed when it ends.
 
@@ -266,7 +298,7 @@ A camera with *record on motion* on (the application's setting, or the camera's 
 - **Changed settings:** motion settings changed while the server runs (the application's or a camera's own) reach a watched camera within about 30 seconds, at its next quiet moment, so a motion going on is not cut.
 - **How it looks:** up to four pictures a second, compared with the same analysis as the desktop app, at the analysis size from the settings. A higher analysis frame rate in the settings is capped at four.
 - **Cost:** each analysed picture is captured as a PNG and decoded again. Two USB cameras at 1280x720, both watched and recorded (which for a USB camera includes encoding), used about 1.4 processor cores.
-- **Windows only:** the pictures are decoded with GDI+. On another platform the server logs that motion detection is not available and runs without it.
+- **Every platform:** the detector reads the engine's small grey pictures of the stream, on Windows, Linux and in the Docker image alike.
 - **Settings are read when a camera starts being watched.** A change to the motion settings reaches a camera the next time it is opened; turning record-on-motion on or off takes effect within half a minute.
 - **USB cameras:** a watched USB camera is held by the server; the web client's live view of it is served from the same open pipeline.
 - **Starting a recording by hand** for a watched camera opens the camera a second time. That works for a network camera and fails for a USB camera.
