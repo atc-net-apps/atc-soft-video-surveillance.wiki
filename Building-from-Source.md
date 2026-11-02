@@ -31,7 +31,7 @@ docker buildx build --platform linux/arm64 -t atc-soft-video-surveillance-server
 
 ## 📦 Build and try the server MSI
 
-The MSI packs whatever is in `publish-server`, so publish again after every change, or the MSI installs the server from before it. In PowerShell, from the repository folder:
+The MSI packs whatever is in `publish-server`, so publish again after every change, or the MSI installs the server from before it. In an ordinary PowerShell (no administrator rights needed to build), from the repository folder:
 
 ```powershell
 # 1. The server, self-contained, as the release publishes it
@@ -48,7 +48,7 @@ Copy-Item "$($ffmpeg.FullName)\bin\*.dll", "$($ffmpeg.FullName)\bin\ffmpeg.exe" 
 dotnet build setup/AtcSoft.Video.Surveillance.Server.Installer/AtcSoft.Video.Surveillance.Server.Installer.wixproj -c Release -p:PublishDir="$PWD/publish-server"
 ```
 
-Install it by double-clicking it. An installed server is upgraded in place, and its data folder (`%ProgramData%\AtcSoft\VideoSurveillance`) is kept. Then check:
+Install it by double-clicking it; Windows asks for administrator rights (a UAC prompt), as for any program installed for all users. An installed server is upgraded in place, and its data folder (`%ProgramData%\AtcSoft\VideoSurveillance`) is kept. Then check:
 
 1. The last page has **Open AtcSoft Video Surveillance in the browser** ticked; *Finish* opens `http://localhost:8585`.
 2. A server without users asks for the first admin's user name and password, with no setup code: the browser runs on the server itself.
@@ -57,7 +57,20 @@ Install it by double-clicking it. An installed server is upgraded in place, and 
 5. A forgotten password, in a PowerShell started with *Run as administrator*: `& "C:\Program Files\AtcSoft\Video Surveillance Server\AtcSoft.Video.Surveillance.Api.exe" --reset-password <user>` stops the service, prints a new password and starts the service again.
 6. Uninstalling (*Settings* > *Apps*) removes the service and the firewall rules and keeps the data folder.
 
-To start over with no users, stop the service in an administrator PowerShell and move `accounts.json` and `accounts.json.bak` out of the data folder; the next start makes a new setup code. Pull requests build the MSI the same way and install, check and uninstall it unattended on a Windows runner (`pr-validation.yml`); the installer's pages and the browser are seen only by hand.
+To start over with no users, stop the service in a PowerShell started with *Run as administrator* and move `accounts.json` and `accounts.json.bak` out of the data folder; the next start makes a new setup code. Pull requests build the MSI the same way and install, check and uninstall it unattended on a Windows runner (`pr-validation.yml`); the installer's pages and the browser are seen only by hand.
+
+> [!IMPORTANT]
+> **🔑 Administrator rights.** A program you start by double-clicking, or a PowerShell opened the usual way, runs *without* them even when your account is an administrator; Windows then answers "Access is denied" or "Cannot open service". Start PowerShell or Notepad with right-click > *Run as administrator* (the title bar says *Administrator*) for:
+>
+> | What | Why |
+> |---|---|
+> | Installing, upgrading or uninstalling the MSI | It installs a service and firewall rules for the whole PC (Windows asks by itself) |
+> | `Stop-Service`, `Start-Service`, `Restart-Service AtcSoftVideoSurveillance` | Only administrators may control a service (`Get-Service` works without) |
+> | Reading `setup-code.txt`, `accounts.json` or `signing.key` in the data folder | The server keeps its secrets from the PC's other users |
+> | Moving `accounts.json` aside to start over | The same |
+> | `--reset-password <user>` | It reads the users and stops and starts the service |
+>
+> Not needed: building, publishing, `dotnet test`, opening `http://localhost:8585`, or creating the first admin in the browser on the server.
 
 ## 🧪 Tests
 
