@@ -19,6 +19,7 @@ These are read from the server's configuration: `appsettings.json` next to the s
 | `ReverseProxy:KnownNetworks` | `ReverseProxy__KnownNetworks__0`, ... or one value with commas | None | The same for whole networks, such as `172.16.0.0/12` |
 | `PathBase` | `PathBase` | None (the root) | The path the server lives under behind a proxy that passes the path on, such as `/surveillance` (see [Behind a reverse proxy](#behind-a-reverse-proxy)) |
 | `Setup:LogCode` | `Setup__LogCode` | `false` (`true` in the Docker image) | Write the first admin's setup code into the log, not only where it is (see [The first admin](#the-first-admin)) |
+| `Setup:AllowLocal` | `Setup__AllowLocal` | `true` (`false` in the Docker image) | A browser on the server's own machine creates the first admin without the setup code (see [The first admin](#the-first-admin)) |
 | `Webhooks:Endpoints` | `Webhooks__Endpoints__0__Url`, ... | None | Where camera events are posted — see [Webhooks](#-webhooks) |
 | `Video:HardwareDecoding` | `Video__HardwareDecoding` | `false` | Decode the cameras' video on the graphics card (D3D11VA) instead of the processor. The server decodes every picture of a recorded camera for its activity index, so this takes most of that work off the processor. A camera the card cannot decode is decoded on the processor; the log says which is used at start |
 
@@ -49,6 +50,7 @@ The data folder also holds the server's security files. Keep them with the rest 
 | `signing.key` | The key the access tokens are signed with. Deleting it signs everyone out |
 | `keys\` | The keys the camera passwords and webhook secrets are encrypted with. Without it they cannot be read: the server logs which camera or receiver lost its secret, and it has to be entered again |
 | `setup-code.txt` | The one-time code that creates the first admin. Only there while the server has no user |
+| `server.lock` | Held by the running server, so `--reset-password` knows it runs |
 | `audit.log` | Who changed what |
 
 The default data folder, `%ProgramData%\AtcSoft\VideoSurveillance`, is shared: every user of the machine may read it, and the desktop client's installer lets them change it. So the server gives `accounts.json` (and its `.bak`), `signing.key`, `setup-code.txt` and the `keys\` folder access of their own: the local system, the administrators and the account the server runs as, nothing inherited from the folder. It does this when it writes them, and at every start for files an older version wrote. Where that is not possible (a share that does not support it), it logs a warning; then give the server a data folder of its own with `Storage:DataPath`.
@@ -63,9 +65,33 @@ Every operation needs a signed-in user or an API key; only the sign-in itself (`
 
 ### The first admin
 
-A server without users writes a one-time code to `setup-code.txt` in its data folder and logs where it is, not the code: a log may be read by more people than the data folder. The first client to connect asks for it: whoever can read the server's data folder makes the first admin (`POST /auth/setup`). The file is deleted once the admin exists.
+A server without users asks the first client for a user name and a password, and that user becomes the first admin (`POST /auth/setup`). There is no default user or password.
 
-Where the log is the way in, `Setup:LogCode=true` writes the code into the log too, once at each start while there is no user. The Docker image sets it: a NAS shows a container's log, not its files (`docker compose logs` shows it as well).
+**On the server's own machine** that is all: open `http://localhost:8585` in a browser there (the server MSI does so on its last page) and choose the name and password. Whoever sits at the server could read the setup code anyway.
+
+**From anywhere else** the client also asks for a one-time **setup code**. A server without users writes it to `setup-code.txt` in its data folder and logs where it is, not the code: a log may be read by more people than the data folder. Only administrators can read the file on Windows, so open it from a PowerShell or Notepad started with *Run as administrator* (`Get-Content $env:ProgramData\AtcSoft\VideoSurveillance\setup-code.txt`). The file is deleted once the admin exists. `GET /auth/setup` tells a client whether it needs the code (`setupCodeRequired`) and the name of the file (`setupCodeFile`).
+
+A request counts as local only when it came over the loopback connection with no `X-Forwarded-*` or `Forwarded` header: a reverse proxy on the same machine connects from there too, and its visitors need the code. A proxy on the same machine that sends none of those headers cannot be told from a local browser; for such a server set `Setup:AllowLocal=false`, and everyone needs the code.
+
+Where the log is the way in, `Setup:LogCode=true` writes the code into the log too, once at each start while there is no user. The Docker image sets it: a NAS shows a container's log, not its files (`docker compose logs` shows it as well). The image also sets `Setup:AllowLocal=false`: no browser runs in the container, and a proxy sharing its network would look like one.
+
+### A forgotten password
+
+An admin changes another user's password from the users page. When the only admin forgot theirs, give them a new one on the server, where the data folder is:
+
+```powershell
+# Windows, in a PowerShell started with "Run as administrator"
+& "C:\Program Files\AtcSoft\Video Surveillance Server\AtcSoft.Video.Surveillance.Api.exe" --reset-password admin
+```
+
+```bash
+# Docker: with the server stopped, in the same volume
+docker compose stop video-surveillance
+docker compose run --rm video-surveillance --reset-password admin
+docker compose start video-surveillance
+```
+
+It writes a new password for the user to the console (never to the log) and ends the user's sessions; sign in with it and choose your own. The server keeps its users in memory and would write over the change, so it must not run meanwhile: on Windows the service is stopped and started again around it; elsewhere a running server (it holds `server.lock` in the data folder) is refused.
 
 ### Sessions
 
@@ -145,7 +171,7 @@ The API's description is at `/openapi/v1.json` and a reference to try it in at `
 
 The same exe runs as a console app or, started by the service control manager, as the Windows service `AtcSoftVideoSurveillance`. A service starts in the system folder; the server then takes its own folder for the web client and `appsettings.json`.
 
-The server's MSI installs it so, self-contained with FFmpeg 9: under its own virtual account `NT SERVICE\AtcSoftVideoSurveillance` (no password, only the rights it is given), starting with Windows and again after a crash, listening on `http://+:8585` (`msiexec /i ... PORT=9000` for another port), with that port open in the firewall for private and domain networks. The data folder stays `%ProgramData%\AtcSoft\VideoSurveillance`, so the data of a server started by hand is kept, and the service's account is given its files, the secrets included. A Start menu link opens the web client.
+The server's MSI installs it so, self-contained with FFmpeg 9: under its own virtual account `NT SERVICE\AtcSoftVideoSurveillance` (no password, only the rights it is given), starting with Windows and again after a crash, listening on `http://+:8585` (`msiexec /i ... PORT=9000` for another port), with that port open in the firewall for private and domain networks. Its last page opens the web client, where you choose the first admin's name and password (see [The first admin](#the-first-admin)). The data folder stays `%ProgramData%\AtcSoft\VideoSurveillance`, so the data of a server started by hand is kept, and the service's account is given its files, the secrets included. A Start menu link opens the web client.
 
 A virtual account reaches a network share as the computer (`DOMAIN\PC$`). For recordings on a NAS share, give the computer write access to the share, or run the service as a named user (*Services* > *Log On*) and give that user the data folder.
 
