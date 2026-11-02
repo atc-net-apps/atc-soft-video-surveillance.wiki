@@ -168,7 +168,7 @@ Streams you started in the live view start again by themselves after a camera or
 
 What is coming, and in which order, is in [platform support](Platform-Support#coming).
 
-What it is planned to look like (a sketch; nothing is published yet):
+What it will look like (the repository's `compose.yaml`; the image is not published yet):
 
 ```yaml
 services:
@@ -178,18 +178,24 @@ services:
     ports:
       - "8585:8585"                     # the server and its web client at http://<host>:8585
     environment:
-      - TZ=Europe/Copenhagen            # day folders and the timeline follow the local day
+      TZ: Europe/Copenhagen             # day folders and the timeline follow the local day
     volumes:
-      - ./data:/data                     # settings, users, keys: keep it, back it up
-      - /path/to/recordings:/recordings  # the recordings
+      - video-surveillance-data:/data   # settings, users, keys and the recordings: keep it, back it up
+
+volumes:
+  video-surveillance-data:
 ```
+
+- **The first admin:** the container's log shows the setup code while the server has no user (`docker compose logs video-surveillance`, or the log view of the NAS's Docker app).
+- **Recordings on a disk of their own:** mount it, for example `- /volume1/surveillance:/recordings`, and set the recording folder to `/recordings` in the settings. The image runs as user 1654, which must be able to write there.
+- **HTTPS:** the compose file has an optional Caddy in front (`--profile https` with `SITE_ADDRESS=` your host name), with a certificate of its own.
 
 The port is 8585, not 5000: Synology uses 5000 for its own web interface, and macOS for AirPlay. If 8585 is taken on your machine, change only the first number, for example `"9585:8585"`.
 
 What the Linux server will and will not do at first:
 
 - ✅ Network cameras (RTSP, HTTP, HTTPS), recording, live view, users and roles, events, webhooks, *Analyse recording*
-- ✅ Live motion detection, the activity index, thumbnails and preview pictures (planned from the first release: Windows imaging is replaced for it)
+- ✅ Live motion detection, the activity index, thumbnails and preview pictures
 - ❌ USB cameras on the server (Windows only for now)
 - ❌ Hardware decoding (the image decodes on the processor)
 
