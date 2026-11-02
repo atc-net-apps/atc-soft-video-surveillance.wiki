@@ -264,7 +264,7 @@ only when it includes snapshots (`cleanupIncludeSnapshots`, off by default).
 Read the server's event stream (`GET /events`, Server-Sent Events); see [Server reference](Server-Reference#-events) for resuming after a drop:
 
 ```javascript
-const events = new EventSource("http://localhost:5000/events");
+const events = new EventSource("http://localhost:8585/events");
 
 events.onmessage = (message) => {
     const event = JSON.parse(message.data);

@@ -45,7 +45,7 @@ graph BT
     VSApp["VideoSurveillance.Wpf.App<br/><i>net10.0-windows</i>"]
     Contracts["Api.Contracts<br/><i>net10.0</i>"]
     Domain["Api.Domain<br/><i>net10.0</i>"]
-    API["Api<br/><i>net10.0-windows</i>"]
+    API["Api<br/><i>net10.0-windows / net10.0</i>"]
     Blazor["Blazor.App<br/><i>net10.0</i>"]
     Aspire["Aspire<br/><i>net10.0</i>"]
 
@@ -252,7 +252,7 @@ sequenceDiagram
 
 | Assembly | Target | Description |
 |----------|--------|-------------|
-| **AtcSoft.Video.Surveillance.Aspire** | net10.0 | .NET Aspire AppHost for distributed orchestration. Starts the API on port 5000, then the Blazor.App and Wpf.App with API service references. Provides Aspire dashboard for monitoring, logs, traces, and health checks. |
+| **AtcSoft.Video.Surveillance.Aspire** | net10.0 | .NET Aspire AppHost for distributed orchestration. Starts the API on port 8585, then the Blazor.App and Wpf.App with API service references. Provides Aspire dashboard for monitoring, logs, traces, and health checks. |
 
 ### ✅ Testing
 
