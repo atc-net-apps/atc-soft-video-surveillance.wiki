@@ -173,7 +173,7 @@ What it will look like (the repository's `compose.yaml`; the image is not publis
 ```yaml
 services:
   video-surveillance:
-    image: ghcr.io/atc-net-apps/atc-video-surveillance:latest   # not published yet
+    image: ghcr.io/atc-net-apps/atc-soft-video-surveillance-server:latest   # not published yet
     restart: unless-stopped
     ports:
       - "8585:8585"                     # the server and its web client at http://<host>:8585

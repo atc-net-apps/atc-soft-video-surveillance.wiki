@@ -26,7 +26,7 @@ dotnet run --project src/AtcSoft.Video.Surveillance.Api
 
 # The server in Docker (Linux), as compose.yaml runs it; the arm64 image builds on an x64 PC without emulation
 docker compose up -d --build
-docker buildx build --platform linux/arm64 -t atc-video-surveillance:arm64 --load .
+docker buildx build --platform linux/arm64 -t atc-soft-video-surveillance-server:arm64 --load .
 
 # The server MSI, from a self-contained publish
 dotnet publish src/AtcSoft.Video.Surveillance.Api -c Release -r win-x64 --self-contained true -o publish-server
@@ -39,8 +39,8 @@ dotnet build setup/AtcSoft.Video.Surveillance.Server.Installer/AtcSoft.Video.Sur
 dotnet test
 
 # The engine and server tests on Linux, with the pinned FFmpeg 9 (as pull requests run them)
-docker build -f docker/tests.Dockerfile -t atc-video-surveillance-tests .
-docker run --rm atc-video-surveillance-tests
+docker build -f docker/tests.Dockerfile -t atc-soft-video-surveillance-tests .
+docker run --rm atc-soft-video-surveillance-tests
 ```
 
 The server builds for `net10.0-windows` on Windows and for `net10.0` elsewhere; a test that checks something only Windows has (file access lists, drive letters, the graphics card) skips there.
