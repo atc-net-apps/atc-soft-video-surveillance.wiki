@@ -27,11 +27,37 @@ dotnet run --project src/AtcSoft.Video.Surveillance.Api
 # The server in Docker (Linux), as compose.yaml runs it; the arm64 image builds on an x64 PC without emulation
 docker compose up -d --build
 docker buildx build --platform linux/arm64 -t atc-soft-video-surveillance-server:arm64 --load .
-
-# The server MSI, from a self-contained publish
-dotnet publish src/AtcSoft.Video.Surveillance.Api -c Release -r win-x64 --self-contained true -o publish-server
-dotnet build setup/AtcSoft.Video.Surveillance.Server.Installer/AtcSoft.Video.Surveillance.Server.Installer.wixproj -c Release -p:PublishDir=$PWD/publish-server
 ```
+
+## 📦 Build and try the server MSI
+
+The MSI packs whatever is in `publish-server`, so publish again after every change, or the MSI installs the server from before it. In PowerShell, from the repository folder:
+
+```powershell
+# 1. The server, self-contained, as the release publishes it
+Remove-Item publish-server -Recurse -Force -ErrorAction SilentlyContinue
+dotnet publish src/AtcSoft.Video.Surveillance.Api -c Release -r win-x64 --self-contained true -o publish-server
+
+# 2. FFmpeg 9 next to it: the service stops without it. Taken from where the apps install it
+#    (run one of them once, or the server with --install-ffmpeg, if the folder is not there)
+$ffmpeg = Get-ChildItem "$env:ProgramData\AtcSoft\ffmpeg" -Directory | Sort-Object Name -Descending | Select-Object -First 1
+New-Item -ItemType Directory publish-server\ffmpeg -Force | Out-Null
+Copy-Item "$($ffmpeg.FullName)\bin\*.dll", "$($ffmpeg.FullName)\bin\ffmpeg.exe" publish-server\ffmpeg\
+
+# 3. The MSI, in setup\AtcSoft.Video.Surveillance.Server.Installer\bin\Release
+dotnet build setup/AtcSoft.Video.Surveillance.Server.Installer/AtcSoft.Video.Surveillance.Server.Installer.wixproj -c Release -p:PublishDir="$PWD/publish-server"
+```
+
+Install it by double-clicking it. An installed server is upgraded in place, and its data folder (`%ProgramData%\AtcSoft\VideoSurveillance`) is kept. Then check:
+
+1. The last page has **Open AtcSoft Video Surveillance in the browser** ticked; *Finish* opens `http://localhost:8585`.
+2. A server without users asks for the first admin's user name and password, with no setup code: the browser runs on the server itself.
+3. From another PC, `http://<this-pc>:8585` answers (the MSI opened the port for private and domain networks), and before the first admin exists it asks for the setup code too.
+4. The service `AtcSoftVideoSurveillance` runs (`Get-Service AtcSoftVideoSurveillance`), and again after a restart of the PC.
+5. A forgotten password, in a PowerShell started with *Run as administrator*: `& "C:\Program Files\AtcSoft\Video Surveillance Server\AtcSoft.Video.Surveillance.Api.exe" --reset-password <user>` stops the service, prints a new password and starts the service again.
+6. Uninstalling (*Settings* > *Apps*) removes the service and the firewall rules and keeps the data folder.
+
+To start over with no users, stop the service in an administrator PowerShell and move `accounts.json` and `accounts.json.bak` out of the data folder; the next start makes a new setup code. Pull requests build the MSI the same way and install, check and uninstall it unattended on a Windows runner (`pr-validation.yml`); the installer's pages and the browser are seen only by hand.
 
 ## 🧪 Tests
 
