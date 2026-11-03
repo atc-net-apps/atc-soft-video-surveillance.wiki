@@ -30,7 +30,7 @@ The camera remembers its hub and its id on the hub (`connection.hub` in `cameras
 | Version | Sign-in |
 |---|---|
 | motionEye **0.44 and later** | The admin user and password; a session for each call |
-| motionEye **before 0.44**, and every **motionEyeOS** (its last release, 2020, has motionEye 0.42) | No sign-in for other programs: each request is signed with the password, the way motionEye's own pages do. It works, and the camera form warns that this way is **less secure** (it had security holes, closed in motionEye 0.44.0). Update to motionEye 0.44 or later where you can |
+| motionEye **before 0.44**, and every **motionEyeOS** (its last release, from 2020, has an older motionEye) | No sign-in for other programs: each request is signed with the password, the way motionEye's own pages do. It works, and the camera form warns that this way is **less secure** (it had security holes, closed in motionEye 0.44.0). Update to motionEye 0.44 or later where you can |
 
 The hub's admin password is used only to list the cameras and is not saved. With motionEye 0.44 and later it goes to the hub as you typed it, so over plain `http://` anyone on the network path can read it: use the hub on your own network, or behind HTTPS. The camera keeps only its stream's user and password, encrypted like any camera password.
 
