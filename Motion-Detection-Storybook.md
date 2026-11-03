@@ -293,7 +293,7 @@ dotnet run --project sample/BoundingBoxWpfApp -- --sweep test/AtcSoft.Video.Surv
 
 ### 🟥 Where the boxes should be
 
-The verdicts above say whether a picture is boxed right, not how far a box is off. For that, `tools/BoundingBoxReview` (a WPF tool) runs a recording through the detector as CameraWall does live, with the `settings.json` found beside it (copy a CameraWall data folder as it is), and makes a picture every few seconds with the detector's boxes in yellow. Drag a red box around everything that should be boxed; the boxes are saved as coordinates in `boxes.json` and drawn into the picture. *Compare* writes `compare.md`: per box the overlap (IoU), the detector's box size against yours, and how far each edge lies outside yours; what it missed, and what it boxed that you did not. See its README.
+The verdicts above say whether a picture is boxed right, not how far a box is off. For that, `tools/BoundingBoxReview` (a WPF tool) runs a recording through the detector as CameraWall does live, with the `settings.json` found beside it (copy a CameraWall data folder as it is), and makes a picture every few seconds with the detector's boxes in yellow. Drag a red box around everything that should be boxed; the boxes are saved as coordinates in `boxes.json` and drawn into the picture. A comment per picture says what you see ("the cat is sitting very still"); an empty one means nothing new since the picture before. *Compare* writes `compare.md`: per box the overlap (IoU), the detector's box size against yours, and how far each edge lies outside yours; what it missed, and what it boxed that you did not. See its README.
 
 ```powershell
 dotnet run --project tools/BoundingBoxReview -c Release -- "D:\samples\TAPO-C210-03_20261103_223244_113.mkv"
