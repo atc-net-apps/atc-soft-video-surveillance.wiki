@@ -2,7 +2,7 @@
 
 A **camera hub** is another box with cameras on it: most often a Raspberry Pi with one to four USB cameras running **motionEye** or **motionEyeOS**. CameraWall lists a hub's cameras and adds the one you pick as a camera of its own: live view, recording, motion detection, snapshots and the timeline work as for any other camera. The hub only delivers the picture.
 
-> Other kinds of hub (go2rtc, MediaMTX, ONVIF, Frigate, Home Assistant, ...) are planned. Today: motionEye and motionEyeOS, in CameraWall.
+> Other kinds of hub (go2rtc, MediaMTX, ONVIF, Frigate, Home Assistant, ...) are planned. Today: motionEye and motionEyeOS, in CameraWall, and through the server in the desktop client and the web client.
 
 ## ➕ Adding a camera from a hub
 
@@ -18,6 +18,10 @@ A camera that cannot be used says why:
 | *Switched off on the hub* | Switch the camera on |
 | *Its video is streamed to the hub only* | Turn on **Video Streaming** for the camera (it is off, or limited to the Pi itself) |
 | *A camera of another motionEye* | Add it from that motionEye |
+
+## 🌍 In the Video Surveillance system
+
+In the desktop client and the web client, the **Cameras** list has **Add from a camera hub**: the same address, user and password, **Connect**, and **Add camera** on the camera you want. The server talks to the hub: it must reach the Pi (and the Pi's streaming ports), and it reads the camera's stream user and password from the hub itself, so they never pass through the client. See [Server reference](Server-Reference#-camera-hubs) for the API.
 
 ## 🎞️ What is played and recorded
 

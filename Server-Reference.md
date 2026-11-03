@@ -223,6 +223,7 @@ All three are declared in `src/VideoSurveillance.yaml`, and the generator builds
   | `POST /auth/token`, `POST /auth/setup` | 10 per minute | guessing a password or the setup code |
   | `POST /auth/refresh` | 60 per minute | renewals from several browsers behind one address; a refresh token cannot be guessed |
   | `POST /auth/setup`, `POST /auth/token` | 10 per minute | guessing a password or the setup code |
+  | `POST /hubs/probe`, `POST /hubs/cameras` | 10 per minute each | each signs in to another machine (a camera hub) |
 
 - **Output cache** (`x-cache-*`): `GET /devices/usb` is kept 5 seconds, since enumerating the devices takes a moment. A USB camera plugged in or pulled out drops it at once (`UsbDeviceCacheEvictor`), so the next read has the new list. A cached answer has an `Age` header.
 - **Retries in the clients** (`x-retry-*`): both clients call the generated `AddApiResilience()`. An attempt has two minutes and all attempts together five, since some calls are slow by nature (starting a recording waits for the camera; saving a changed folder layout moves the recordings). A failed read (5xx, 408, a timeout, a 429 that asks for a short wait) is tried up to 3 more times, after the wait a 503 or 429 asks for in `Retry-After`. A change is sent once: POST and PATCH are never repeated, and every PUT and DELETE has `x-retry-enabled: false`. A new PUT or DELETE needs it too. `GET /events` is not repeated either: its reader resumes on its own.
@@ -303,6 +304,16 @@ The reasons come from a history the server keeps in `{data}/availability`: one `
 - A recording started on a camera the server watches for motion uses the same connection to the camera.
 - Changing a camera's address, sign-in, stream options or recording codec restarts its recording and live view within about 30 seconds, in a new file. Deleting a camera stops its recording and live view; its recordings are kept.
 - Changing the recording folder does not move the recordings already made. Move them to the new folder yourself to keep listing, playback and clean-up working for them.
+
+---
+
+## 📡 Camera hubs
+
+A camera of a camera hub (motionEye or motionEyeOS on a Raspberry Pi) is added through the server, for operators and admins; see [Camera hubs](Camera-Hubs) for what to switch on in motionEye.
+
+- `POST /hubs/probe` with the hub's `address`, `userName` and `password` signs in to the hub (the password is not kept) and answers `outcome` (`listed`, `unreachable`, `notThisKind`, `signInRefused`), `olderSignIn` (a motionEye before 0.44, as in motionEyeOS, whose sign-in is the older, less secure one) and its `cameras`: `id`, `name`, `resolution`, `framesPerSecond`, `isUsb`, `picture` (JPEG) and `problem` (`none`, `disabled`, `streamingOff`, `onAnotherHub`). The cameras' stream credentials are never returned.
+- `POST /hubs/cameras` with the same and the hub's `cameraId` (and an optional `displayName`) lists the hub again and adds the camera as a network camera on its stream, with the stream's credentials read from the hub by the server, recorded as H.264 (motionEye streams MJPEG). It answers 201 with the new camera's `id` and `displayName`; a camera that cannot be added is a 400 with the reason.
+- A camera added from a hub has `hub` in `GET /cameras`: the hub's `kind`, `address` and the camera's `cameraId` and `cameraName` on it.
 
 ---
 
