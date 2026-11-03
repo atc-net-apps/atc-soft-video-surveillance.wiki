@@ -215,7 +215,7 @@ Right-click a camera tile → **Edit** → **Motion zones**. A zone's **Type** i
 
 - Watch for bounding boxes appearing on camera tiles (if enabled)
 - Check the recording indicator when motion triggers recording
-- Use the **Recordings Browser** (View tab) to review motion-triggered recordings
+- Use the **Recordings Browser** (View tab) to review motion-triggered recordings. The player draws the **motion boxes** over a recording while it plays: CameraWall runs the recording through the detector in the background, with the camera's settings and zones, 15 pictures a second as it watches a camera live. The dashed-square toggle in the player's controls shows and hides them; they start as the camera's *show bounding boxes in full screen* says. A box shows where the detector sees something move with today's settings, which may differ from those the recording was made with.
 
 ## 🌍 Setup: REST API Server
 

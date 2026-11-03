@@ -161,7 +161,7 @@ Frame-based motion analysis configuration. See [motion-detection.md](Motion-Dete
 | Setting | Type | Default | Override | Description |
 |---------|------|---------|----------|-------------|
 | `ShowInGrid` | bool | `false` | Yes | Display bounding boxes in camera grid view |
-| `ShowInFullScreen` | bool | `false` | Yes | Display bounding boxes in full-screen view |
+| `ShowInFullScreen` | bool | `false` | Yes | Display bounding boxes in full-screen view, and start a recording's playback with its motion boxes shown (CameraWall; the player's toggle shows and hides them) |
 | `Color` | string | `"Red"` | Yes | Box color (named color: Red, Green, Blue, Cyan, Yellow, etc.) |
 | `Thickness` | int | `2` | Yes | Line thickness in pixels (1-10) |
 | `MinArea` | int | `10` | Yes | Read only by the comparison detector; the built-in detector uses `SmallestObjectPercent`. Not shown in the dialogs, deprecated in the API |
