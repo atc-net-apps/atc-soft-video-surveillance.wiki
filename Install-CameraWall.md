@@ -2,7 +2,7 @@
 
 CameraWall is one Windows app that connects straight to your cameras: live view in a grid, recording, motion detection, timeline and snapshots. No server needed.
 
-> Want to record on one machine and watch from others, or from a Mac or a phone? Then you want the [Video Surveillance system](Install-Video-Surveillance) instead.
+> 💡 Want to record on one machine and watch from others, or from a Mac or a phone? Then you want the [Video Surveillance system](Install-Video-Surveillance) instead.
 
 ## 🧭 Platforms
 
@@ -16,7 +16,7 @@ CameraWall is one Windows app that connects straight to your cameras: live view 
 
 ## 🪟 Windows
 
-### 1. What you need
+### 📋 1. What you need
 
 - Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64)
 - The **[.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0)**: on the download page pick *.NET Desktop Runtime 10*, *Windows*, *x64*. Without it the app does not start.
@@ -25,17 +25,17 @@ CameraWall is one Windows app that connects straight to your cameras: live view 
 
 FFmpeg, which the app plays and records video with, is included in the installer.
 
-### 2. Download
+### 📥 2. Download
 
 From the [latest release](https://github.com/atc-net-apps/atc-soft-video-surveillance/releases/latest), download **`AtcSoft.Video.Surveillance.CameraWall.Installer.msi`**.
 
-### 3. Install
+### 📦 3. Install
 
 1. Run the MSI. If Windows SmartScreen warns about an unknown publisher, choose *More info* → *Run anyway*.
 2. Accept the license and pick the folder (default `C:\Program Files\AtcSoft\Camera Wall`).
 3. Finish. A *AtcSoft Camera Wall* shortcut is on the desktop and in the Start menu.
 
-### 4. First start
+### 🚀 4. First start
 
 1. Start **AtcSoft Camera Wall**.
 2. On the **Cameras** tab, choose **Add Camera**. Type the camera's address, or use the network scanner in the dialog to find it, fill in the user name and password, and press **Test Connection**.

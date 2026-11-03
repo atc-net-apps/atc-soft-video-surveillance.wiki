@@ -71,7 +71,7 @@ A storybook is a JSON file, `*.storybook.json`. The smallest useful one, S3:
 
 Coordinates and sizes are fractions of the picture (0–1), as shown. A size may go up to 3, for someone close to the lens.
 
-### `video`
+### 📼 `video`
 
 | Field | Default | Meaning |
 |---|---|---|
@@ -81,7 +81,7 @@ Coordinates and sizes are fractions of the picture (0–1), as shown. A size may
 | `noise` | 2 | Sensor noise (grey levels) |
 | `bitrateKbps` | none | H.264 bitrate. With it, the scene is encoded by the FFmpeg tool and scored as a recording is read (see *Encoded Scenes* below); without it, the frames go straight to the detector |
 
-### `background`
+### 🌄 `background`
 
 | Field | Meaning |
 |---|---|
@@ -95,7 +95,7 @@ Coordinates and sizes are fractions of the picture (0–1), as shown. A size may
 | `brightnessStep` | `atSeconds`, `delta`: the whole picture gets brighter or darker at once (lamp, IR switch) |
 | `rain`, `snow` | `count`: drops per frame (rain) or flakes in the scene (snow) |
 
-### `objects`
+### 🧍 `objects`
 
 | Field | Meaning |
 |---|---|
@@ -105,11 +105,11 @@ Coordinates and sizes are fractions of the picture (0–1), as shown. A size may
 | `path` | Key points `{ "t": seconds, "at": [x, y] }`, optionally with their own `size` (someone walking up to the camera grows). Linear between key points; before the first and after the last the object is not in the picture |
 | `shade` | Grey level (0–255) of a cat or a dog, for a faint animal close to the background's grey; a cat is dark (40) and a dog light (150) by default |
 
-### `detector`
+### 🔎 `detector`
 
 The settings the scene is meant for, where they differ from the defaults: `sensitivity` (0 to 100), `smallestObjectPercent` (0 to 100), `stoppedObjectSeconds` (10 to 600) and `ignoreLightingChanges` (S14, a door camera, sets it to `false`). Both the baseline and the expectation tests run the scene with them. The sample's *Save as storybook settings* writes this section (`StorybookWriter`), only what differs from the defaults, and leaves the rest of the file as it is; saving into a scene of the suite changes its baseline.
 
-### `expect`
+### 🎯 `expect`
 
 | Field | Default | Meaning |
 |---|---|---|
@@ -272,7 +272,7 @@ Only the marked stretches are judged; the rest of the recording is not. A pictur
 
 Times are positions in the video, as a player shows them. The review names its recording by SHA-256, so a review of another file is not used, and carries the settings and zones the recording is analysed with (the camera's, turned to the recording's rotation).
 
-### The corpus
+### 📚 The corpus
 
 Put reviewed recordings with their reviews in one folder, outside git (they show the user's cameras), and point `ATCSOFT_BBOX_CORPUS` at it. `CorpusTests` runs each as *Analyse recording* reads it and fails when a score is worse than the accepted one; `ATCSOFT_BBOX_UPDATE_BASELINE=1` accepts the current scores. They are kept in `accepted-scores.json` in the same folder, by the recording's SHA-256.
 
@@ -281,7 +281,7 @@ $env:ATCSOFT_BBOX_CORPUS = "D:\corpus"
 dotnet test test/AtcSoft.Video.Surveillance.Storybook.Tests --filter CorpusTests
 ```
 
-### The sweep
+### 🧹 The sweep
 
 Which defaults do best? *Sweep scenes…* in the sample app (or `--sweep folder`, with `--corpus folder` or `ATCSOFT_BBOX_CORPUS` for reviewed recordings) tries combinations of the settings a person can change: sensitivity 10 to 70 in steps of 10, the smallest object 0.01, 0.02 and 0.05 % of the picture, the stopped-object time 60 s. Each goes on top of a scene's own settings (S14 keeps its lighting), at 4 and 15 pictures a second, and over every reviewed recording as *Analyse recording* reads it (the review's zones). The combinations are ranked: the most scene runs meeting their expectations first (known-bad scenes not judged), then the corpus's recall and false boxes, then the scenes' mean recall and false boxes. The report (Markdown, in `{data}\sweeps`) says where the shipped defaults stand and in which scenes the best differs from them. Scenes run on the fast path, each drawn once per rate (`StorybookRunner.Draw`), so a scene with a bitrate is not encoded here.
 

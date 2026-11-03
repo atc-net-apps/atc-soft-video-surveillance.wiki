@@ -4,7 +4,7 @@ What runs where today, and what is coming. The goal: install it on whatever you 
 
 ✅ available · 🛠️ possible today for technical users · 🔜 coming · ❌ not planned
 
-## Today
+## ✅ Today
 
 | | 🪟 Windows | 🐧 Linux | 🍎 macOS | 🗄️ NAS (UGREEN, Synology, …) | 📱 Phone / tablet |
 |---|---|---|---|---|---|
@@ -15,7 +15,7 @@ What runs where today, and what is coming. The goal: install it on whatever you 
 
 Both installers are for 64-bit Windows 10 (version 2004 or later) and Windows 11 on Intel/AMD, and both need the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0).
 
-## Coming
+## 🔜 Coming
 
 In the order it is planned:
 
@@ -26,7 +26,7 @@ In the order it is planned:
 
 Not planned: native macOS or Linux versions of CameraWall and the desktop client. On those systems, the web client is the way in.
 
-## What each platform needs from the cameras
+## 📷 What each platform needs from the cameras
 
 The same everywhere: cameras that stream **RTSP**, **HTTP** or **HTTPS** on your network. **USB** cameras work on Windows only (in CameraWall, or plugged into a Windows server); see [USB cameras](USB-Cameras).
 

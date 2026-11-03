@@ -60,7 +60,7 @@ All under `Recording.Cleanup` in `settings.json`, in **Settings → Recording �
 
 A setting a `PUT /settings` request leaves out keeps its value. `minFreeSpaceMb` as `0` keeps the current value too; `maxRecordingStorageGb` as `0` means no limit.
 
-### Sizing the free space kept
+### 📏 Sizing the free space kept
 
 | Kept free | Suitable for |
 |---|---|

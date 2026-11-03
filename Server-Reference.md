@@ -15,21 +15,21 @@ These are read from the server's configuration: `appsettings.json` next to the s
 | `Cors:AllowedOrigins` | `Cors__AllowedOrigins__0`, ... | `http://localhost:8585`, `https://localhost:8586` | Which other web addresses may call the API. The web client the server serves itself needs no entry |
 | `WebClient:Enabled` | `WebClient__Enabled` | `true` | Serve the web client from the server's own address (see [Web client](#-web-client-and-api-reference)). `false` for a web client hosted elsewhere |
 | `ApiReference:Enabled` | `ApiReference__Enabled` | `true` | Serve the API's description (`/openapi/v1.json`) and its reference (`/api-reference`) |
-| `ReverseProxy:KnownProxies` | `ReverseProxy__KnownProxies__0`, ... or one value with commas | None (this machine is always trusted) | The addresses of reverse proxies whose `X-Forwarded-For` and `X-Forwarded-Proto` the server believes (see [Behind a reverse proxy](#behind-a-reverse-proxy)) |
+| `ReverseProxy:KnownProxies` | `ReverseProxy__KnownProxies__0`, ... or one value with commas | None (this machine is always trusted) | The addresses of reverse proxies whose `X-Forwarded-For` and `X-Forwarded-Proto` the server believes (see [Behind a reverse proxy](#-behind-a-reverse-proxy)) |
 | `ReverseProxy:KnownNetworks` | `ReverseProxy__KnownNetworks__0`, ... or one value with commas | None | The same for whole networks, such as `172.16.0.0/12` |
-| `PathBase` | `PathBase` | None (the root) | The path the server lives under behind a proxy that passes the path on, such as `/surveillance` (see [Behind a reverse proxy](#behind-a-reverse-proxy)) |
-| `Setup:LogCode` | `Setup__LogCode` | `false` (`true` in the Docker image) | Write the first admin's setup code into the log, not only where it is (see [The first admin](#the-first-admin)) |
-| `Setup:AllowLocal` | `Setup__AllowLocal` | `true` (`false` in the Docker image) | A browser on the server's own machine creates the first admin without the setup code (see [The first admin](#the-first-admin)) |
+| `PathBase` | `PathBase` | None (the root) | The path the server lives under behind a proxy that passes the path on, such as `/surveillance` (see [Behind a reverse proxy](#-behind-a-reverse-proxy)) |
+| `Setup:LogCode` | `Setup__LogCode` | `false` (`true` in the Docker image) | Write the first admin's setup code into the log, not only where it is (see [The first admin](#-the-first-admin)) |
+| `Setup:AllowLocal` | `Setup__AllowLocal` | `true` (`false` in the Docker image) | A browser on the server's own machine creates the first admin without the setup code (see [The first admin](#-the-first-admin)) |
 | `Webhooks:Endpoints` | `Webhooks__Endpoints__0__Url`, ... | None | Where camera events are posted — see [Webhooks](#-webhooks) |
 | `Video:HardwareDecoding` | `Video__HardwareDecoding` | `false` | Decode the cameras' video on the graphics card (D3D11VA) instead of the processor. The server decodes every picture of a recorded camera for its activity index, so this takes most of that work off the processor. A camera the card cannot decode is decoded on the processor; the log says which is used at start |
 
-### FFmpeg
+### 🎬 FFmpeg
 
 The server needs FFmpeg 9 (the libraries for the engine, `ffmpeg.exe` for live streams). Without it, it logs what is needed and what it found, and exits with code 1. Start it once with `--install-ffmpeg` and it downloads the pinned build, checks it and puts it in `%ProgramData%\AtcSoft\ffmpeg\9.0.2\bin`, where the desktop apps find it too. `ATCSOFT_FFMPEG_PATH` names a folder to use instead. See the [README](Install-FFmpeg) for every folder looked in.
 
 Outside Windows `--install-ffmpeg` is not offered: the server looks for `libavutil.so.61` (Linux) or `libavutil.61.dylib` (macOS) in `ATCSOFT_FFMPEG_PATH`, `/opt/ffmpeg/lib`, `LD_LIBRARY_PATH` and the system's library folders. The Docker image has the pinned FFmpeg 9 build in `/opt/ffmpeg` (`docker/install-ffmpeg.sh`, checked by SHA-256).
 
-### Data folder
+### 📁 Data folder
 
 With `Storage:DataPath` set, the server keeps `settings.json` and `cameras.json` in that folder. The recording, snapshot and log folders are moved into it too, as long as they still point at their default location; a folder you picked yourself in the settings is left alone.
 
@@ -63,7 +63,7 @@ The default data folder, `%ProgramData%\AtcSoft\VideoSurveillance`, is shared: e
 
 Every operation needs a signed-in user or an API key; only the sign-in itself (`/auth/setup`, `/auth/token`, `/auth/refresh`, `/auth/sign-out`) and `GET /health` do not. `GET /health/recordings` is for an admin.
 
-### The first admin
+### 👑 The first admin
 
 A server without users asks the first client for a user name and a password, and that user becomes the first admin (`POST /auth/setup`). There is no default user or password.
 
@@ -75,7 +75,7 @@ A request counts as local only when it came over the loopback connection, to `lo
 
 Where the log is the way in, `Setup:LogCode=true` writes the code into the log too, once at each start while there is no user. The Docker image sets it: a NAS shows a container's log, not its files (`docker compose logs` shows it as well). The image also sets `Setup:AllowLocal=false`: no browser runs in the container, and a proxy sharing its network would look like one.
 
-### A forgotten password
+### 🔓 A forgotten password
 
 An admin changes another user's password from the users page. When the only admin forgot theirs, give them a new one on the server, where the data folder is:
 
@@ -93,7 +93,7 @@ docker compose start video-surveillance
 
 It writes a new password for the user to the console (never to the log) and ends the user's sessions; sign in with it and choose your own. The server keeps its users in memory and would write over the change, so it must not run meanwhile: on Windows the service is stopped and started again around it; elsewhere a running server (it holds `server.lock` in the data folder) is refused.
 
-### Sessions
+### 🎫 Sessions
 
 `POST /auth/token` with a user name and password answers a session:
 
@@ -113,7 +113,7 @@ Both clients keep the session across a restart: the web client in the browser's 
 
 For an unattended desktop client (a wall screen), `Auth:UserName` and `Auth:Password` in its configuration sign it in without the dialog.
 
-### Roles
+### 👥 Roles
 
 | Role | May |
 |---|---|
@@ -123,23 +123,23 @@ For an unattended desktop client (a wall screen), `Auth:UserName` and `Auth:Pass
 
 The roles are declared per operation in `src/VideoSurveillance.yaml` (`x-authorize-roles`). An admin manages the users and the API keys in either client (the web client's *Users* page, the desktop client's *Users* in the backstage); the last admin cannot be removed or made something else.
 
-### API keys
+### 🔑 API keys
 
 For a program that calls the server (Home Assistant, a script): an admin makes a key with a name and a role, and it is shown **once**. Send it as `X-API-Key: vsk_...`. The server keeps only its hash.
 
-### Audit log
+### 📜 Audit log
 
 Every change that succeeded (anything but a read, a sign-in or a lease renewal) is written to `audit.log` with the time, the user or key, the operation and what it was done to. Refused sign-ins and setup attempts are written too. `GET /audit` reads the latest entries.
 
-### Secrets at rest
+### 🔐 Secrets at rest
 
 The camera passwords in `cameras.json` and the webhook secrets in `webhooks.json` are encrypted with ASP.NET Core Data Protection (`enc:v1:...`), with the keys in `keys\`. A file written before this is encrypted the first time the server reads it, its backup included. The keys are not encrypted themselves, so the folder can move to another machine: a copy of `cameras.json` alone gives no password away, a copy of the whole data folder does. The cameras in memory keep their passwords as they are, since the streams need them; no password or secret goes to a client or into a log.
 
-### HTTPS
+### 🔒 HTTPS
 
 Give the server an HTTPS address (`--urls https://+:8586`, a Kestrel endpoint with a certificate, or `https_port` behind a proxy that ends HTTPS) and it sends plain HTTP on to HTTPS and tells browsers to stay there (HSTS; not for `localhost`). Not in Development, where Aspire also hands the clients the plain address. Give the clients the `https://` address: an HTTP client does not send the `Authorization` header on to a redirected address. Without HTTPS, the tokens, and the media token in the addresses, cross the network readable.
 
-### Behind a reverse proxy
+### 🔀 Behind a reverse proxy
 
 A reverse proxy (IIS, Caddy, nginx, a NAS's own) says which client it calls for in `X-Forwarded-For`, and whether that client came over HTTPS in `X-Forwarded-Proto`. The server believes them only from a proxy it trusts: this machine always (IIS or a proxy on the same PC needs no setting), others named in `ReverseProxy:KnownProxies` or `ReverseProxy:KnownNetworks`. The client's own address then counts for the rate limits, so the people behind the proxy do not share one limit, and a request that came over HTTPS is not sent to HTTPS again. A caller that is no trusted proxy cannot claim another address: its headers are ignored. A value that is no address or network stops the server at start, naming the value.
 
@@ -171,7 +171,7 @@ The API's description is at `/openapi/v1.json` and a reference to try it in at `
 
 The same exe runs as a console app or, started by the service control manager, as the Windows service `AtcSoftVideoSurveillance`. A service starts in the system folder; the server then takes its own folder for the web client and `appsettings.json`.
 
-The server's MSI installs it so, self-contained with FFmpeg 9: under its own virtual account `NT SERVICE\AtcSoftVideoSurveillance` (no password, only the rights it is given), starting with Windows and again after a crash, listening on `http://+:8585` (`msiexec /i ... PORT=9000` for another port), with that port open in the firewall for private and domain networks. Its last page opens the web client, where you choose the first admin's name and password (see [The first admin](#the-first-admin)). The data folder stays `%ProgramData%\AtcSoft\VideoSurveillance`, so the data of a server started by hand is kept, and the service's account is given its files, the secrets included. A Start menu link opens the web client. The service has no console: it writes its log to `logs` in the data folder, kept for seven days.
+The server's MSI installs it so, self-contained with FFmpeg 9: under its own virtual account `NT SERVICE\AtcSoftVideoSurveillance` (no password, only the rights it is given), starting with Windows and again after a crash, listening on `http://+:8585` (`msiexec /i ... PORT=9000` for another port), with that port open in the firewall for private and domain networks. Its last page opens the web client, where you choose the first admin's name and password (see [The first admin](#-the-first-admin)). The data folder stays `%ProgramData%\AtcSoft\VideoSurveillance`, so the data of a server started by hand is kept, and the service's account is given its files, the secrets included. A Start menu link opens the web client. The service has no console: it writes its log to `logs` in the data folder, kept for seven days.
 
 A virtual account reaches a network share as the computer (`DOMAIN\PC$`). For recordings on a NAS share, give the computer write access to the share, or run the service as a named user (*Services* > *Log On*) and give that user the data folder.
 
@@ -293,7 +293,7 @@ When a recording or segment ends, the server makes its **preview pictures** in t
 
 The reasons come from a history the server keeps in `{data}/availability`: one `{cameraId}.jsonl` per camera with its changes (online, offline, recording started and stopped, stopped by the disk-space guard) and `server.jsonl` with the server's starts and stops (`AvailabilityHistoryService`). Every 30 seconds the server writes the time to `server.alive`; a server that stopped without saying so (a crash, a power cut) is noted at its next start as stopped at that time. A gap takes the state at its start and is cut where the state changes on the way; a stopped server comes before an offline camera, and that before a full disk. Both clients colour a gap by its reason (`TimelineGapColors` in Core, the web client's copy kept equal by a test), name it when the pointer rests on it, and show a legend.
 
-### Keeping recordings going
+### 🔁 Keeping recordings going
 
 - A recording started with *Start recording* (`POST /cameras/{id}/recording`) goes on after the camera drops out and after a server restart, until it is stopped (`DELETE /cameras/{id}/recording`) or the camera is deleted. The server keeps these in `recording-intents.json` in the data folder.
 - Turning record-on-connect off (or a camera to motion only) stops the recordings the server started for it.
@@ -381,7 +381,7 @@ The server can post what happens to other systems (Home Assistant, Slack, a scri
 | `Secret` | Optional. When set, the body is signed |
 | `Events` | Optional. The events this receiver wants, by name or by group (`motion.*`). Left out: all of them |
 
-### Receivers added while the server runs
+### ➕ Receivers added while the server runs
 
 Receivers can also be added, changed, tested and removed without touching the configuration: on the **Webhooks** page of the web client, or over the API.
 
@@ -397,7 +397,7 @@ Receivers can also be added, changed, tested and removed without touching the co
 - A secret is never sent back: a receiver only says whether it has one.
 - A receiver from the configuration is listed, and can be tested, but is changed in the configuration (`409 Conflict` otherwise).
 
-### Events
+### 📨 Events
 
 | Event | When | `data` |
 |---|---|---|
@@ -412,7 +412,7 @@ A recording that is split into segments reports a stop and a start for every fil
 
 The server follows a camera's connection only while it records it, so the camera events follow the recording. Motion events come when the server detects motion. Server-side motion detection is not built yet (see the roadmap), so today no motion events are sent.
 
-### The request
+### 📤 The request
 
 ```http
 POST /hooks/surveillance
@@ -434,7 +434,7 @@ X-AtcSoft-Signature: sha256=6d0f...
 - **Delivery id:** the same for every attempt of one delivery, so a receiver can ignore a repeat.
 - **Body:** the `WebhookPayload` schema in `src/VideoSurveillance.yaml`. `data` has `filePath` (recording events), `state` (camera events), `changePercentage` (motion events) or `message` (the test event); a field the event has no value for is left out.
 
-### Delivery
+### 📬 Delivery
 
 - A receiver that answers with a server error (5xx), `408` or `429`, or cannot be reached, is tried three times.
 - A receiver that refuses the request (any other 4xx) is not tried again.

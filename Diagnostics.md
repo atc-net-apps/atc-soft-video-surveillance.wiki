@@ -17,7 +17,7 @@ Turn it off again after the run: it writes more to the disk than ordinary loggin
 | `diagnostics\health-{date}.csv` | A sample of the app every minute |
 | `diagnostics\recordings-{date}.csv` | A sample of each running recording every minute |
 
-### The system report
+### 📋 The system report
 
 At each start, so every log can be read against the machine and the version that wrote it:
 
@@ -31,13 +31,13 @@ At each start, so every log can be read against the machine and the version that
 - **Cameras:** each camera's address, transport, rotation and how it records (never a password)
 - **Settings:** every setting, as stored
 
-### The health sample (every minute)
+### 💓 The health sample (every minute)
 
 `health-{date}.csv` columns: CPU % of the app, working set, private memory and managed memory (MB), garbage collections per generation and their total pause, handles, **GDI and USER objects** (a WPF app ends at 10,000 of either), threads, free memory on the PC, the **slowest answer of the window** in the minute (ms), running recordings, and free space on the recording disk.
 
 `recordings-{date}.csv` columns, per running recording: the camera, its state (`New`, `Growing`, `Waiting`, `Stalled`, `StillStalled`, `Resumed`), the file, its size, how much it grew in the minute, the frame rate, the frames decoded and how long ago the last packet came.
 
-### Warnings it raises at once
+### 🚨 Warnings it raises at once
 
 | Log line | Meaning |
 |---|---|

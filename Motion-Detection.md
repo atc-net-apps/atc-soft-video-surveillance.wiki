@@ -38,7 +38,7 @@ graph LR
 
 The previous detector (the difference of two pictures in 20×20 cells, motion when `MinimumChangePercent` of the picture changed) remains as `FrameDifferenceMotionDetector`, for comparison in the storybook tests. `MinimumChangePercent` no longer decides motion.
 
-### How it is measured
+### 📏 How it is measured
 
 `test/AtcSoft.Video.Surveillance.Storybook.Tests` draws scenes with known content (an empty scene, a tree in the wind, a slow walker, a car, a human and a cat together, a camera clock) and scores each detector against the truth: recall, false boxes per picture, latency and tracks. Every score is kept in `baseline.json`, and a test fails when one gets worse. See [Motion Detection Storybook](Motion-Detection-Storybook) for writing a scene and running the tests, and the repository's history (the bounding-box plan, finished on 2026-10-28) for the numbers.
 
@@ -60,7 +60,7 @@ The scheduler prevents CPU spikes when monitoring multiple cameras:
 
 ## ⚙️ Settings Reference
 
-### Analysis Settings
+### 🔬 Analysis Settings
 
 | Setting | Type | Default | Range | Description |
 |---------|------|---------|-------|-------------|
@@ -72,7 +72,7 @@ The scheduler prevents CPU spikes when monitoring multiple cameras:
 | `PostMotionDurationSeconds` | int | `10` | 1-300 | Seconds to continue reporting motion after it stops. |
 | `CooldownSeconds` | int | `5` | 0-60 | Minimum seconds between motion-triggered recordings. |
 
-### Analysis Resolution Presets
+### 📐 Analysis Resolution Presets
 
 The size is the longer side; a 4:3 camera gets the height in brackets, a 16:9 camera less.
 
@@ -84,7 +84,7 @@ The size is the longer side; a 4:3 camera gets the height in brackets, a 16:9 ca
 | High | 800 (× 600) | High | High accuracy (default) |
 | Very High | 960 (× 720) | Very High | Maximum accuracy |
 
-### Bounding Box Settings
+### 🟥 Bounding Box Settings
 
 | Setting | Type | Default | Range | Description |
 |---------|------|---------|-------|-------------|
@@ -96,7 +96,7 @@ The size is the longer side; a 4:3 camera gets the height in brackets, a 16:9 ca
 | `Padding` | int | `4` | - | Padding around detected regions in pixels. |
 | `Smoothing` | double | `0.3` | 0.0-1.0 | Smoothing factor for box position transitions. |
 
-### Smoothing Behavior
+### 🌊 Smoothing Behavior
 
 The smoothing factor uses linear interpolation between frames to reduce jitter:
 
@@ -126,7 +126,7 @@ stateDiagram-v2
     Recording --> Idle : Manual stop
 ```
 
-### Recording States
+### 🚦 Recording States
 
 | State | Description |
 |-------|-------------|
@@ -135,7 +135,7 @@ stateDiagram-v2
 | `RecordingMotion` | Recording triggered by motion detection |
 | `RecordingPostMotion` | Motion stopped, recording continues for PostMotionDurationSeconds |
 
-### Recording Flow
+### 🔀 Recording Flow
 
 1. **Motion detected**: If `EnableRecordingOnMotion` is enabled and cooldown has elapsed, recording starts in `RecordingMotion` state. The file begins about 5 seconds **before** the motion: the player keeps the last seconds of the camera's video (from a key frame on), and the recording starts with them, so whatever set it off is in the file. The file's name, its start on the timeline and its activity index begin at that first picture. (A USB camera, whose pictures are encoded while they are recorded, starts at the motion.)
 2. **Motion continues**: Each motion event resets the post-motion timer.
@@ -143,17 +143,17 @@ stateDiagram-v2
 4. **Timer expires**: If no new motion occurs, recording stops and returns to `Idle`.
 5. **Motion resumes**: If motion is detected during post-motion countdown, returns to `RecordingMotion` and timer resets.
 
-### Cooldown
+### 🧊 Cooldown
 
 The `CooldownSeconds` setting prevents rapid recording cycles. After a motion-triggered recording ends, new motion events are ignored for the cooldown period.
 
-### Manual Recording Priority
+### ✋ Manual Recording Priority
 
 If a user starts manual recording, it takes priority. Motion events are still processed (bounding boxes still display) but cannot start or stop a manual recording.
 
 ## 🖥️ Setup: WPF Desktop App
 
-### 1. Configure Global Motion Detection Settings
+### 🌐 1. Configure Global Motion Detection Settings
 
 Open **Settings** (View tab) and navigate to the **Motion Detection** tab:
 
@@ -162,7 +162,7 @@ Open **Settings** (View tab) and navigate to the **Motion Detection** tab:
 - Set **Post-Motion Duration** (how long to keep recording after motion stops)
 - Set **Cooldown** (minimum gap between recordings)
 
-### 2. Configure Bounding Box Display
+### 🟥 2. Configure Bounding Box Display
 
 In the same **Motion Detection** tab, under **Bounding Box** section:
 
@@ -172,7 +172,7 @@ In the same **Motion Detection** tab, under **Bounding Box** section:
 - Set **Min Area** (increase to filter small noise)
 - Adjust **Smoothing** (0.3 is a good starting point)
 
-### 3. Enable Motion-Triggered Recording
+### 🔴 3. Enable Motion-Triggered Recording
 
 Navigate to the **Recording** tab in Settings:
 
@@ -180,14 +180,14 @@ Navigate to the **Recording** tab in Settings:
 - Configure **Recording Path** and **Recording Format**
 - Optionally enable **Hourly Segmentation** for manageable file sizes
 
-### 4. Per-Camera Overrides (Optional)
+### 📷 4. Per-Camera Overrides (Optional)
 
 Right-click a camera tile → **Edit** → navigate to the **Motion Detection** overrides tab:
 
 - Toggle individual settings to **Override Locally**
 - Useful for cameras in high-traffic areas (lower sensitivity) or quiet areas (higher sensitivity)
 
-### 5. Motion Zones (Optional)
+### 🧩 5. Motion Zones (Optional)
 
 Right-click a camera tile → **Edit** → **Motion zones**. A zone's **Type** is one of:
 
@@ -211,7 +211,7 @@ Right-click a camera tile → **Edit** → **Motion zones**. A zone's **Type** i
   they fit any analysis size; a new rotation chosen in the dialog turns them with the picture.
 - Save hands the zones to the running analysis at once; it keeps what it has learnt of the scene.
 
-### 6. Verify Detection
+### ✅ 6. Verify Detection
 
 - Watch for bounding boxes appearing on camera tiles (if enabled)
 - Check the recording indicator when motion triggers recording
@@ -221,7 +221,7 @@ Right-click a camera tile → **Edit** → **Motion zones**. A zone's **Type** i
 
 The server watches every camera that has *record on motion* on, records while something moves, and sends motion events to its clients and webhooks. It analyses at most four pictures a second, and it needs Windows. See [server.md](Server-Reference#-motion-detection) for how it behaves.
 
-### 1. Configure Settings via API
+### 🔌 1. Configure Settings via API
 
 ```http
 PUT /settings
@@ -246,7 +246,7 @@ Content-Type: application/json
 
 The settings resource is flat. Send only the settings you change: the server keeps every setting the request leaves out.
 
-### 2. Per-Camera Overrides
+### 📷 2. Per-Camera Overrides
 
 Per-camera motion overrides are not part of the API; they are set in the desktop apps.
 
@@ -259,7 +259,7 @@ they are the camera's sensitivity and the default size (not "keep what is stored
 every snapshot, each one is also saved in the server's snapshot folder; the clean-up removes old ones
 only when it includes snapshots (`cleanupIncludeSnapshots`, off by default).
 
-### 3. Monitor Events
+### 📣 3. Monitor Events
 
 Read the server's event stream (`GET /events`, Server-Sent Events); see [Server reference](Server-Reference#-events) for resuming after a drop:
 
@@ -286,7 +286,7 @@ events.onmessage = (message) => {
 };
 ```
 
-### Events
+### 📣 Events
 
 | `type` | Part | Description |
 |-------|---------|-------------|
@@ -294,7 +294,7 @@ events.onmessage = (message) => {
 | `recordingStateChanged` | `recording`: `{ cameraId, newState, oldState, filePath, timestamp }` | Fired when recording starts/stops (including motion-triggered) |
 | `connectionStateChanged` | `connection`: `{ cameraId, newState, timestamp }` | Fired when camera connection state changes |
 
-### Bounding Box Coordinate Mapping
+### 🧮 Bounding Box Coordinate Mapping
 
 Bounding box coordinates are relative to the analysis resolution. To map to actual video or display dimensions:
 
@@ -307,7 +307,7 @@ displayH = (box.Height / analysisHeight) * displayHeight
 
 ## 📈 Performance Tuning
 
-### Reducing CPU Usage
+### 🔋 Reducing CPU Usage
 
 | Strategy | Setting | Impact |
 |----------|---------|--------|
@@ -315,7 +315,7 @@ displayH = (box.Height / analysisHeight) * displayHeight
 | Lower resolution | `AnalysisWidth: 320` | Major reduction, may miss small motion |
 | Increase sensitivity threshold | `Sensitivity: 10-20` | Fewer false positives, less processing |
 
-### Memory Usage Per Camera
+### 🧠 Memory Usage Per Camera
 
 | Longer side (4:3 camera) | Buffer Size | Suitable For |
 |-----------|-------------|--------------|
@@ -324,7 +324,7 @@ displayH = (box.Height / analysisHeight) * displayHeight
 | 640 | ~300 KB | Standard deployments (4-8) |
 | 800 | ~480 KB | Few cameras (1-4) |
 
-### Recommended Configurations
+### 👍 Recommended Configurations
 
 **Low-resource server (many cameras)**:
 ```json
@@ -358,7 +358,7 @@ displayH = (box.Height / analysisHeight) * displayHeight
 
 ## 🔧 Troubleshooting
 
-### False Positives
+### 👻 False Positives
 
 - **Symptom**: Motion detected when nothing is moving.
 - **Causes**: Lighting changes, camera noise, wind-blown objects.
@@ -368,7 +368,7 @@ displayH = (box.Height / analysisHeight) * displayHeight
   - Draw an ignore zone over what moves but does not matter (see *Motion Zones* above): it no longer counts towards motion or the activity timeline
   - Lighting changes are learnt away; a box right after the IR switch should vanish within a few seconds
 
-### Missed Motion
+### 🙈 Missed Motion
 
 - **Symptom**: Objects move but motion is not detected.
 - **Causes**: Sensitivity too low, resolution too low, objects too small.
@@ -378,7 +378,7 @@ displayH = (box.Height / analysisHeight) * displayHeight
   - Increase analysis resolution
   - A box shows only after something has moved 3 % of the picture's width, so the first half second of a slow walker has none
 
-### High CPU Usage
+### 🔥 High CPU Usage
 
 - **Symptom**: CPU usage spikes with motion detection enabled.
 - **Solutions**:
@@ -386,7 +386,7 @@ displayH = (box.Height / analysisHeight) * displayHeight
   - Reduce the analysis size to 320 or 480
   - Use per-camera overrides to lower settings on less important cameras
 
-### Recording Gaps
+### 📉 Recording Gaps
 
 - **Symptom**: Gaps between motion-triggered recordings.
 - **Causes**: Cooldown too long, post-motion too short.

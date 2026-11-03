@@ -1,23 +1,35 @@
-**[🏠 Home](Home)**
+# 🏠 [Home](Home)
 
-**📥 Installation**
-- [CameraWall](Install-CameraWall)
-- [Video Surveillance](Install-Video-Surveillance)
-- [FFmpeg](Install-FFmpeg)
-- [Platform support](Platform-Support)
+## 📥 Installation
 
-**📖 Using it**
-- [Settings reference](Settings-Reference)
-- [Motion detection](Motion-Detection)
-- [USB cameras](USB-Cameras)
-- [Camera hubs (motionEye)](Camera-Hubs)
-- [Disk space guard](Disk-Space-Guard)
-- [Diagnostics](Diagnostics)
-- [Server reference](Server-Reference)
+- 🖥️ [CameraWall](Install-CameraWall)
+- 🌍 [Video Surveillance](Install-Video-Surveillance)
+- 🎞️ [FFmpeg](Install-FFmpeg)
+- 🧭 [Platform support](Platform-Support)
 
-**🛠️ Developers**
-- [Building from source](Building-from-Source)
-- [Architecture](Architecture)
-- [E2E smoke tests](E2E-Smoke-Tests)
-- [Motion detection storybook](Motion-Detection-Storybook)
-- [24/7 soak test](Soak-Test)
+## 📖 Using it
+
+- ⚙️ [Settings reference](Settings-Reference)
+- 🏃 [Motion detection](Motion-Detection)
+- 🎥 [USB cameras](USB-Cameras)
+- 📡 [Camera hubs (motionEye)](Camera-Hubs)
+- 💾 [Disk space guard](Disk-Space-Guard)
+- 🩺 [Diagnostics](Diagnostics)
+- 🖧 [Server reference](Server-Reference)
+
+## 🛠️ Developers
+
+- 🔨 [Building from source](Building-from-Source)
+- 🏛️ [Architecture](Architecture)
+- 🤖 [E2E smoke tests](E2E-Smoke-Tests)
+- 🎬 [Motion detection storybook](Motion-Detection-Storybook)
+- 🧪 [24/7 soak test](Soak-Test)
+
+---
+
+## 🔗 Resources
+
+- 📦 [GitHub repository](https://github.com/atc-net-apps/atc-soft-video-surveillance)
+- 📥 [Releases and downloads](https://github.com/atc-net-apps/atc-soft-video-surveillance/releases)
+- 📰 [Changelog](https://github.com/atc-net-apps/atc-soft-video-surveillance/blob/main/CHANGELOG.md)
+- 🐛 [Report a problem](https://github.com/atc-net-apps/atc-soft-video-surveillance/issues)

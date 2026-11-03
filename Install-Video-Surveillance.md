@@ -32,7 +32,7 @@ Install the server once, then as many clients as you like. Just one PC, watching
 
 ## 🪟 Windows
 
-### What you need
+### 📋 What you need
 
 - **Server machine:** Windows 10 (version 2004 or later), Windows 11 or Windows Server 2019 or later, 64-bit. It should be always on, close to the cameras, and have room for recordings
 - **Each client PC:** Windows 10 (version 2004 or later) or Windows 11, 64-bit, with the **[.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0)**
@@ -76,7 +76,7 @@ New-NetFirewallRule -DisplayName "AtcSoft Video Surveillance" -Direction Inbound
 %ProgramData%\AtcSoft\VideoSurveillance\setup-code.txt
 ```
 
-Only administrators can read that file. Open a client (below) and give it the server's address. It asks for the setup code, a user name and a password; that user becomes the first administrator, and the file is deleted. Add more users and their [roles](Server-Reference#roles) from the client afterwards.
+Only administrators can read that file. Open a client (below) and give it the server's address. It asks for the setup code, a user name and a password; that user becomes the first administrator, and the file is deleted. Add more users and their [roles](Server-Reference#-roles) from the client afterwards.
 
 **5. Start it with Windows.** Until the server can run as a Windows service (🔜), let Task Scheduler start it at boot. In an administrator PowerShell:
 
@@ -92,7 +92,7 @@ Register-ScheduledTask -TaskName "AtcSoft Video Surveillance Server" -Action $ac
 A server running as SYSTEM cannot reach network shares. Keep the recordings on a local disk, or run the task as a user that can.
 
 **6. Secure it** before anyone reaches the server from outside your home network:
-- use [HTTPS](Server-Reference#https);
+- use [HTTPS](Server-Reference#-https);
 - connect through a VPN or a reverse proxy, not an open port.
 
 Without HTTPS, passwords and tokens cross the network readable.
@@ -141,7 +141,7 @@ The client looks after itself:
 - At most three pop-up notifications are shown in ten seconds; every notification is still in the notification history.
 - An unexpected error does not close the client: it is written to the log and shown in the status bar.
 
-> Despite its name, the *Video Surveillance* installer does **not** include the server yet; it installs only the desktop client.
+> ⚠️ Despite its name, the *Video Surveillance* installer does **not** include the server yet; it installs only the desktop client.
 
 ### 🌐 The web client today
 
@@ -166,7 +166,7 @@ Streams you started in the live view start again by themselves after a camera or
 - Linux servers;
 - every NAS that runs Docker.
 
-What is coming, and in which order, is in [platform support](Platform-Support#coming).
+What is coming, and in which order, is in [platform support](Platform-Support#-coming).
 
 What it will look like (the repository's `compose.yaml`; the image is not published yet):
 

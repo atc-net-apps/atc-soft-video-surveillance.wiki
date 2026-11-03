@@ -50,7 +50,7 @@ Camera overlay and grid layout defaults. Per-camera overrides available for over
 | `ShowOverlayConnectionStatus` | bool | `true` | Yes | Display connection status indicator in overlay |
 | `ShowOverlayQuickActions` | bool | `true` | Yes | Show the quick-action buttons (full screen, zoom reset) in the corner diagonal to the info box |
 | `ShowOverlayConnectionTypeIcon` | bool | `false` | Yes | Show the connection-type icon (LAN / Wi-Fi / USB), tinted by link health. Cameras whose type is `None` show nothing |
-| `ConnectionTypeIconPlacement` | enum | `SameRow` | Yes | Which corner next to the info box holds the icon — see [Connection-Type Icon Placement](#connection-type-icon-placement) |
+| `ConnectionTypeIconPlacement` | enum | `SameRow` | Yes | Which corner next to the info box holds the icon — see [Connection-Type Icon Placement](#-connection-type-icon-placement) |
 | `OverlayOpacity` | double | `0.7` | Yes | Overlay transparency (0.0 = transparent, 1.0 = opaque) |
 | `OverlayPosition` | enum | `TopLeft` | No* | Default overlay position |
 | `AllowDragAndDropReorder` | bool | `true` | No | Allow drag-and-drop camera reordering in grid |
@@ -59,7 +59,7 @@ Camera overlay and grid layout defaults. Per-camera overrides available for over
 
 *Overlay position is set per-camera in the camera's Display settings, not via the override system.
 
-### Connection-Type Icon Placement
+### 📍 Connection-Type Icon Placement
 
 A tile's info box uses one corner and the quick actions use the diagonally opposite one. The icon uses one of the two remaining corners, chosen *relative to the info box*, so it never overlaps either one, whatever overlay position a camera has:
 
@@ -72,7 +72,7 @@ A tile's info box uses one corner and the quick actions use the diagonally oppos
 
 The settings dialogs label each option with the concrete corner it resolves to. In the full-screen window the close button owns the top-right corner, so the icon uses the other adjacent corner when needed. The API-client app shows the glyph inline in the tile badge instead, next to the connection status.
 
-### Overlay Position Options
+### 🧭 Overlay Position Options
 
 - `TopLeft` (default)
 - `TopRight`
@@ -96,7 +96,7 @@ Connection behavior, defaults for new cameras, and notification preferences.
 | `ShowNotificationOnReconnect` | bool | `false` | Yes | Show notification when camera reconnects |
 | `PlayNotificationSound` | bool | `false` | Yes | Play audio alert on connectivity events |
 
-### Camera Protocol Options
+### 📡 Camera Protocol Options
 
 | Protocol | Default Port | Description |
 |----------|-------------|-------------|
@@ -119,7 +119,7 @@ Video playback and streaming configuration.
 | `RtspTransport` | string | `"tcp"` | No | RTSP transport protocol |
 | `MaxLatencyMs` | int | `500` | No | Maximum acceptable latency in milliseconds |
 
-### Video Quality Options
+### 📺 Video Quality Options
 
 | Quality | Max Resolution | Description |
 |---------|---------------|-------------|
@@ -129,7 +129,7 @@ Video playback and streaming configuration.
 | `480p` | 854x480 | Standard |
 | `360p` | 640x360 | Low |
 
-### RTSP Transport Options
+### 🚚 RTSP Transport Options
 
 | Transport | Description |
 |-----------|-------------|
@@ -156,7 +156,7 @@ Frame-based motion analysis configuration. See [motion-detection.md](Motion-Dete
 | `CooldownSeconds` | int | `5` | Yes | Minimum seconds between motion-triggered recordings |
 | `BoundingBox` | object | *(see below)* | Yes | Bounding box visualization settings |
 
-### Bounding Box Settings
+### 🟥 Bounding Box Settings
 
 | Setting | Type | Default | Override | Description |
 |---------|------|---------|----------|-------------|
@@ -178,14 +178,14 @@ Recording paths, formats, segmentation, and timelapse configuration.
 |---------|------|---------|----------|-------------|
 | `RecordingPath` | string | `{ProgramData}\...\recordings` | Yes | Directory for storing recordings |
 | `RecordingFormat` | string | `"mkv"` | Yes | Container format for recordings |
-| `TranscodeVideoCodec` | enum | `None` | Yes | `None` records what the camera sends, untouched. `H264` records every camera as H.264 — see [Recording as H.264](#recording-as-h264) |
+| `TranscodeVideoCodec` | enum | `None` | Yes | `None` records what the camera sends, untouched. `H264` records every camera as H.264 — see [Recording as H.264](#-recording-as-h264) |
 | `EnableRecordingOnMotion` | bool | `false` | Yes | Auto-record when motion is detected |
 | `EnableRecordingOnConnect` | bool | `false` | Yes | Auto-record when camera connects |
 | `EnableActivityIndex` | bool | `true` | No | Keep an activity index (`{video}.activity.jsonl`) beside every recording, for the timelines; costs the analysis of the recorded cameras. Turned off, the next recording or segment is made without one |
 | `EnableHourlySegmentation` | bool | `true` | No | Split recordings into clock-aligned segments |
 | `MaxRecordingDurationMinutes` | int | `60` | No | Maximum segment length in minutes |
 | `ThumbnailTileCount` | int | `4` | Yes | Thumbnail grid: 1 (single 320x240) or 4 (2x2 640x480) |
-| `UseDailySubfolders` | bool | `true` | No | Put each day's recordings in their own `yyyy-MM-dd` folder — see [Recording Folder Layout](#recording-folder-layout) |
+| `UseDailySubfolders` | bool | `true` | No | Put each day's recordings in their own `yyyy-MM-dd` folder — see [Recording Folder Layout](#-recording-folder-layout) |
 | `SeparateThumbnailFolder` | bool | `true` | No | Keep thumbnails in a `thumbnails` folder below the recording path |
 | `CloseRecordingsBrowserOnPlay` | bool | `false` | No | CameraWall app only: close the recordings browser when a recording is played. Off keeps it open behind the player, ready for the next recording |
 | `RememberRecordingsBrowserState` | bool | `true` | No | CameraWall app only: reopen the recordings browser with the filters and the recording last used. Remembered until the app is closed |
@@ -194,7 +194,7 @@ Recording paths, formats, segmentation, and timelapse configuration.
 | `Cleanup` | object | *(see below)* | No | Media cleanup settings |
 | `PlaybackOverlay` | object | *(see below)* | No | Playback overlay settings |
 
-### Recording as H.264
+### 🎬 Recording as H.264
 
 A camera's video is normally copied into the recording as it arrives, which costs next to nothing. With `TranscodeVideoCodec` set to `H264` (*Recording video: Always H.264* in the settings dialog, *Always record as H.264* in the web client; `recordAsH264` in the API), a camera that sends anything else is decoded and encoded again while it is recorded:
 
@@ -204,25 +204,25 @@ A camera's video is normally copied into the recording as it arrives, which cost
 - **When:** the choice is read when a camera is opened, so a change reaches a camera the next time it connects.
 - **Per camera:** `Overrides.Recording.TranscodeVideoCodec` overrides the application's choice for one camera. In CameraWall it is the *Recording video* row under the camera dialog's capture overrides. Cameras kept on the server have no per-camera overrides, so there the application's choice counts for all of them.
 
-### Recording Format Options
+### 📼 Recording Format Options
 
 | Format | Description |
 |--------|-------------|
 | `mkv` | Matroska container (default, better codec support) |
 | `mp4` | MPEG-4 container (wider playback compatibility) |
 
-### Transcode Codec Options
+### 🔁 Transcode Codec Options
 
 | Codec | Description |
 |-------|-------------|
 | `None` | Copy original stream (fastest, no re-encoding) |
 | `H264` | Transcode to H.264 (slower, guaranteed compatibility) |
 
-### Timelapse Interval Options
+### ⏳ Timelapse Interval Options
 
 `10s`, `30s`, `1m`, `5m` (default), `10m`, `30m`, `1h`, `3h`, `6h`, `12h`, `24h`
 
-### Recording Folder Layout
+### 📂 Recording Folder Layout
 
 With continuous recording, one folder per camera holding every video and
 thumbnail grows by two files per segment — about 19,000 files after 100 days of
@@ -261,13 +261,13 @@ All paths are below `RecordingPath`. File names do not change.
 - A camera cannot use the folder name `thumbnails`; such a camera's folder is
   named `thumbnails_`.
 
-### Recording Segmentation
+### 🧱 Recording Segmentation
 
 When `EnableHourlySegmentation` is enabled, recordings are split at clock-aligned boundaries. For example, with `MaxRecordingDurationMinutes = 60`, files are segmented at :00 each hour. With 15 minutes, segments occur at :00, :15, :30, :45.
 
 A file can only begin with a key frame, so each new segment begins at the last key frame before the boundary (usually a second or two earlier) and is named by it: the end of one file and the start of the next show the same second or two, and nothing is missing between them. Because the file's name and its activity index start at its first picture, an event on the timeline plays from the right place in the file.
 
-### Media Cleanup Settings
+### 🧹 Media Cleanup Settings
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -278,7 +278,7 @@ A file can only begin with a key frame, so each new segment begins at the last k
 | `EnableDiskSpaceGuard` | bool | `true` | Automatically reclaim disk space before starting recordings and after each scheduled cleanup pass |
 | `MinFreeSpaceMb` | int | `2048` | Minimum free disk space in MB to maintain (oldest recordings deleted first when below this threshold) |
 
-#### Cleanup Schedule Options
+#### 📅 Cleanup Schedule Options
 
 | Schedule | Description |
 |----------|-------------|
@@ -286,7 +286,7 @@ A file can only begin with a key frame, so each new segment begins at the last k
 | `OnStartup` | Clean up when application starts |
 | `OnStartupAndPeriodically` | Clean up on startup and every 6 hours |
 
-### Playback Overlay Settings
+### 🎦 Playback Overlay Settings
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -322,24 +322,24 @@ In addition to the override system, each camera has its own direct configuration
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
-| `Source` | enum | `Network` | Camera source kind — see [Source Options](#camera-source-options). Disabled in the dialog after the camera is created (the source kind is part of the camera's identity). |
+| `Source` | enum | `Network` | Camera source kind — see [Source Options](#-camera-source-options). Disabled in the dialog after the camera is created (the source kind is part of the camera's identity). |
 | `IpAddress` | string | `""` | Network camera only — IP address or hostname |
 | `Protocol` | enum | `Rtsp` | Network camera only — streaming protocol |
 | `Port` | int | `554` | Network camera only — streaming port (1-65535) |
 | `Path` | string | `null` | Network camera only — optional stream path (e.g., `/stream`) |
-| `Usb` | object | `null` | USB camera only — see [USB Connection Settings](#usb-connection-settings-per-camera) |
-| `ConnectionType` | enum | `None` | Physical link, shown by the connection-type icon — see [Connection Type Options](#connection-type-options). Display-only: changing it never restarts the stream |
+| `Usb` | object | `null` | USB camera only — see [USB Connection Settings](#-usb-connection-settings-per-camera) |
+| `ConnectionType` | enum | `None` | Physical link, shown by the connection-type icon — see [Connection Type Options](#-connection-type-options). Display-only: changing it never restarts the stream |
 
 Network and USB shapes are mutually exclusive. The unused branch's fields are ignored at runtime. The `AtcSoft.Video.Surveillance.Wpf.Core` dialog (`CameraConfigurationDialog`) presents `Source` as a radio at the top; the IP/Port/Auth fields and the USB device picker swap into view based on the selection.
 
-#### Camera Source Options
+#### 🔌 Camera Source Options
 
 | Source | Description |
 |--------|-------------|
 | `Network` | IP / RTSP / HTTP camera. Uses `IpAddress`, `Port`, `Protocol`, `Path`, and optional authentication. |
 | `Usb` | Local DirectShow / UVC webcam attached to the host. Uses the `Usb` sub-object. Windows-only at present (Linux V4L2 / macOS AVFoundation are Phase ≥10). |
 
-#### Connection Type Options
+#### 📶 Connection Type Options
 
 | ConnectionType | Description |
 |----------------|-------------|
@@ -355,7 +355,7 @@ The value is set by hand in the camera dialog, or detected over ONVIF (`GetNetwo
 
 Detection returns `None` when the camera has no ONVIF service, rejects the credentials, or reports an unknown interface type. The user can always change the value by hand afterwards.
 
-### USB Connection Settings (per camera)
+### 🎥 USB Connection Settings (per camera)
 
 Populated when `Source = Usb`; `null` otherwise. Lives under `Connection.Usb` in `cameras.json` and behind the "USB" branch of the camera configuration dialog (`UsbDevicePart`).
 
@@ -363,11 +363,11 @@ Populated when `Source = Usb`; `null` otherwise. Lives under `Connection.Usb` in
 |---------|------|---------|-------------|
 | `DeviceId` | string | *(required)* | Stable DirectShow / Media Foundation symbolic link (e.g., `\\?\usb#vid_046d&pid_085e&mi_00#...`). The only identifier that survives a USB hub reshuffle — never use `FriendlyName` for identity. Locked in the dialog after the camera is created. |
 | `FriendlyName` | string | `""` | Human-readable name reported by the OS (e.g., `Logitech BRIO`). Display-only. |
-| `Format` | object | `null` | Capture format — see [USB Stream Format](#usb-stream-format). `null` lets the driver pick its default. Editable on existing cameras (format does not change identity). |
+| `Format` | object | `null` | Capture format — see [USB Stream Format](#-usb-stream-format). `null` lets the driver pick its default. Editable on existing cameras (format does not change identity). |
 | `PreferAudio` | bool | `false` | Open the companion audio capture device alongside video. Ignored unless `AudioDeviceName` is also set, so we don't blindly grab the first audio endpoint on the host. |
 | `AudioDeviceName` | string | `""` | DirectShow friendly name of the companion audio capture device (e.g., `Microphone (Logitech BRIO)`). Free-form — accepts whatever name appears in `ffmpeg -list_devices true -f dshow -i dummy`. |
 
-#### USB Stream Format
+#### 📐 USB Stream Format
 
 The capture-format triple negotiated with the device. Maps to FFmpeg dshow / v4l2 options (`video_size`, `framerate`, `pixel_format`).
 
@@ -378,23 +378,23 @@ The capture-format triple negotiated with the device. Maps to FFmpeg dshow / v4l
 | `FrameRate` | double | `0` | Frame rate in Hz. `double` so non-integer rates such as 29.97 / 59.94 round-trip cleanly. |
 | `PixelFormat` | string | `""` | FFmpeg pixel-format string (e.g., `yuyv422`, `nv12`, `mjpeg`, `h264`). Pass-through — no enum mapping. Suppressed when building the dshow locator: Media Foundation enumerates *transcoded* formats but dshow only sees the camera's raw output, so forwarding `PixelFormat` to FFmpeg breaks MJPG-only cameras. See `CameraUriHelper.BuildSourceLocator`. |
 
-### Authentication Settings (per camera)
+### 🔑 Authentication Settings (per camera)
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | `UserName` | string | `null` | Username for camera authentication |
 | `Password` | string | `null` | Password for camera authentication |
 
-### Display Settings (per camera)
+### 🪟 Display Settings (per camera)
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | `DisplayName` | string | *(required)* | Human-readable camera name (max 256 chars) |
 | `Description` | string | `null` | Optional camera description |
 | `OverlayPosition` | enum | `TopLeft` | Overlay position for this camera |
-| `Rotation` | enum | `None` | Clockwise rotation applied to the stream — see [Rotation Options](#rotation-options) |
+| `Rotation` | enum | `None` | Clockwise rotation applied to the stream — see [Rotation Options](#-rotation-options) |
 
-#### Rotation Options
+#### 🔄 Rotation Options
 
 Per-camera setting only — there is no app-level default and no override entry.
 
@@ -438,7 +438,7 @@ Blazor live view does not yet.
 - `Rotate180` → 180°
 - `Rotate270` → 270° clockwise (= 90° counter-clockwise)
 
-### Stream Settings (per camera)
+### 🌊 Stream Settings (per camera)
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -503,7 +503,7 @@ CameraOverrides
         └── MinArea?
 ```
 
-### Resolving Effective Values
+### 🧮 Resolving Effective Values
 
 Use `IApplicationSettingsService.GetEffectiveValue()` to resolve per-camera overrides against application defaults:
 

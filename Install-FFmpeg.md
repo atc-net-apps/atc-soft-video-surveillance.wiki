@@ -2,7 +2,7 @@
 
 Every part of AtcSoft Video Surveillance plays and records video with **FFmpeg 9** (9.0.2), loaded inside the app. CameraWall, the Video Surveillance desktop client and the server all need it.
 
-> **Installed from the MSI?** Then you are done: the installers include FFmpeg. This page is for building from source, for a machine where FFmpeg went missing, and for using an FFmpeg of your own.
+> 📌 **Installed from the MSI?** Then you are done: the installers include FFmpeg. This page is for building from source, for a machine where FFmpeg went missing, and for using an FFmpeg of your own.
 
 ## ✅ What is needed
 

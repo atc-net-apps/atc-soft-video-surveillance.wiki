@@ -2,7 +2,7 @@
 
 A **camera hub** is another box with cameras on it: most often a Raspberry Pi with one to four USB cameras running **motionEye** or **motionEyeOS**. CameraWall lists a hub's cameras and adds the one you pick as a camera of its own: live view, recording, motion detection, snapshots and the timeline work as for any other camera. The hub only delivers the picture.
 
-> Other kinds of hub (go2rtc, MediaMTX, ONVIF, Frigate, Home Assistant, ...) are planned. Today: motionEye and motionEyeOS, in CameraWall, and through the server in the desktop client and the web client.
+> 🔜 Other kinds of hub (go2rtc, MediaMTX, ONVIF, Frigate, Home Assistant, ...) are planned. Today: motionEye and motionEyeOS, in CameraWall, and through the server in the desktop client and the web client.
 
 ## ➕ Adding a camera from a hub
 

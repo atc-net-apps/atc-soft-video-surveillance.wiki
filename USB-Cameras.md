@@ -27,7 +27,7 @@ public enum CameraSource
 
 The two configuration shapes are mutually exclusive — fields belonging to the unused branch are ignored. JSON storage migration is additive: cameras saved before USB landed have no `Source` field and deserialize with `Source = Network` (the default), so no migration step is needed.
 
-USB cameras always report `ConnectionType = Usb`, so the optional connection-type icon shows a USB glyph on their tiles (see [Connection Type Options](Settings-Reference#connection-type-options)). The older "USB" text badge only shows while that icon is turned off, and it is to be removed.
+USB cameras always report `ConnectionType = Usb`, so the optional connection-type icon shows a USB glyph on their tiles (see [Connection Type Options](Settings-Reference#-connection-type-options)). The older "USB" text badge only shows while that icon is turned off, and it is to be removed.
 
 ### 🔌 `UsbConnectionSettings`
 

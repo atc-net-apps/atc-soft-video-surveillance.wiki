@@ -2,7 +2,7 @@
 
 How to run the long soak of the CameraWall app (the server has its own report script, `scripts/soak-report-server.sh`). A 77-minute run on 2026-04-29 was clean across one RDP cycle, but a single event isn't enough to declare 24/7 stability. This document defines what to run, for how long, and what counts as a pass. It has never been run in full.
 
-## Pre-conditions
+## 📋 Pre-conditions
 
 - [ ] The build under test deployed to the test machine (`DKPC-MTS1` or equivalent)
 - [ ] At least 3 cameras configured with `RecordOnConnect=true`
@@ -11,7 +11,7 @@ How to run the long soak of the CameraWall app (the server has its own report sc
 - [ ] Disk has headroom for the retention window (rough budget: 4 cameras × ~1 Mbps × 24 h ≈ 40 GB/day)
 - [ ] Recording path on a drive with enough free space; cleanup retention sane (default 30 days)
 
-## Pick the duration
+## ⏳ Pick the duration
 
 | Length     | Catches                                                   | Cost          |
 |------------|-----------------------------------------------------------|---------------|
@@ -22,7 +22,7 @@ How to run the long soak of the CameraWall app (the server has its own report sc
 **Recommended starting point: 24 h** — enough to catch most issues, low enough
 that one bad run doesn't burn a weekend.
 
-## Disruption matrix
+## 💥 Disruption matrix
 
 The point of the soak is to expose paths that the 77-minute run didn't
 exercise. Trigger each scenario at a known time so the log is interpretable.
@@ -39,7 +39,7 @@ exercise. Trigger each scenario at a known time so the log is interpretable.
 Cadence for a 24 h soak: scenario 2 every 4 h (5×), scenario 3 once, scenario 4
 once, scenario 5 once. Rest is idle baseline.
 
-## Metrics to capture
+## 📊 Metrics to capture
 
 Captured automatically in `camera-wall-{date}.log`. After the run, eyeball the
 log for these:
@@ -59,7 +59,7 @@ log for these:
 - **Memory.** Capture private bytes at start and end via Task Manager /
   `Get-Process`. Drift > 200 MB over 24 h warrants investigation.
 
-## Pass criteria
+## ✅ Pass criteria
 
 A run is considered a pass when **all** of:
 
@@ -78,7 +78,7 @@ A run is considered a pass when **all** of:
 If any criterion fails, capture the log + the recording directory listing and
 investigate before re-running.
 
-## Log analysis helper
+## 🔍 Log analysis helper
 
 To make passing a log to analysis easy, a script
 (`scripts/soak-report.sh` — TBD, write before the run) should produce:
@@ -93,7 +93,7 @@ To make passing a log to analysis easy, a script
 Output should be plain text, ~80 lines, dropped into the same conversation
 that's investigating the run.
 
-## Post-soak checklist
+## 🧾 Post-soak checklist
 
 - [ ] Snapshot the log file to `docs/soak-runs/{date}-{duration}.log` (or a
       shared location)
@@ -103,7 +103,7 @@ that's investigating the run.
 - [ ] If two consecutive 24 h soaks pass, consider running a weekend soak as
       the final gate before declaring 24/7-ready
 
-## Why not "just run it longer"
+## 🤔 Why not "just run it longer"
 
 Because the failure modes we care about are timing-correlated (RDP cycle, GPU
 session change, hour boundaries). A 7-day idle run with no disruptions catches

@@ -1,11 +1,11 @@
-# End-to-end smoke tests
+# 🤖 End-to-end smoke tests
 
 `test/AtcSoft.Video.Surveillance.E2E.Tests` starts the real apps and opens every window, page and
 dialog they have, without cameras of their own and without touching anyone's data. A smoke test fails
 on a step that breaks, on a binding error or unhandled exception in an app's log, on a console error,
 page error or 5xx answer in the browser, and on a fatal entry in the server's output.
 
-## Running them
+## 🚀 Running them
 
 The tests need a desktop session (they drive real windows), so they skip unless asked for:
 
@@ -27,7 +27,7 @@ What a run needs, and what happens without it:
 
 Leave the mouse alone while the CameraWall walk runs: a few steps are real clicks.
 
-## What runs
+## 🚶 What runs
 
 - **The server**, as its own process on a free port, with a scratch data folder (`Storage__DataPath`).
   The fixture creates the first admin with the setup code, an offline camera (a port nothing listens
@@ -97,7 +97,7 @@ correctly* (on the seeded event), the WPF and web clients *Missed something here
 player says it is saved, and the WPF walks read the review back (`VerdictWalk`). It then selects the oldest recording, seeded without an activity index, presses *Analyze recording* and waits for the message that it has its timeline now: the engine decodes the file and the detector writes the index for real. The server
 fixture records one camera, so the API client walks never see two tiles kept in step.
 
-## Where to look after a run
+## 🔍 Where to look after a run
 
 Everything of a run is kept in `%TEMP%\AtcSoft.E2E\{yyyyMMdd-HHmmss}`:
 
@@ -108,7 +108,7 @@ Everything of a run is kept in `%TEMP%\AtcSoft.E2E\{yyyyMMdd-HHmmss}`:
 - `camera-wall-ui`, `wpf-client-ui`: the UI Automation tree of every window at each failure.
 - `web-client-ui`: a screenshot and the page text at each failure, and `browser-problems.txt`.
 
-## Adding a step
+## ➕ Adding a step
 
 Controls have no automation ids; the walks find them by their en-US text (the apps run in en-US) and
 control type. To see what a window offers, run the tree dump:
@@ -125,7 +125,7 @@ dotnet test test/AtcSoft.Video.Surveillance.E2E.Tests --filter-class "*UiTreeDum
 - **Patterns, not keys:** the walks use UI Automation patterns (Invoke, SelectionItem,
   ExpandCollapse, Window.Close), not keystrokes.
 
-## Left out on purpose
+## 🚫 Left out on purpose
 
 - **Opens something outside the app:** save and folder dialogs, opening the recordings folder,
   update downloads in a browser, Change Server (it starts a new process), and Start with Windows.
@@ -136,7 +136,7 @@ dotnet test test/AtcSoft.Video.Surveillance.E2E.Tests --filter-class "*UiTreeDum
   dialog the walk already opens through Add Camera. Through UI Automation, "Show in Full Screen" also
   stayed disabled on a connected tile; check that by hand before relying on it.
 
-## What the smoke tests found (2026-10-17)
+## 🐛 What the smoke tests found (2026-10-17)
 
 - The client's camera dialog never showed or saved the protocol, connection type, rotation, overlay
   position or RTSP transport (the drop-downs were bound to the generated structs).
