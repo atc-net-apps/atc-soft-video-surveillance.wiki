@@ -23,6 +23,7 @@
 - 🏛️ [Architecture](Architecture)
 - 🤖 [E2E smoke tests](E2E-Smoke-Tests)
 - 🎬 [Motion detection storybook](Motion-Detection-Storybook)
+- 🧰 [Developer tools](Developer-Tools)
 - 🧪 [24/7 soak test](Soak-Test)
 
 ---

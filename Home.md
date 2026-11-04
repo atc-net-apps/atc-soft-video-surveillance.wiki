@@ -9,7 +9,7 @@ Live view, recording, motion detection and an activity timeline for your RTSP, H
 | 🍎 on a Mac, Linux or a NAS | [Platform support](Platform-Support) |
 | 🎯 tuning detection or recordings | [Settings reference](Settings-Reference), [Motion detection](Motion-Detection) |
 | 🔌 integrating with the server (REST, events, webhooks) | [Server reference](Server-Reference) |
-| 🧑‍💻 a developer | [Building from source](Building-from-Source), [Architecture](Architecture) |
+| 🧑‍💻 a developer | [Building from source](Building-from-Source), [Architecture](Architecture), [Developer tools](Developer-Tools) |
 
 ## 🧭 Which one do I need?
 
@@ -48,6 +48,7 @@ Live view, recording, motion detection and an activity timeline for your RTSP, H
 - 🏛️ [Architecture](Architecture)
 - 🤖 [End-to-end smoke tests](E2E-Smoke-Tests)
 - 🎬 [Motion detection storybook](Motion-Detection-Storybook)
+- 🧰 [Developer tools](Developer-Tools): Motion Lab and Detection Review, our tools for improving the product
 - 🧪 [24/7 soak test](Soak-Test)
 
 ## 🔗 Links

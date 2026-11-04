@@ -88,7 +88,10 @@ The end-to-end smoke tests start the real apps and need a desktop; they run only
 
 ## 📚 More for developers
 
+💡 The repository also has tools for improving the product: **Motion Lab** and **Detection Review** under `tools/`, for tuning motion detection and checking its boxes on real recordings. See [Developer tools](Developer-Tools).
+
 - [Architecture](Architecture)
+- [Developer tools](Developer-Tools)
 - [Motion detection storybook](Motion-Detection-Storybook)
 - [24/7 soak test](Soak-Test)
 - The project's working rules are in [`CLAUDE.md`](https://github.com/atc-net-apps/atc-soft-video-surveillance/blob/main/CLAUDE.md)
