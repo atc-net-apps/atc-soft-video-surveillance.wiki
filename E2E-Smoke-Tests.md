@@ -39,8 +39,11 @@ Leave the mouse alone while the CameraWall walk runs: a few steps are real click
   app switches to the second layout and back (Ctrl+2, Ctrl+1). Each camera must keep the one recording
   it started the whole time, the app must answer, and each file must last as long as the walk. Full
   screen is left out: its button is in the tile's overlay window, which UI Automation does not reach.
+  It closes with *Exit* in the backstage, which must ask the same question as the window's X
+  (*Recording is on*); a picture of the question is saved in the walk's `ui` folder.
 - **The WPF client**, pointed at the test server the way Aspire does it (`services__api__http__0`),
-  signed in from `Auth__UserName` / `Auth__Password`, in a scratch folder of its own.
+  signed in from `Auth__UserName` / `Auth__Password`, in a scratch folder of its own. It closes with
+  *Exit* in the backstage, which goes through the window's close as the X does (the window's place is kept).
 - **The FFmpeg set-up dialog** (`FFmpegSetupSmokeTests`): CameraWall and the WPF client started with
   `ATCSOFT_FFMPEG_SEARCH=explicit`, so the installed FFmpeg is not found. CameraWall takes the real
   FFmpeg folder typed into the dialog and starts; the client exits from the dialog. The install
@@ -137,7 +140,8 @@ dotnet test test/AtcSoft.Video.Surveillance.E2E.Tests --filter-class "*UiTreeDum
 - **Opens something outside the app:** save and folder dialogs, opening the recordings folder,
   update downloads in a browser, Change Server (it starts a new process), and Start with Windows.
 - **Changes or ends things:** deleting, the webhook test send, Restore defaults, signing out,
-  switching the web client's language (it reloads the page), and Exit.
+  and switching the web client's language (it reloads the page). Exit is walked last, as the way the
+  WPF walks close.
 - **A tile's context menu in CameraWall:** it needs a real right click on the video, and from a test
   it does not open reliably once the walk has opened other windows. Its Edit Camera is the camera
   dialog the walk already opens through Add Camera. Through UI Automation, "Show in Full Screen" also
