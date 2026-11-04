@@ -64,6 +64,13 @@ Leave the mouse alone while the CameraWall walk runs: a few steps are real click
   Windows draws the window alone (`WindowPicture`), so a picture never holds the rest of the desktop.
   A third walk sweeps the motion settings over two short scenes (`--sweep`, an empty `--corpus`) and
   checks the ranked report in the window and in `{data}\sweeps`.
+- **Detection Review** (`DetectionReviewSmokeTests`, `tools/AtcSoft.Video.Surveillance.Tools.DetectionReview`),
+  started with a recording made from S3 with the FFmpeg tool (skipped without it) and `--every 2`, in a
+  scratch folder of its own. It waits for the pictures, judges one with the walker boxed *Good* (the
+  yellow boxes become the person's), writes a comment on the next and marks it *Nothing to box here*,
+  opens *Compare* (its dialog and `compare.md`), runs the detector again and checks that the verdict,
+  the comment and the boxes stay, all read back from `boxes.json`. After it closes, `--rerun` runs
+  again without a window and must end with 0 and write `compare.md`.
 - **The web client**, served by its development server on the port the test server allows as a CORS
   origin. The browser is pointed at the test server by answering the app's `appsettings.json` request.
 

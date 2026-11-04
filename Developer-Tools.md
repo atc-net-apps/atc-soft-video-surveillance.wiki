@@ -32,8 +32,8 @@ Copies of real recordings (with their logs, settings and the reviews made of the
 3. 🟨🟥 **Review.** Open a recording in Detection Review and draw or judge the boxes. *Compare* writes `compare.md`: how far each box is off.
 4. 🔬 **Find the cause and change the detector.** Step through the recording in Motion Lab; `--masks` in Detection Review shows what the detector saw.
 5. 🔁 **Measure again.** *Run detector again* in Detection Review (or `--rerun`) runs the changed detector over every review: each review is a test of the next change.
-6. 🎬 **Keep it.** A case worth keeping becomes a storybook scene or joins the corpus, so the [storybook tests](Motion-Detection-Storybook) fail if it ever gets worse; the [E2E walks](E2E-Smoke-Tests) cover Motion Lab itself.
+6. 🎬 **Keep it.** A case worth keeping becomes a storybook scene or joins the corpus, so the [storybook tests](Motion-Detection-Storybook) fail if it ever gets worse; the [E2E walks](E2E-Smoke-Tests) cover the tools themselves.
 
 ## ➕ A new tool
 
-A new tool goes under `tools/` as `AtcSoft.Video.Surveillance.Tools.{Name}`, joins the solution's `/tools/` folder and gets a line here. It follows the repository's rules (Atc controls, one dialog at a time) but is not translated. Motion Lab has a walk in the E2E tests; Detection Review does not have one yet.
+A new tool goes under `tools/` as `AtcSoft.Video.Surveillance.Tools.{Name}`, joins the solution's `/tools/` folder and gets a line here. It follows the repository's rules (Atc controls, one dialog at a time) but is not translated. Each tool has a walk in the [E2E tests](E2E-Smoke-Tests) (`MotionLabSmokeTests`, `DetectionReviewSmokeTests`); a new tool gets one too, and writes its log to `{data}\logs` so the walk fails on a binding error.
