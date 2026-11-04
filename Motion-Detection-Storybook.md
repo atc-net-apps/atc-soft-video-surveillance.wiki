@@ -107,7 +107,7 @@ Coordinates and sizes are fractions of the picture (0–1), as shown. A size may
 
 ### 🔎 `detector`
 
-The settings the scene is meant for, where they differ from the defaults: `sensitivity` (0 to 100), `smallestObjectPercent` (0 to 100), `stoppedObjectSeconds` (10 to 600) and `ignoreLightingChanges` (S14, a door camera, sets it to `false`). Both the baseline and the expectation tests run the scene with them. The sample's *Save as storybook settings* writes this section (`StorybookWriter`), only what differs from the defaults, and leaves the rest of the file as it is; saving into a scene of the suite changes its baseline.
+The settings the scene is meant for, where they differ from the defaults: `sensitivity` (0 to 100), `smallestObjectPercent` (0 to 100), `stoppedObjectSeconds` (10 to 600) and `ignoreLightingChanges` (S14, a door camera, sets it to `false`). Both the baseline and the expectation tests run the scene with them. Motion Lab's *Save as storybook settings* writes this section (`StorybookWriter`), only what differs from the defaults, and leaves the rest of the file as it is; saving into a scene of the suite changes its baseline.
 
 ### 🎯 `expect`
 
@@ -210,17 +210,17 @@ S11 is S5 at 400 kbps, where the noise is smeared into blotches. The shipped det
 | S14 | `s14-door-camera` | A door camera (lighting changes not ignored): a person close to the lens is found throughout, no ghost after |
 | S15 | `s15-strong-wind` | The trees of S2 in five times the wind, 40 s: after the first 15 s (not judged, the sway is learnt) no box, and a walker found within 1 s |
 
-S7 (rotation) is not a file: the fast path already sees the shown picture, so it is to be checked through the player, in the sample app's live clock (still open).
+S7 (rotation) is not a file: the fast path already sees the shown picture, so it is to be checked through the player, in Motion Lab's live clock (still open).
 
 ---
 
-## 🖥️ The Sample App
+## 🖥️ Motion Lab
 
-`sample/BoundingBoxWpfApp` shows a run picture by picture: the grey picture the detector was given, its boxes in red (smoothed, as the apps show them), the objects to box in green and the distractors in orange, with the score beside it as a line and as JSON.
+Motion Lab (`tools/AtcSoft.Video.Surveillance.Tools.MotionLab`, a developer tool) shows a run picture by picture: the grey picture the detector was given, its boxes in red (smoothed, as the apps show them), the objects to box in green and the distractors in orange, with the score beside it as a line and as JSON.
 
 ```bash
-dotnet run --project sample/BoundingBoxWpfApp -- --storybook test/AtcSoft.Video.Surveillance.Storybook.Tests/Scenes/s05-car-human-cat.storybook.json --rate 15
-dotnet run --project sample/BoundingBoxWpfApp -- --recording path/to/recording.mp4
+dotnet run --project tools/AtcSoft.Video.Surveillance.Tools.MotionLab -- --storybook test/AtcSoft.Video.Surveillance.Storybook.Tests/Scenes/s05-car-human-cat.storybook.json --rate 15
+dotnet run --project tools/AtcSoft.Video.Surveillance.Tools.MotionLab -- --recording path/to/recording.mp4
 ```
 
 Or open a file from the window. *Previous*, *Next*, *Play* and the slider move through the pictures; the rate (4 or 15 a second) runs the file again.
@@ -239,15 +239,15 @@ The score panel also shows how long the detector took a picture (with its diagno
 
 The clock is deterministic: every picture is analysed before it is shown, so the same file always shows the same boxes. The engine's player plays streams and cannot pause or seek a file, so this clock does not use it.
 
-**The live clock** (*Play live…*, or `--live 0|90|180|270` after `--storybook` or `--recording`) does: the video is streamed to the engine's player as a camera sends it (`ffmpeg -re -copyts` over UDP to this machine, so the stream keeps the video's times from 0), shown by `VideoHost` turned as chosen, with the boxes in its overlay window; the detector gets the player's grey pictures at the analysis rate, as CameraWall does, and its boxes are scored against the truth of the picture's time, turned the same way. A storybook without a bitrate is encoded once at a high quality for it (`{name}-{hash}-live.mkv`); a recording's turn is told to the player, as the stream does not carry it. Two runs differ a little, as the pictures taken depend on timing; the deterministic clock stays the one to compare with the baseline. S3 at 4 a second, turned 0, 90, 180 and 270°: recall 0.91 to 0.97, no false box, one track, found after 1.0 to 1.5 s (0.73 s on the deterministic clock: the player's first pictures come later than the video's). Its data and logs are in `%ProgramData%\AtcSoft\BoundingBoxSample` (or under `ATCSOFT_DATA_PATH`).
+**The live clock** (*Play live…*, or `--live 0|90|180|270` after `--storybook` or `--recording`) does: the video is streamed to the engine's player as a camera sends it (`ffmpeg -re -copyts` over UDP to this machine, so the stream keeps the video's times from 0), shown by `VideoHost` turned as chosen, with the boxes in its overlay window; the detector gets the player's grey pictures at the analysis rate, as CameraWall does, and its boxes are scored against the truth of the picture's time, turned the same way. A storybook without a bitrate is encoded once at a high quality for it (`{name}-{hash}-live.mkv`); a recording's turn is told to the player, as the stream does not carry it. Two runs differ a little, as the pictures taken depend on timing; the deterministic clock stays the one to compare with the baseline. S3 at 4 a second, turned 0, 90, 180 and 270°: recall 0.91 to 0.97, no false box, one track, found after 1.0 to 1.5 s (0.73 s on the deterministic clock: the player's first pictures come later than the video's). Its data and logs are in `%ProgramData%\AtcSoft\MotionLab` (or under `ATCSOFT_DATA_PATH`).
 
-Each box the overlay draws is shown to UI Automation, with the automation id `box-{trackId}` (`box-at-{place}` without a track) and the detector's box in video pixels as its help text. `BoundingBoxSampleSmokeTests` reads them; see [End-to-end smoke tests](E2E-Smoke-Tests).
+Each box the overlay draws is shown to UI Automation, with the automation id `box-{trackId}` (`box-at-{place}` without a track) and the detector's box in video pixels as its help text. `MotionLabSmokeTests` reads them; see [End-to-end smoke tests](E2E-Smoke-Tests).
 
 ---
 
 ## 📝 Reviewing a Real Recording
 
-A real recording has no truth until someone says what happens in it. In the apps, a right-click on a recording player's activity timeline gives a quick verdict: on an event, *Boxed correctly* or *False alarm* over it; anywhere, *Missed something here* over five seconds around the place. CameraWall writes the review itself, the WPF and web clients through the server (`POST /recordings/review/verdicts`). For a closer review, open the recording in the sample app and mark stretches in the *Review* panel: go to the first picture, *Mark start*, go to the last picture, choose the verdict, how many things move and what they are, then *Add stretch to here*. *Save review* writes `{video}.review.json` beside the recording; it moves, is protected and is deleted with it, like the activity index.
+A real recording has no truth until someone says what happens in it. In the apps, a right-click on a recording player's activity timeline gives a quick verdict: on an event, *Boxed correctly* or *False alarm* over it; anywhere, *Missed something here* over five seconds around the place. CameraWall writes the review itself, the WPF and web clients through the server (`POST /recordings/review/verdicts`). For a closer review, open the recording in Motion Lab and mark stretches in the *Review* panel: go to the first picture, *Mark start*, go to the last picture, choose the verdict, how many things move and what they are, then *Add stretch to here*. *Save review* writes `{video}.review.json` beside the recording; it moves, is protected and is deleted with it, like the activity index.
 
 | Verdict | Means | Expects |
 |---|---|---|
@@ -283,20 +283,20 @@ dotnet test test/AtcSoft.Video.Surveillance.Storybook.Tests --filter CorpusTests
 
 ### 🧹 The sweep
 
-Which defaults do best? *Sweep scenes…* in the sample app (or `--sweep folder`, with `--corpus folder` or `ATCSOFT_BBOX_CORPUS` for reviewed recordings) tries combinations of the settings a person can change: sensitivity 10 to 70 in steps of 10, the smallest object 0.01, 0.02 and 0.05 % of the picture, the stopped-object time 60 s. Each goes on top of a scene's own settings (S14 keeps its lighting), at 4 and 15 pictures a second, and over every reviewed recording as *Analyse recording* reads it (the review's zones). The combinations are ranked: the most scene runs meeting their expectations first (known-bad scenes not judged), then the corpus's recall and false boxes, then the scenes' mean recall and false boxes. The report (Markdown, in `{data}\sweeps`) says where the shipped defaults stand and in which scenes the best differs from them. Scenes run on the fast path, each drawn once per rate (`StorybookRunner.Draw`), so a scene with a bitrate is not encoded here.
+Which defaults do best? *Sweep scenes…* in Motion Lab (or `--sweep folder`, with `--corpus folder` or `ATCSOFT_BBOX_CORPUS` for reviewed recordings) tries combinations of the settings a person can change: sensitivity 10 to 70 in steps of 10, the smallest object 0.01, 0.02 and 0.05 % of the picture, the stopped-object time 60 s. Each goes on top of a scene's own settings (S14 keeps its lighting), at 4 and 15 pictures a second, and over every reviewed recording as *Analyse recording* reads it (the review's zones). The combinations are ranked: the most scene runs meeting their expectations first (known-bad scenes not judged), then the corpus's recall and false boxes, then the scenes' mean recall and false boxes. The report (Markdown, in `{data}\sweeps`) says where the shipped defaults stand and in which scenes the best differs from them. Scenes run on the fast path, each drawn once per rate (`StorybookRunner.Draw`), so a scene with a bitrate is not encoded here.
 
 ```powershell
-dotnet run --project sample/BoundingBoxWpfApp -- --sweep test/AtcSoft.Video.Surveillance.Storybook.Tests/Scenes
+dotnet run --project tools/AtcSoft.Video.Surveillance.Tools.MotionLab -- --sweep test/AtcSoft.Video.Surveillance.Storybook.Tests/Scenes
 ```
 
 ---
 
 ### 🟥 Where the boxes should be
 
-The verdicts above say whether a picture is boxed right, not how far a box is off. For that, `tools/BoundingBoxReview` (a WPF tool) runs a recording through the detector as CameraWall does live, with the `settings.json` found beside it (copy a CameraWall data folder as it is), and makes a picture every few seconds with the detector's boxes in yellow. Drag a red box around everything that should be boxed; the boxes are saved as coordinates in `boxes.json` and drawn into the picture. A comment per picture says what you see ("the cat is sitting very still"); an empty one means nothing new since the picture before. *Compare* writes `compare.md`: per box the overlap (IoU), the detector's box size against yours, and how far each edge lies outside yours; what it missed, and what it boxed that you did not. See its README.
+The verdicts above say whether a picture is boxed right, not how far a box is off. For that, Detection Review (`tools/AtcSoft.Video.Surveillance.Tools.DetectionReview`, a WPF tool) runs a recording through the detector as CameraWall does live, with the `settings.json` found beside it (copy a CameraWall data folder as it is), and makes a picture every few seconds with the detector's boxes in yellow. Drag a red box around everything that should be boxed; the boxes are saved as coordinates in `boxes.json` and drawn into the picture. A comment per picture says what you see ("the cat is sitting very still"); an empty one means nothing new since the picture before. *Compare* writes `compare.md`: per box the overlap (IoU), the detector's box size against yours, and how far each edge lies outside yours; what it missed, and what it boxed that you did not. See its README.
 
 ```powershell
-dotnet run --project tools/BoundingBoxReview -c Release -- "D:\samples\TAPO-C210-03_20261103_223244_113.mkv"
+dotnet run --project tools/AtcSoft.Video.Surveillance.Tools.DetectionReview -c Release -- "D:\samples\TAPO-C210-03_20261103_223244_113.mkv"
 ```
 
 ---

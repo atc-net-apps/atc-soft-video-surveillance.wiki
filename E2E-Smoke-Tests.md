@@ -45,7 +45,7 @@ Leave the mouse alone while the CameraWall walk runs: a few steps are real click
   `ATCSOFT_FFMPEG_SEARCH=explicit`, so the installed FFmpeg is not found. CameraWall takes the real
   FFmpeg folder typed into the dialog and starts; the client exits from the dialog. The install
   itself (a 100 MB download) is covered by the unit tests only.
-- **The bounding box sample** (`BoundingBoxSampleSmokeTests`, `sample/BoundingBoxWpfApp`), started with
+- **Motion Lab** (`MotionLabSmokeTests`, `tools/AtcSoft.Video.Surveillance.Tools.MotionLab`), started with
   `--storybook` or `--recording` in a scratch folder of its own. It opens S5 and checks the score panel
   against a run made in the test and against `baseline.json`, then at two pictures compares the boxes
   the overlays show to UI Automation (`box-{trackId}`, the box in video pixels as help text) with that
