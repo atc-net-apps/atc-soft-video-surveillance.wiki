@@ -38,6 +38,7 @@ Live view, recording, motion detection and an activity timeline for your RTSP, H
 - 🏃 [Motion detection](Motion-Detection)
 - 🎥 [USB cameras](USB-Cameras)
 - 📡 [Camera hubs (motionEye)](Camera-Hubs)
+- 🕒 [Timeline](Timeline): every camera at once, why nothing was recorded, another CameraWall's recordings
 - 💾 [Disk space guard](Disk-Space-Guard)
 - 🩺 [Diagnostics](Diagnostics): what CameraWall records for a long test run
 - 🖧 [Server reference](Server-Reference): sign-in, roles, API keys, events, live streaming, webhooks

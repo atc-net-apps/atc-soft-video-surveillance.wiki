@@ -53,6 +53,7 @@ From here, see the [settings reference](Settings-Reference) for recording, motio
 | Recordings and thumbnails | `%ProgramData%\AtcSoft\CameraWall\recordings\` (changeable in the settings) |
 | Snapshots and timelapse pictures | `%ProgramData%\AtcSoft\CameraWall\snapshots\` (changeable) |
 | Logs (when debug logging is on) | `%ProgramData%\AtcSoft\CameraWall\logs\` |
+| When each camera was online, and when the app ran (for the [timeline](Timeline)) | `%ProgramData%\AtcSoft\CameraWall\availability\` |
 | Window size and place, per user | `%LocalAppData%\AtcSoft\CameraWall\` |
 
 If `cameras.json` or `settings.json` cannot be read when the app starts (locked by a backup or virus scanner for more than 10 seconds, or damaged), CameraWall copies it to `<file>.unreadable-<time>`, uses the backup `<file>.bak`, and writes it to the log. A file it can neither read nor copy is not saved over until the app starts again with it readable, so your cameras are never replaced by an empty list.

@@ -10,6 +10,7 @@
 ## 📖 Using it
 
 - ⚙️ [Settings reference](Settings-Reference)
+- 🕒 [Timeline](Timeline)
 - 🏃 [Motion detection](Motion-Detection)
 - 🎥 [USB cameras](USB-Cameras)
 - 📡 [Camera hubs (motionEye)](Camera-Hubs)
