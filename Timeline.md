@@ -26,11 +26,13 @@ In CameraWall, the camera's name shows how often it dropped out in the time show
 
 ## 📂 Another CameraWall's recordings
 
-CameraWall's timeline can show another CameraWall's recordings without changing your own recording folder. Share the other PC's data folder (for example `\\pc\CameraWall`, which is `%ProgramData%\AtcSoft\CameraWall` there), then press *Open another folder...* in the timeline and choose it. You can also choose its `recordings` folder, or any folder of camera folders.
+CameraWall's recordings browser (View → Browse Recordings) and its timeline can show another CameraWall's recordings without changing your own recording folder. Share the other PC's data folder (for example `\\pc\CameraWall`, which is `%ProgramData%\AtcSoft\CameraWall` there), then press *Open another folder...* and choose it. In the Windows folder dialog you can type or paste the path into *Folder:* and press *Select Folder*. You can also choose its `recordings` folder, or any folder of camera folders. (*Show in Explorer* in the recordings browser only opens the folder shown in Windows Explorer.)
 
-- **Recordings from** switches between *This computer* and the folders opened before (the last five are remembered per user).
+- **Recordings from** switches between *This computer* and the folders opened before. The last five are remembered per user, the same list in both windows.
 - The cameras and their names come from the other PC's `cameras.json`. Its passwords are not read. A camera folder no camera owns (a camera renamed or deleted) gets a lane of its own.
 - Offline gaps come from its `availability` folder and its `logs`.
-- The folder is only read: no previews are made and no verdicts are saved there, and the timeline does not grow live. Press *Refresh* to read it again.
+- The folder is only read: recordings can be played, but not deleted or analysed, no previews are made and no verdicts are saved there. Neither window updates live from it; press *Refresh* to read it again.
+- Reading a share takes a while (a few thousand recordings: about 15 seconds); the window says *Opening ...* until it is read.
+- A recording the other PC is still writing is greyed out, as on your own.
 - The times in the files' names are read in your own time zone, so the two PCs should be in the same one.
-- A folder that cannot be reached is named under the lanes, and the timeline keeps showing what it showed.
+- A folder that cannot be reached is named under the list, and the window keeps showing what it showed.

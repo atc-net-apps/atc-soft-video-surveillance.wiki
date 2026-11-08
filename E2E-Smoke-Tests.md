@@ -104,7 +104,7 @@ play, and saves `play-all.png`), and Pause must turn into Play. CameraWall's wal
 window (ribbon View) over the seeded recordings, finds *Recordings from*, *Open another folder...* (its folder picker is not walked) and the gap legend, and does the same with a tile per camera. In the player,
 each walk right-clicks the middle of the timeline and gives a verdict from the menu: CameraWall *Boxed
 correctly* (on the seeded event), the WPF and web clients *Missed something here* (always offered); the
-player says it is saved, and the WPF walks read the review back (`VerdictWalk`). It then selects the oldest recording, seeded without an activity index, presses *Analyze recording* and waits for the message that it has its timeline now: the engine decodes the file and the detector writes the index for real. The server
+player says it is saved, and the WPF walks read the review back (`VerdictWalk`). It then opens the recordings browser again, finds *Recordings from*, *Open another folder...* and *Show in Explorer* there too, selects the oldest recording, seeded without an activity index, presses *Analyze recording* and waits for the message that it has its timeline now: the engine decodes the file and the detector writes the index for real. The server
 fixture records one camera, so the API client walks never see two tiles kept in step.
 
 ## 🔍 Where to look after a run
