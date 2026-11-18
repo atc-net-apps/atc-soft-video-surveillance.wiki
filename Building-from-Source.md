@@ -5,7 +5,7 @@ For developers. To *use* the apps, install them instead: [CameraWall](Install-Ca
 ## 📋 Prerequisites
 
 - Windows 10 or 11 (the desktop apps are WPF; the server and the web client build anywhere .NET runs)
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
 - FFmpeg 9 shared libraries: see [FFmpeg](Install-FFmpeg); the apps offer to install them on first start
 
 ## 🛠️ Build and run
@@ -82,7 +82,7 @@ docker build -f docker/tests.Dockerfile -t atc-soft-video-surveillance-tests .
 docker run --rm atc-soft-video-surveillance-tests
 ```
 
-The server builds for `net10.0-windows` on Windows and for `net10.0` elsewhere; a test that checks something only Windows has (file access lists, drive letters, the graphics card) skips there.
+The server builds for `net11.0-windows` on Windows and for `net11.0` elsewhere; a test that checks something only Windows has (file access lists, drive letters, the graphics card) skips there.
 
 The end-to-end smoke tests start the real apps and need a desktop; they run only with `ATCSOFT_E2E=1`. See [End-to-end smoke tests](E2E-Smoke-Tests).
 

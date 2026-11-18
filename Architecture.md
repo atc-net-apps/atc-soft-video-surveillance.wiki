@@ -1,6 +1,6 @@
 # 🏛️ AtcSoft.Video.Surveillance Architecture
 
-A multi-assembly video surveillance platform supporting both a WPF desktop application and a headless REST API + Blazor Web UI, sharing a common Core library. Built on .NET 10.0 with in-process FFmpeg via Atc.Video.Engine.
+A multi-assembly video surveillance platform supporting both a WPF desktop application and a headless REST API + Blazor Web UI, sharing a common Core library. Built on .NET 11.0 with in-process FFmpeg via Atc.Video.Engine.
 
 ## 🌐 High-Level Architecture
 
@@ -34,20 +34,20 @@ graph TB
 
 ```mermaid
 graph BT
-    Core["AtcSoft.Video.Surveillance<br/><i>net10.0</i>"]
-    VE["Atc.Video.Engine<br/><i>net10.0</i>"]
-    DX["Atc.Video.Engine.DirectX<br/><i>net10.0-windows</i>"]
-    VW["AtcSoft.Video.Surveillance.Windows<br/><i>net10.0-windows</i>"]
-    VP["Atc.Video.Player.Wpf<br/><i>net10.0-windows</i>"]
-    CW["AtcSoft.Video.Surveillance.CameraWall.Wpf<br/><i>net10.0-windows</i>"]
-    App["AtcSoft.Video.Surveillance.CameraWall.Wpf.App<br/><i>net10.0-windows</i>"]
-    VSWpf["VideoSurveillance.Wpf<br/><i>net10.0-windows</i>"]
-    VSApp["VideoSurveillance.Wpf.App<br/><i>net10.0-windows</i>"]
-    Contracts["Api.Contracts<br/><i>net10.0</i>"]
-    Domain["Api.Domain<br/><i>net10.0</i>"]
-    API["Api<br/><i>net10.0-windows / net10.0</i>"]
-    Blazor["Blazor.App<br/><i>net10.0</i>"]
-    Aspire["Aspire<br/><i>net10.0</i>"]
+    Core["AtcSoft.Video.Surveillance<br/><i>net11.0</i>"]
+    VE["Atc.Video.Engine<br/><i>net11.0</i>"]
+    DX["Atc.Video.Engine.DirectX<br/><i>net11.0-windows</i>"]
+    VW["AtcSoft.Video.Surveillance.Windows<br/><i>net11.0-windows</i>"]
+    VP["Atc.Video.Player.Wpf<br/><i>net11.0-windows</i>"]
+    CW["AtcSoft.Video.Surveillance.CameraWall.Wpf<br/><i>net11.0-windows</i>"]
+    App["AtcSoft.Video.Surveillance.CameraWall.Wpf.App<br/><i>net11.0-windows</i>"]
+    VSWpf["VideoSurveillance.Wpf<br/><i>net11.0-windows</i>"]
+    VSApp["VideoSurveillance.Wpf.App<br/><i>net11.0-windows</i>"]
+    Contracts["Api.Contracts<br/><i>net11.0</i>"]
+    Domain["Api.Domain<br/><i>net11.0</i>"]
+    API["Api<br/><i>net11.0-windows / net11.0</i>"]
+    Blazor["Blazor.App<br/><i>net11.0</i>"]
+    Aspire["Aspire<br/><i>net11.0</i>"]
 
     DX --> VE
     VP --> DX
@@ -72,7 +72,7 @@ graph BT
     Aspire --> VSApp
 ```
 
-`AtcSoft.Video.Surveillance.Windows` is the optional Windows-only USB layer — Media Foundation device enumeration plus a WMI hot-plug watcher. The Core abstraction (`IUsbCameraEnumerator` / `IUsbCameraWatcher`) lives in `AtcSoft.Video.Surveillance` so non-Windows hosts can compose with `NullUsbCameraEnumerator` / `NullUsbCameraWatcher` and a future V4L2 / AVFoundation implementation can drop in without touching consumers. The `Api` host targets `net10.0-windows` on Windows, where it references `AtcSoft.Video.Surveillance.Windows` and `Atc.Video.Engine.DirectX`, and `net10.0` elsewhere (Linux, the Docker image), where those are left out; Linux and macOS USB support is deferred (it is not on the roadmap).
+`AtcSoft.Video.Surveillance.Windows` is the optional Windows-only USB layer — Media Foundation device enumeration plus a WMI hot-plug watcher. The Core abstraction (`IUsbCameraEnumerator` / `IUsbCameraWatcher`) lives in `AtcSoft.Video.Surveillance` so non-Windows hosts can compose with `NullUsbCameraEnumerator` / `NullUsbCameraWatcher` and a future V4L2 / AVFoundation implementation can drop in without touching consumers. The `Api` host targets `net11.0-windows` on Windows, where it references `AtcSoft.Video.Surveillance.Windows` and `Atc.Video.Engine.DirectX`, and `net11.0` elsewhere (Linux, the Docker image), where those are left out; Linux and macOS USB support is deferred (it is not on the roadmap).
 
 ## 📊 Layered Architecture
 
@@ -215,52 +215,52 @@ sequenceDiagram
 
 | Assembly | Target | Description |
 |----------|--------|-------------|
-| **AtcSoft.Video.Surveillance** | net10.0 | Shared domain library with zero UI dependencies. Contains all models (camera configuration, layouts, settings, overrides, recording entries), enums (ConnectionState, RecordingState, CameraProtocol, etc.), events (motion detected, recording state changed, connection changed), service interfaces (ICameraStorageService, IApplicationSettingsService, IRecordingService, IMotionDetectionService, ITimelapseService, IMediaCleanupService, etc.), helpers (ApplicationPaths, CameraUriHelper, RecordingPolicyHelper), and factories (DropDownItemsFactory). |
+| **AtcSoft.Video.Surveillance** | net11.0 | Shared domain library with zero UI dependencies. Contains all models (camera configuration, layouts, settings, overrides, recording entries), enums (ConnectionState, RecordingState, CameraProtocol, etc.), events (motion detected, recording state changed, connection changed), service interfaces (ICameraStorageService, IApplicationSettingsService, IRecordingService, IMotionDetectionService, ITimelapseService, IMediaCleanupService, etc.), helpers (ApplicationPaths, CameraUriHelper, RecordingPolicyHelper), and factories (DropDownItemsFactory). |
 
 ### 🎬 Video Engine Layer
 
 | Assembly | Target | Description |
 |----------|--------|-------------|
-| **Atc.Video.Engine** | net10.0 | Cross-platform video engine using in-process FFmpeg via Flyleaf.FFmpeg.Bindings. Provides `Demuxer` for packet extraction, `VideoDecoder` for CPU/GPU decoding, `Remuxer` for recording to file (MP4/MKV) — with optional `rotate` metadata for rotated streams — `FrameCapture` for PNG snapshots, and `MediaProbe` for stream metadata. Exposes `IVideoPlayer` and `IVideoPlayerFactory` interfaces. Defines `IGpuAccelerator` for pluggable hardware acceleration and a `VideoRotation` enum for per-stream rotation. |
-| **Atc.Video.Engine.DirectX** | net10.0-windows | Windows-specific GPU acceleration using Direct3D 11. Implements `IGpuAccelerator` via `D3D11Accelerator` for D3D11VA hardware-accelerated decoding. Provides `VideoProcessorRenderer` (NV12 → BGRA, with optional 0/90/180/270° rotation via `VideoProcessorSetStreamRotation`), `SwapChainPresenter` (DirectComposition swap chain rendering), `HwAccelContext` (FFmpeg hardware device setup), and `GpuSnapshotCapture` (GPU-surface PNG capture). Uses Vortice bindings. |
+| **Atc.Video.Engine** | net11.0 | Cross-platform video engine using in-process FFmpeg via Flyleaf.FFmpeg.Bindings. Provides `Demuxer` for packet extraction, `VideoDecoder` for CPU/GPU decoding, `Remuxer` for recording to file (MP4/MKV) — with optional `rotate` metadata for rotated streams — `FrameCapture` for PNG snapshots, and `MediaProbe` for stream metadata. Exposes `IVideoPlayer` and `IVideoPlayerFactory` interfaces. Defines `IGpuAccelerator` for pluggable hardware acceleration and a `VideoRotation` enum for per-stream rotation. |
+| **Atc.Video.Engine.DirectX** | net11.0-windows | Windows-specific GPU acceleration using Direct3D 11. Implements `IGpuAccelerator` via `D3D11Accelerator` for D3D11VA hardware-accelerated decoding. Provides `VideoProcessorRenderer` (NV12 → BGRA, with optional 0/90/180/270° rotation via `VideoProcessorSetStreamRotation`), `SwapChainPresenter` (DirectComposition swap chain rendering), `HwAccelContext` (FFmpeg hardware device setup), and `GpuSnapshotCapture` (GPU-surface PNG capture). Uses Vortice bindings. |
 
 ### 🖥️ WPF Presentation Layer
 
 | Assembly | Target | Description |
 |----------|--------|-------------|
-| **Atc.Video.Player.Wpf** | net10.0-windows | WPF `VideoHost` control that displays video via DirectComposition surface with XAML overlay support. Uses native window hierarchy (Surface Window + Overlay Window as WS_CHILD). Provides `OverlayBridge` for connecting WPF XAML elements to the native overlay window. |
-| **AtcSoft.Video.Surveillance.CameraWall.Wpf** | net10.0-windows | WPF library containing the complete camera wall implementation (not published to NuGet; consumed by the CameraWall app). Includes: `CameraWallManager` facade, service implementations (storage, settings, recording, motion detection, timelapse, media cleanup, segmentation, thumbnails, GitHub updates), 7+ dialog windows (CameraConfiguration, Settings, RecordingsBrowser, AssignCamera, CheckForUpdates, About, InputBox), 38+ dialog part UserControls for settings/configuration, camera grid and tile UserControls, motion bounding box overlay, and localization resources (en-US, da-DK, de-DE). |
-| **AtcSoft.Video.Surveillance.CameraWall.Wpf.App** | net10.0-windows | Thin shell WPF application. Provides `MainWindow` with Fluent.Ribbon UI (Layouts, Cameras, View, Help tabs). Configures `Microsoft.Extensions.Hosting`, Serilog file logging (daily rolling, 7-day retention), and DI registration via `AddDependencyRegistrationsFromCameraWall()`. |
-| **AtcSoft.Video.Surveillance.Wpf** | net10.0-windows | WPF library for the VideoSurveillance API client. Provides `GatewayService` (OpenAPI-generated REST client split by resource: Cameras, Layouts, Recordings, Settings) and `SurveillanceEventService` (the `GET /events` reader for real-time events). Uses `Atc.Rest.Api.SourceGenerator` for typed API client generation from `VideoSurveillance.yaml`. |
-| **AtcSoft.Video.Surveillance.Wpf.App** | net10.0-windows | Thin shell WPF application for the VideoSurveillance API client. Provides `MainWindow` with Fluent.Ribbon UI (Home tab with Cameras, Layouts, Recordings buttons). Status bar shows the server URL and whether the live updates are on. Configures `Microsoft.Extensions.Hosting`, Serilog, splash screen, and DI for `GatewayService` + `SurveillanceEventService`. Reads `ApiBaseAddress` from `appsettings.json`. |
+| **Atc.Video.Player.Wpf** | net11.0-windows | WPF `VideoHost` control that displays video via DirectComposition surface with XAML overlay support. Uses native window hierarchy (Surface Window + Overlay Window as WS_CHILD). Provides `OverlayBridge` for connecting WPF XAML elements to the native overlay window. |
+| **AtcSoft.Video.Surveillance.CameraWall.Wpf** | net11.0-windows | WPF library containing the complete camera wall implementation (not published to NuGet; consumed by the CameraWall app). Includes: `CameraWallManager` facade, service implementations (storage, settings, recording, motion detection, timelapse, media cleanup, segmentation, thumbnails, GitHub updates), 7+ dialog windows (CameraConfiguration, Settings, RecordingsBrowser, AssignCamera, CheckForUpdates, About, InputBox), 38+ dialog part UserControls for settings/configuration, camera grid and tile UserControls, motion bounding box overlay, and localization resources (en-US, da-DK, de-DE). |
+| **AtcSoft.Video.Surveillance.CameraWall.Wpf.App** | net11.0-windows | Thin shell WPF application. Provides `MainWindow` with Fluent.Ribbon UI (Layouts, Cameras, View, Help tabs). Configures `Microsoft.Extensions.Hosting`, Serilog file logging (daily rolling, 7-day retention), and DI registration via `AddDependencyRegistrationsFromCameraWall()`. |
+| **AtcSoft.Video.Surveillance.Wpf** | net11.0-windows | WPF library for the VideoSurveillance API client. Provides `GatewayService` (OpenAPI-generated REST client split by resource: Cameras, Layouts, Recordings, Settings) and `SurveillanceEventService` (the `GET /events` reader for real-time events). Uses `Atc.Rest.Api.SourceGenerator` for typed API client generation from `VideoSurveillance.yaml`. |
+| **AtcSoft.Video.Surveillance.Wpf.App** | net11.0-windows | Thin shell WPF application for the VideoSurveillance API client. Provides `MainWindow` with Fluent.Ribbon UI (Home tab with Cameras, Layouts, Recordings buttons). Status bar shows the server URL and whether the live updates are on. Configures `Microsoft.Extensions.Hosting`, Serilog, splash screen, and DI for `GatewayService` + `SurveillanceEventService`. Reads `ApiBaseAddress` from `appsettings.json`. |
 
 ### 🌍 Server Layer
 
 | Assembly | Target | Description |
 |----------|--------|-------------|
-| **AtcSoft.Video.Surveillance.Api.Contracts** | net10.0 | Auto-generated from `VideoSurveillance.yaml` via atc-rest-api-source-generator. Contains request/response DTOs, handler interfaces (IListCamerasHandler, ICreateCameraHandler, etc.), and the host wiring (`AddVideoSurveillanceApiServices()` / `UseVideoSurveillanceApiMiddleware()` / `MapVideoSurveillanceApiEndpoints()`). Errors are RFC 9457 ProblemDetails. Shared contract between server and client. |
-| **AtcSoft.Video.Surveillance.Api.Domain** | net10.0 | Handler implementations for all API endpoints. 16 handlers covering Cameras CRUD (8), Layouts CRUD + Apply (5), Recordings (1), Settings (2). Includes mapping extensions for domain-to-DTO conversions. |
-| **AtcSoft.Video.Surveillance.Api** | net10.0-windows on Windows, net10.0 elsewhere | ASP.NET Core host application, a console app or a Windows service, which also serves the web client. Registers all services (JsonCameraStorageService, JsonApplicationSettingsService, ServerRecordingService, ServerMotionDetectionService, VideoPlayerFactory, StreamingService). Configures CORS, the camera events at `GET /events`, live streams on a lease (`POST /cameras/{id}/stream`), static file serving for HLS streams (`/streams`) and recordings (`/recordings-files`), OpenAPI docs via Scalar at `/api-reference`. Thumbnails and previews come from GDI+ on Windows and from FFmpeg (`PictureCodec`) elsewhere. Runs `CameraConnectionService` and `SurveillanceEventBroadcaster` as hosted services. |
+| **AtcSoft.Video.Surveillance.Api.Contracts** | net11.0 | Auto-generated from `VideoSurveillance.yaml` via atc-rest-api-source-generator. Contains request/response DTOs, handler interfaces (IListCamerasHandler, ICreateCameraHandler, etc.), and the host wiring (`AddVideoSurveillanceApiServices()` / `UseVideoSurveillanceApiMiddleware()` / `MapVideoSurveillanceApiEndpoints()`). Errors are RFC 9457 ProblemDetails. Shared contract between server and client. |
+| **AtcSoft.Video.Surveillance.Api.Domain** | net11.0 | Handler implementations for all API endpoints. 16 handlers covering Cameras CRUD (8), Layouts CRUD + Apply (5), Recordings (1), Settings (2). Includes mapping extensions for domain-to-DTO conversions. |
+| **AtcSoft.Video.Surveillance.Api** | net11.0-windows on Windows, net11.0 elsewhere | ASP.NET Core host application, a console app or a Windows service, which also serves the web client. Registers all services (JsonCameraStorageService, JsonApplicationSettingsService, ServerRecordingService, ServerMotionDetectionService, VideoPlayerFactory, StreamingService). Configures CORS, the camera events at `GET /events`, live streams on a lease (`POST /cameras/{id}/stream`), static file serving for HLS streams (`/streams`) and recordings (`/recordings-files`), OpenAPI docs via Scalar at `/api-reference`. Thumbnails and previews come from GDI+ on Windows and from FFmpeg (`PictureCodec`) elsewhere. Runs `CameraConnectionService` and `SurveillanceEventBroadcaster` as hosted services. |
 
 ### 🌐 Web UI
 
 | Assembly | Target | Description |
 |----------|--------|-------------|
-| **AtcSoft.Video.Surveillance.Blazor.App** | net10.0 | Blazor WebAssembly client with MudBlazor UI. Pages: Dashboard (live stats), Cameras (CRUD + snapshot/record), Layouts (drag-drop grid editor), Live View (HLS streaming with motion bounding boxes), Recordings (browse/playback/download), Settings (7-tab configuration). Uses `GatewayService` for API calls and `EventStreamService` for real-time updates from `GET /events`. Auto-generated API client from OpenAPI spec. |
+| **AtcSoft.Video.Surveillance.Blazor.App** | net11.0 | Blazor WebAssembly client with MudBlazor UI. Pages: Dashboard (live stats), Cameras (CRUD + snapshot/record), Layouts (drag-drop grid editor), Live View (HLS streaming with motion bounding boxes), Recordings (browse/playback/download), Settings (7-tab configuration). Uses `GatewayService` for API calls and `EventStreamService` for real-time updates from `GET /events`. Auto-generated API client from OpenAPI spec. |
 
 ### ☁️ Orchestration
 
 | Assembly | Target | Description |
 |----------|--------|-------------|
-| **AtcSoft.Video.Surveillance.Aspire** | net10.0 | .NET Aspire AppHost for distributed orchestration. Starts the API on port 8585, then the Blazor.App and Wpf.App with API service references. Provides Aspire dashboard for monitoring, logs, traces, and health checks. |
+| **AtcSoft.Video.Surveillance.Aspire** | net11.0 | .NET Aspire AppHost for distributed orchestration. Starts the API on port 8585, then the Blazor.App and Wpf.App with API service references. Provides Aspire dashboard for monitoring, logs, traces, and health checks. |
 
 ### ✅ Testing
 
 | Assembly | Target | Description |
 |----------|--------|-------------|
-| **AtcSoft.Video.Surveillance.Tests** | net10.0 | xUnit v3 unit tests for Core library. Tests models, enums, events, extensions, factories, and helpers. Uses AutoFixture, AwesomeAssertions, and NSubstitute. |
-| **Atc.Video.Engine.Tests** | net10.0 | xUnit v3 unit tests for Atc.Video.Engine. Tests FFmpeg integration, video player, and frame capture. |
-| **AtcSoft.Video.Surveillance.Api.Tests** | net10.0 | xUnit v3 unit tests for API handlers and domain logic. Tests CRUD operations and mapping extensions. |
+| **AtcSoft.Video.Surveillance.Tests** | net11.0 | xUnit v3 unit tests for Core library. Tests models, enums, events, extensions, factories, and helpers. Uses AutoFixture, AwesomeAssertions, and NSubstitute. |
+| **Atc.Video.Engine.Tests** | net11.0 | xUnit v3 unit tests for Atc.Video.Engine. Tests FFmpeg integration, video player, and frame capture. |
+| **AtcSoft.Video.Surveillance.Api.Tests** | net11.0 | xUnit v3 unit tests for API handlers and domain logic. Tests CRUD operations and mapping extensions. |
 
 ### 📦 Installer
 
@@ -272,7 +272,7 @@ sequenceDiagram
 
 | Component | Technology |
 |-----------|------------|
-| Framework | .NET 10.0 / C# 14.0 |
+| Framework | .NET 11.0 / C# 15.0 |
 | Desktop UI | WPF with Fluent.Ribbon, Atc.Wpf.Controls |
 | Web UI | Blazor WebAssembly with MudBlazor |
 | Server | ASP.NET Core, Server-Sent Events, HLS |
