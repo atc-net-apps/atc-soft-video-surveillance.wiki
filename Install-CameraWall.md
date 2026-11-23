@@ -10,16 +10,16 @@ CameraWall is one Windows app that connects straight to your cameras: live view 
 |---|---|---|
 | 🪟 Windows 11, Windows 10 (version 2004 or later), x64 | ✅ Available | [The installer](#-windows) |
 | 🪟 Windows on ARM (Snapdragon) | ❓ Not tested | The x64 installer may run under emulation; video acceleration is untested |
-| 🍎 macOS | ❌ Not planned as a native app | Use the [Video Surveillance web client](Install-Video-Surveillance#-macos) when it comes; running Windows in a virtual machine (Parallels, UTM) is untested |
-| 🐧 Linux | ❌ Not planned as a native app | Use the [Video Surveillance system](Install-Video-Surveillance), whose server is coming to Linux and Docker |
-| 🗄️ NAS (UGREEN, Synology, …) | ❌ CameraWall is a desktop app | A NAS runs the [Video Surveillance server](Install-Video-Surveillance#-docker) (coming) |
+| 🍎 macOS | ❌ Not planned as a native app | Use the [Video Surveillance web client](Install-Video-Surveillance#-the-web-client), with the server [in Docker Desktop](Install-Docker#-macos) or on another machine; running Windows in a virtual machine (Parallels, UTM) is untested |
+| 🐧 Linux | ❌ Not planned as a native app | Use the [Video Surveillance system](Install-Video-Surveillance): its server [runs in Docker](Install-Docker) |
+| 🗄️ NAS (UGREEN, Synology, …) | ❌ CameraWall is a desktop app | A NAS runs the [Video Surveillance server in Docker](Install-Docker#%EF%B8%8F-ugreen-nas) |
 
 ## 🪟 Windows
 
 ### 📋 1. What you need
 
 - Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64)
-- The **[.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0)**: on the download page pick *.NET Desktop Runtime 10*, *Windows*, *x64*. Without it the app does not start.
+- The **[.NET 11 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/11.0)**: on the download page pick *.NET Desktop Runtime 11*, *Windows*, *x64*. Without it the app does not start.
 - Administrator rights to install (the app is installed for every user of the PC)
 - Cameras that stream **RTSP**, **HTTP** or **HTTPS** on your network, or a **USB** webcam
 
@@ -87,7 +87,7 @@ Remove *AtcSoft Camera Wall* in *Settings* → *Apps*. Your data in `%ProgramDat
 
 | What you see | What to do |
 |---|---|
-| Nothing happens, or "You must install .NET" | Install the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) |
+| Nothing happens, or "You must install .NET" | Install the [.NET 11 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/11.0) |
 | An *FFmpeg Setup* dialog | The app did not find FFmpeg 9 next to it. Choose *Install FFmpeg*, or see [FFmpeg](Install-FFmpeg) |
 | A camera stays *Connecting* or *Connection failed* | Open the camera's address in VLC to check it; check the user name, password, port and path; try TCP as the RTSP transport |
 | The PC gets slow with many cameras | Lower the video quality per camera, turn on hardware acceleration, or analyse motion at a smaller resolution (see the [settings reference](Settings-Reference)) |

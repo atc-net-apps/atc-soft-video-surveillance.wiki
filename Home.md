@@ -6,7 +6,7 @@ Live view, recording, motion detection and an activity timeline for your RTSP, H
 |---|---|
 | 🆕 new, and want to watch and record a few cameras on one PC | [Install CameraWall](Install-CameraWall) |
 | 🏠 setting up recording for a home or business, watched from several devices | [Install Video Surveillance](Install-Video-Surveillance) |
-| 🍎 on a Mac, Linux or a NAS | [Platform support](Platform-Support) |
+| 🍎 on a Mac, Linux or a NAS | [Install with Docker](Install-Docker), [Platform support](Platform-Support) |
 | 🎯 tuning detection or recordings | [Settings reference](Settings-Reference), [Motion detection](Motion-Detection) |
 | 🔌 integrating with the server (REST, events, webhooks) | [Server reference](Server-Reference) |
 | 🧑‍💻 a developer | [Building from source](Building-from-Source), [Architecture](Architecture), [Developer tools](Developer-Tools) |
@@ -17,8 +17,8 @@ Live view, recording, motion detection and an activity timeline for your RTSP, H
 |---|---|---|
 | **What it is** | One Windows app that connects to the cameras itself | A server that records around the clock, and apps that connect to it |
 | **Good for** | One PC watching and recording a handful of cameras | A home or small business: record on one machine, watch from many |
-| **Watch from** | That PC | The Windows desktop client, or a browser on any device ([web client](Install-Video-Surveillance#-the-web-client-today)) |
-| **Runs on** | Windows | Windows today; Docker, Linux and NAS are [coming](Platform-Support) |
+| **Watch from** | That PC | The Windows desktop client, or a browser on any device ([web client](Install-Video-Surveillance#-the-web-client)) |
+| **Runs on** | Windows | Windows (a service), or Docker on a NAS, Linux or a Mac ([platform support](Platform-Support)) |
 | **Users and roles** | The PC's own login | Users with roles, API keys, an audit log |
 | **Integrations** | — | REST API, live events, webhooks |
 | **Install** | [Install CameraWall](Install-CameraWall) | [Install Video Surveillance](Install-Video-Surveillance) |
@@ -29,6 +29,7 @@ Live view, recording, motion detection and an activity timeline for your RTSP, H
 
 - 🖥️ [Install CameraWall](Install-CameraWall)
 - 🌍 [Install Video Surveillance (server and clients)](Install-Video-Surveillance)
+- 🐳 [Install with Docker](Install-Docker): the server on a NAS, Linux, a Mac or Docker on Windows
 - 🎞️ [FFmpeg](Install-FFmpeg): only needed when building from source or when it went missing
 - 🧭 [Platform support](Platform-Support): what runs where today, and what is coming
 

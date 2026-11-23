@@ -9,20 +9,22 @@ What runs where today, and what is coming. The goal: install it on whatever you 
 | | 🪟 Windows | 🐧 Linux | 🍎 macOS | 🗄️ NAS (UGREEN, Synology, …) | 📱 Phone / tablet |
 |---|---|---|---|---|---|
 | **CameraWall** | ✅ [installer](Install-CameraWall) | ❌ | ❌ | ❌ | ❌ |
-| **Server** | 🛠️ [build and run it](Install-Video-Surveillance#-the-server-on-windows-today) | 🔜 Docker | 🔜 Docker Desktop | 🔜 Docker | — |
+| **Server** | ✅ [installer](Install-Video-Surveillance#-the-server-on-windows) (a Windows service), or [Docker](Install-Docker#-docker-on-windows) | ✅ [Docker](Install-Docker) | ✅ [Docker Desktop](Install-Docker#-macos) | ✅ [Docker](Install-Docker#%EF%B8%8F-ugreen-nas) | — |
 | **Desktop client** | ✅ [installer](Install-Video-Surveillance#%EF%B8%8F-the-desktop-client) | ❌ | ❌ | — | — |
-| **Web client** | 🛠️ [host it yourself](Install-Video-Surveillance#-the-web-client-today) | 🛠️ browser | 🛠️ browser | — | 🛠️ browser |
+| **Web client** | ✅ [browser](Install-Video-Surveillance#-the-web-client) | ✅ browser | ✅ browser | — | ✅ browser |
 
-Both installers are for 64-bit Windows 10 (version 2004 or later) and Windows 11 on Intel/AMD, and both need the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0).
+- **The installers** are for 64-bit Windows 10 (version 2004 or later) and Windows 11 on Intel/AMD; the server installer also for Windows Server 2019 and later. CameraWall and the desktop client need the [.NET 11 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/11.0); the server installer needs nothing else.
+- **The Docker image** (`ghcr.io/atc-net-apps/atc-soft-video-surveillance-server`) is for 64-bit Intel/AMD (`amd64`) and ARM (`arm64`), with the web client and FFmpeg inside.
+- **The web client** comes with the server: `http://<server>:8585` in any browser. A zip for hosting it elsewhere is in each release.
+
+What only the Windows server has: **USB cameras** and **hardware decoding**. The server in Docker reads network cameras and decodes on the processor.
 
 ## 🔜 Coming
 
-In the order it is planned:
-
-1. **The web client served by the server**: open `http://<server>:8585` in any browser, phone included, with nothing else to host or update.
-2. **A server installer for Windows**: the server as a Windows service that starts with Windows, with the firewall opened, in the release next to the other installers.
-3. **The server on Linux**, published as **one Docker image** (the server with its web client) for `amd64` and `arm64`, with motion detection, thumbnails and preview pictures from the first release. It covers Docker on Windows (with Docker Desktop, or without it in WSL2), Docker Desktop on macOS (Intel and Apple silicon), Linux servers, and every NAS that runs Docker.
-4. **Step-by-step Docker guides** for Windows (with and without Docker Desktop), macOS and NAS, checked on real devices: UGREEN (UGOS Pro, Docker), Synology (DSM 7.2+, Container Manager), then QNAP, Unraid and TrueNAS SCALE.
+1. **Step-by-step guides checked on real devices**: UGREEN (UGOS Pro, Docker), Synology (DSM 7.2+, Container Manager), then QNAP, Unraid and TrueNAS SCALE. The [Docker guide](Install-Docker) has the steps today; they have not been followed on each device yet.
+2. **Docker on Windows, step by step**: with Docker Desktop, and without it (Docker Engine in WSL2, recording with nobody signed in).
+3. **IIS as a reverse proxy, step by step**, in front of the Windows service. The `web.config` is in each release today.
+4. **Hardware decoding in Docker** (VAAPI, for Intel NAS and mini PCs), when the processor's work shows on a real NAS.
 
 Not planned: native macOS or Linux versions of CameraWall and the desktop client. On those systems, the web client is the way in.
 

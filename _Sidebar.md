@@ -4,6 +4,7 @@
 
 - 🖥️ [CameraWall](Install-CameraWall)
 - 🌍 [Video Surveillance](Install-Video-Surveillance)
+- 🐳 [Docker](Install-Docker)
 - 🎞️ [FFmpeg](Install-FFmpeg)
 - 🧭 [Platform support](Platform-Support)
 
