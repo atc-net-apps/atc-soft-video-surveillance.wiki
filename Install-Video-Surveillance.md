@@ -20,7 +20,7 @@ Install the server once, then watch from as many browsers and PCs as you like. J
 | 🗄️ UGREEN, Synology or another NAS | ✅ Docker image | [Docker on a NAS](Install-Docker#%EF%B8%8F-ugreen-nas) |
 | 🐧 Linux server, Raspberry Pi 5 | ✅ Docker image | [Install with Docker](Install-Docker) |
 | 🍎 Mac | ✅ Docker image in Docker Desktop | [Docker on macOS](Install-Docker#-macos) |
-| 🐳 Windows with Docker | ✅ Docker image | [Docker on Windows](Install-Docker#-docker-on-windows) |
+| 🐳 Windows with Docker | ✅ Docker image | [Docker on Windows](Install-Docker-Windows) |
 
 Then watch from the **web client** at `http://<server>:8585` in any browser, and, on Windows PCs, the **[desktop client](#%EF%B8%8F-the-desktop-client)**.
 
@@ -68,7 +68,7 @@ Without HTTPS, passwords and tokens cross the network readable.
 
 #### 🌐 IIS in front of the server
 
-On a Windows server that already runs IIS (the company's certificate, port 443, a host name), IIS can sit in front of the service as a reverse proxy. Each release has **`AtcSoft.Video.Surveillance.IIS.web.config`** for it, which needs IIS's *URL Rewrite* and *Application Request Routing*. See [behind a reverse proxy](Server-Reference#-behind-a-reverse-proxy). The server itself never runs inside IIS: IIS stops and recycles the apps it hosts, and recording must not stop. A step-by-step IIS guide is coming.
+On a Windows server that already runs IIS (the company's certificate, port 443, a host name), IIS can sit in front of the service as a reverse proxy. Each release has **`AtcSoft.Video.Surveillance.IIS.web.config`** for it, which needs IIS's *URL Rewrite* and *Application Request Routing*. See [behind a reverse proxy](Server-Reference#-behind-a-reverse-proxy). The server itself never runs inside IIS: IIS stops and recycles the apps it hosts, and recording must not stop. Step by step: **[IIS in front of the server](Install-IIS)**.
 
 #### 📁 Where the server keeps things
 

@@ -186,7 +186,7 @@ The image is a Linux image: on Windows it runs in WSL2 (Windows Subsystem for Li
 | Other PCs reach it | A firewall rule for port 8585 | Windows 11: WSL's mirrored networking and a firewall rule; Windows 10: a port forwarding rule |
 | USB cameras, hardware decoding | No | No |
 
-A step-by-step guide for each way is coming (see [platform support](Platform-Support#-coming)).
+Both ways step by step: **[Docker on Windows](Install-Docker-Windows)**.
 
 ## 🩺 Troubleshooting
 

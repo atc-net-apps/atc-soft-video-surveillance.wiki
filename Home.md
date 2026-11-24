@@ -30,6 +30,8 @@ Live view, recording, motion detection and an activity timeline for your RTSP, H
 - 🖥️ [Install CameraWall](Install-CameraWall)
 - 🌍 [Install Video Surveillance (server and clients)](Install-Video-Surveillance)
 - 🐳 [Install with Docker](Install-Docker): the server on a NAS, Linux, a Mac or Docker on Windows
+- 🪟 [Docker on Windows](Install-Docker-Windows): with Docker Desktop, or Docker Engine in WSL2
+- 🌐 [IIS in front of the server](Install-IIS): the company's certificate and host name, with the server as a Windows service
 - 🎞️ [FFmpeg](Install-FFmpeg): only needed when building from source or when it went missing
 - 🧭 [Platform support](Platform-Support): what runs where today, and what is coming
 

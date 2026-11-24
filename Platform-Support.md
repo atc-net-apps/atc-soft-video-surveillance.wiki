@@ -9,7 +9,7 @@ What runs where today, and what is coming. The goal: install it on whatever you 
 | | 🪟 Windows | 🐧 Linux | 🍎 macOS | 🗄️ NAS (UGREEN, Synology, …) | 📱 Phone / tablet |
 |---|---|---|---|---|---|
 | **CameraWall** | ✅ [installer](Install-CameraWall) | ❌ | ❌ | ❌ | ❌ |
-| **Server** | ✅ [installer](Install-Video-Surveillance#-the-server-on-windows) (a Windows service), or [Docker](Install-Docker#-docker-on-windows) | ✅ [Docker](Install-Docker) | ✅ [Docker Desktop](Install-Docker#-macos) | ✅ [Docker](Install-Docker#%EF%B8%8F-ugreen-nas) | — |
+| **Server** | ✅ [installer](Install-Video-Surveillance#-the-server-on-windows) (a Windows service), or [Docker](Install-Docker-Windows) | ✅ [Docker](Install-Docker) | ✅ [Docker Desktop](Install-Docker#-macos) | ✅ [Docker](Install-Docker#%EF%B8%8F-ugreen-nas) | — |
 | **Desktop client** | ✅ [installer](Install-Video-Surveillance#%EF%B8%8F-the-desktop-client) | ❌ | ❌ | — | — |
 | **Web client** | ✅ [browser](Install-Video-Surveillance#-the-web-client) | ✅ browser | ✅ browser | — | ✅ browser |
 
@@ -22,8 +22,8 @@ What only the Windows server has: **USB cameras** and **hardware decoding**. The
 ## 🔜 Coming
 
 1. **Step-by-step guides checked on real devices**: UGREEN (UGOS Pro, Docker), Synology (DSM 7.2+, Container Manager), then QNAP, Unraid and TrueNAS SCALE. The [Docker guide](Install-Docker) has the steps today; they have not been followed on each device yet.
-2. **Docker on Windows, step by step**: with Docker Desktop, and without it (Docker Engine in WSL2, recording with nobody signed in).
-3. **IIS as a reverse proxy, step by step**, in front of the Windows service. The `web.config` is in each release today.
+2. **[Docker on Windows](Install-Docker-Windows) checked on real PCs**: with Docker Desktop, and without it (Docker Engine in WSL2, recording with nobody signed in). The guide has the steps today; they have not been followed from start to end yet.
+3. **[IIS in front of the server](Install-IIS) checked on a Windows Server**. The guide and the `web.config` in each release are there today.
 4. **Hardware decoding in Docker** (VAAPI, for Intel NAS and mini PCs), when the processor's work shows on a real NAS.
 
 Not planned: native macOS or Linux versions of CameraWall and the desktop client. On those systems, the web client is the way in.
