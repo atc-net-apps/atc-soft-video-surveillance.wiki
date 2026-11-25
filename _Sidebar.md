@@ -17,6 +17,7 @@
 - 🏃 [Motion detection](Motion-Detection)
 - 🎥 [USB cameras](USB-Cameras)
 - 📡 [Camera hubs (motionEye)](Camera-Hubs)
+- 📶 [Sub-streams and ONVIF](Sub-Streams-and-ONVIF)
 - 💾 [Disk space guard](Disk-Space-Guard)
 - 🩺 [Diagnostics](Diagnostics)
 - 🖧 [Server reference](Server-Reference)

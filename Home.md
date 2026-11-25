@@ -41,6 +41,7 @@ Live view, recording, motion detection and an activity timeline for your RTSP, H
 - 🏃 [Motion detection](Motion-Detection)
 - 🎥 [USB cameras](USB-Cameras)
 - 📡 [Camera hubs (motionEye)](Camera-Hubs)
+- 📶 [Sub-streams and ONVIF](Sub-Streams-and-ONVIF): the live grid and motion detection on the camera's small stream; find and read cameras over ONVIF
 - 🕒 [Timeline](Timeline): every camera at once, why nothing was recorded, another CameraWall's recordings
 - 💾 [Disk space guard](Disk-Space-Guard)
 - 🩺 [Diagnostics](Diagnostics): what CameraWall records for a long test run

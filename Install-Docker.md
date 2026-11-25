@@ -97,6 +97,12 @@ SITE_ADDRESS=surveillance.example.com docker compose --profile https up -d
 
 Caddy gets a Let's Encrypt certificate for a public name, and makes its own for a local one. For another proxy, or a path under an existing site (`https://nas.example/surveillance/`), see [behind a reverse proxy](Server-Reference#-behind-a-reverse-proxy).
 
+## 🔎 Find Cameras with ONVIF
+
+The camera dialog can find the ONVIF cameras on the network ([Sub-streams and ONVIF](Sub-Streams-and-ONVIF)). In Docker, the server can search only with the host's network: the search is a multicast message that does not leave a container on its own network. In `compose.yaml`, put `network_mode: host` in place of the service's `ports` and `networks` (the file has the line, commented out). It works on a Linux host and on a NAS; Docker Desktop on Windows and macOS does not pass it on, and it does not go with the HTTPS profile.
+
+Without it, **Read from camera** works all the same: type the camera's address, user and password, and its streams are filled in.
+
 ## ✅ Check That It Works
 
 - `http://<host>:8585/health` answers `"status": "ok"`, and Docker shows the container as healthy.

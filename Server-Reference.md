@@ -224,6 +224,8 @@ All three are declared in `src/VideoSurveillance.yaml`, and the generator builds
   | `POST /auth/refresh` | 60 per minute | renewals from several browsers behind one address; a refresh token cannot be guessed |
   | `POST /auth/setup`, `POST /auth/token` | 10 per minute | guessing a password or the setup code |
   | `POST /hubs/probe`, `POST /hubs/cameras` | 10 per minute each | each signs in to another machine (a camera hub) |
+  | `POST /onvif/profiles` | 20 per minute | each signs in to a camera |
+  | `POST /onvif/discover` | 6 per minute | each search listens on every network card for three seconds |
 
 - **Output cache** (`x-cache-*`): `GET /devices/usb` is kept 5 seconds, since enumerating the devices takes a moment. A USB camera plugged in or pulled out drops it at once (`UsbDeviceCacheEvictor`), so the next read has the new list. A cached answer has an `Age` header.
 - **Retries in the clients** (`x-retry-*`): both clients call the generated `AddApiResilience()`. An attempt has two minutes and all attempts together five, since some calls are slow by nature (starting a recording waits for the camera; saving a changed folder layout moves the recordings). A failed read (5xx, 408, a timeout, a 429 that asks for a short wait) is tried up to 3 more times, after the wait a 503 or 429 asks for in `Retry-After`. A change is sent once: POST and PATCH are never repeated, and every PUT and DELETE has `x-retry-enabled: false`. A new PUT or DELETE needs it too. `GET /events` is not repeated either: its reader resumes on its own.
@@ -317,17 +319,32 @@ A camera of a camera hub (motionEye or motionEyeOS on a Raspberry Pi) is added t
 
 ---
 
+## 📶 Sub-streams and ONVIF
+
+A network camera may have a **sub-stream** (`subStreamPath`, and `subStreamPort` when it differs from `port`) on `Camera`, `CreateCameraRequest` and `UpdateCameraRequest`. On an update, `subStreamPath: ""` removes it and its port, a `subStreamPort` of `0` is the main stream's port, and leaving them out keeps them. See [Sub-streams and ONVIF](Sub-Streams-and-ONVIF) for what uses which stream.
+
+- **One pipeline over two connections.** The server opens such a camera as a `SubStreamMediaPipeline`: the sub-stream, decoded, gives the pictures (motion detection, the activity index, the grid's live stream); the main stream, held without decoding (`StreamOptions.DecodeVideo = false`), records, with the motion pre-roll. The motion analysis takes the main stream's picture shape, so a squeezed sub-stream is analysed as the main stream shows it.
+- **A sub-stream that fails** (it does not open, or stops) fails that pipeline once and is noted (`SubStreamAvailability`): the camera is opened on its main stream alone for ten minutes, or until its sub-stream path changes. `subStreamStatus` on `Camera` says `notConfigured`, `inUse` or `unavailable`.
+- **A snapshot** of such a camera opens the main stream for the picture, then falls back to the shared pipelines' (the sub-stream's) picture.
+
+ONVIF, for operators and admins (rate limits above; nothing is stored, nothing is audited):
+
+- `POST /onvif/discover` sends a WS-Discovery probe from each IPv4 network card (time to live 1) and answers the devices that replied within three seconds: `address`, `port` (of the device service), `name`, `hardware`; only devices on a private, link-local or named address. `couldProbe` is false when no card could send the probe, as in Docker on a bridge network: the server needs host networking to search.
+- `POST /onvif/profiles` with `address`, an optional `port` (80, 8080, 8000 and 2020 are tried), `userName` and `password` reads the camera's media profiles (`GetCapabilities`, `GetProfiles`, `GetStreamUri`, signed with a WS-Security PasswordDigest at the camera's clock) and answers `outcome` (`read`, `notOnvif`, `unauthorized`, `timeout`, `noRtspProfile`), the `profiles` (`token`, `name`, `encoding`, `width`, `height`, `port`, `path`), and the proposed `port` and `path` of the main stream and `subStreamPath` and `subStreamPort` of the sub-stream: the largest stream, and the smallest at least 320 wide and at most half as wide. Paths keep their query (`?channel=1&subtype=1`); no user or password is in them. A camera that names another host for its media service is asked at the address and port that answered.
+
+---
+
 ## 📺 Live streaming
 
 Both clients watch a camera through HLS, on a **lease**:
 
 | Call | What it does |
 |---|---|
-| `POST /cameras/{id}/stream` | Takes a lease on the camera's stream. Answers `200` with `leaseId`, `playlistUrl` (below `/streams/`) and `renewSeconds` once the stream can be played (up to a minute for a camera slow to give its first segment); `404` for an unknown camera; `503` with the reason and `Retry-After` when the stream could not be started |
+| `POST /cameras/{id}/stream` | Takes a lease on the camera's stream: `?stream=sub` the sub-stream (the live grid), `?stream=main` or nothing the main stream (full screen; a client from before sub-streams sends nothing). A camera without a sub-stream plays its main stream for either. Answers `200` with `leaseId`, `playlistUrl` (below `/streams/`) and `renewSeconds` once the stream can be played (up to a minute for a camera slow to give its first segment); `404` for an unknown camera; `503` with the reason and `Retry-After` when the stream could not be started |
 | `PUT /cameras/{id}/stream/{leaseId}` | Renews the lease, every `renewSeconds` (30) while the viewer watches. `404` when the server no longer has it (it ran out, or the server restarted): the viewer starts the stream again |
 | `DELETE /cameras/{id}/stream/{leaseId}` | Gives the lease back; one that is already gone is no error |
 
-The stream runs while one lease on it is alive: viewers share it, and it stops with the last lease.
+The stream runs while one lease on it is alive: viewers share it, and it stops with the last lease. A camera with a sub-stream can have two streams going, one of each; the sub-stream is taken from the server's own pipeline when it has the camera open, the main stream is the FFmpeg tool's.
 
 - A network camera's stream is made by the FFmpeg command-line tool. It is taken from the folder the video engine loads its FFmpeg libraries from, so it needs no entry in the `PATH`; without it there, the `PATH` is searched.
 - A network camera's video is passed on as it is (no re-encoding), so a rotated camera is **not** rotated in the stream. A client turns the picture itself, from the camera's `rotation`.

@@ -327,6 +327,8 @@ In addition to the override system, each camera has its own direct configuration
 | `Protocol` | enum | `Rtsp` | Network camera only — streaming protocol |
 | `Port` | int | `554` | Network camera only — streaming port (1-65535) |
 | `Path` | string | `null` | Network camera only — optional stream path (e.g., `/stream`) |
+| `SubStreamPath` | string | `null` | Network camera only — the path of the camera's low-resolution stream on the same address, protocol and sign-in (e.g., `/stream2`); the live grid and motion detection use it, full screen and recordings keep the main stream. Empty: no sub-stream. See [Sub-streams and ONVIF](Sub-Streams-and-ONVIF) |
+| `SubStreamPort` | int | `null` | Network camera only — the sub-stream's port, when it differs from `Port`; the dialogs show 0 for the main stream's port |
 | `Usb` | object | `null` | USB camera only — see [USB Connection Settings](#-usb-connection-settings-per-camera) |
 | `ConnectionType` | enum | `None` | Physical link, shown by the connection-type icon — see [Connection Type Options](#-connection-type-options). Display-only: changing it never restarts the stream |
 
