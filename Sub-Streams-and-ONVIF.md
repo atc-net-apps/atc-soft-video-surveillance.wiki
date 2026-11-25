@@ -58,12 +58,12 @@ CameraWall searches the network of its own PC. The desktop client and the web cl
 
 ## 🐳 Searching from Docker
 
-A camera search is a message sent to everyone on the network (multicast), which does not leave a container on its own network. In Docker, the server finds no cameras unless it uses the host's network: in `compose.yaml`, put `network_mode: host` in place of the service's `ports` and `networks` (on a Linux host or a NAS; not with the HTTPS profile). **Read from camera** works without it. See [Install with Docker](Install-Docker#-find-cameras-with-onvif).
+A camera search is a message sent to everyone on the network (multicast), which does not leave a container on its own network. In Docker, the server finds no cameras unless it uses the host's network: in `compose.yaml`, put `network_mode: host` in place of the service's `ports` and `networks` (on a Linux host or a NAS, not yet checked with Docker Desktop; not with the HTTPS profile). **Read from camera** works without it. See [Install with Docker](Install-Docker#-find-cameras-with-onvif).
 
 ## 🩺 When the Sub-Stream Does Not Open
 
-- **The server** notices it and opens the camera on its main stream alone for ten minutes, then tries the sub-stream again (at once when you change its path). Recording never waits for it. The camera list says *Sub-stream unavailable: the main stream is used*.
-- **CameraWall** shows the tile as not connected; **Test connection** in the camera dialog says why. Fix the path, or empty it to use the main stream for everything.
+- **The server** notices it and opens the camera on its main stream alone for ten minutes, then tries the sub-stream again (at once when you change its path). A recording that was running goes on in a new file after a gap of a few seconds. The camera list says *Sub-stream unavailable: the main stream is used*.
+- **CameraWall** shows the tile as not connected; **Test connection** in the camera dialog says why. Fix the path, or empty it to use the main stream for everything. CameraWall opens the main stream only while the tile plays or a recording needs it, and a recording asked for before the main stream plays starts as soon as it does.
 
 ## 🧾 Good to Know
 

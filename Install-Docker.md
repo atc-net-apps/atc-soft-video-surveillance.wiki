@@ -99,7 +99,7 @@ Caddy gets a Let's Encrypt certificate for a public name, and makes its own for 
 
 ## 🔎 Find Cameras with ONVIF
 
-The camera dialog can find the ONVIF cameras on the network ([Sub-streams and ONVIF](Sub-Streams-and-ONVIF)). In Docker, the server can search only with the host's network: the search is a multicast message that does not leave a container on its own network. In `compose.yaml`, put `network_mode: host` in place of the service's `ports` and `networks` (the file has the line, commented out). It works on a Linux host and on a NAS; Docker Desktop on Windows and macOS does not pass it on, and it does not go with the HTTPS profile.
+The camera dialog can find the ONVIF cameras on the network ([Sub-streams and ONVIF](Sub-Streams-and-ONVIF)). In Docker, the server can search only with the host's network: the search is a multicast message that does not leave a container on its own network. In `compose.yaml`, put `network_mode: host` in place of the service's `ports` and `networks` (the file has the line, commented out). It is meant for a Linux host or a NAS (not yet checked with Docker Desktop on Windows or macOS), and it does not go with the HTTPS profile.
 
 Without it, **Read from camera** works all the same: type the camera's address, user and password, and its streams are filled in.
 
