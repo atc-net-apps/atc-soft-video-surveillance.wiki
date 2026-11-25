@@ -39,11 +39,13 @@ In CameraWall, **Test connection** tries the sub-stream too, and says so when on
 
 ## 🧭 Find and Read Cameras with ONVIF
 
-The camera dialog has an **ONVIF** part (open it under the network settings):
+In CameraWall and the desktop client, the camera dialog has it on two tabs:
 
-1. **Find cameras** lists the ONVIF cameras that answer on the network, with their name, model and address. Pick one: its address, its ONVIF port and (for a new camera) its name are filled in.
-2. Type the camera's **user** and **password** in the dialog.
-3. **Read from camera** reads the camera's streams and fills in the protocol (RTSP), the port, the **path** and the **sub-stream path**: the largest stream is the main stream, the smallest at least 320 wide and at most half as wide is the sub-stream.
+1. **Find camera** tab: **Find cameras** lists the ONVIF cameras that answer on the network, with their name, model and address. Pick one: its address, its ONVIF port and (for a new camera) its name are filled in, and the **Camera** tab comes back.
+2. **Camera** tab: type the camera's **user** and **password**.
+3. **Read from camera**, under the user and password, reads the camera's streams and fills in the protocol (RTSP), the port, the **path** and the **sub-stream path**: the largest stream is the main stream, the smallest at least 320 wide and at most half as wide is the sub-stream.
+
+In the web client the camera form has both in one part, **Find and read ONVIF cameras**, under the network settings.
 
 | What it says | What to do |
 |---|---|

@@ -6,10 +6,10 @@ A **camera hub** is another box with cameras on it: most often a Raspberry Pi wi
 
 ## ➕ Adding a camera from a hub
 
-1. **Add Camera**, leave the source on **Network**, and open **Camera Hub - motionEye or motionEyeOS**.
+1. **Add Camera**, leave the source on **Network**, and go to the **Find camera** tab: **Camera Hub - motionEye or motionEyeOS** is there.
 2. Type the hub's **address** (`pi-garage`, `192.168.1.50`, or `pi-garage:9000` when motionEye is not on its usual port 8765; a full `http://` or `https://` address works too), and motionEye's **admin user** and password.
 3. **Connect** lists the hub's cameras with a picture, their size and frame rate each.
-4. **Use this camera** fills in the camera: its stream, its stream user, its name. Check the name, then **Test Connection** and save.
+4. **Use this camera** fills in the camera: its stream, its stream user, its name, and brings back the **Camera** tab. Check the name, then **Test Connection** and save.
 
 A camera that cannot be used says why:
 

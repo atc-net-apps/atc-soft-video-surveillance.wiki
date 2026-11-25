@@ -38,7 +38,7 @@ From the [latest release](https://github.com/atc-net-apps/atc-soft-video-surveil
 ### 🚀 4. First start
 
 1. Start **AtcSoft Camera Wall**.
-2. On the **Cameras** tab, choose **Add Camera**. Type the camera's address, or use the network scanner in the dialog to find it, fill in the user name and password, and press **Test Connection**.
+2. On the **Cameras** tab, choose **Add Camera**. Type the camera's address, or find it on the dialog's **Find camera** tab (the network scanner, or a search for ONVIF cameras), fill in the user name and password, and press **Test Connection**.
 3. Save. The camera appears in the grid. Add the rest the same way.
 4. On the **Layouts** tab, keep the cameras in named layouts and pick one to start with.
 
